@@ -408,6 +408,11 @@ window.createStandardToolView = function(config) {
                 ` : ''}
 
                 <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+                    ${skill.videoUrl ? `
+                    <a href="${skill.videoUrl}" download="${skill.videoUrl.split('/').pop()}" style="background:#e11d48; color:#fff; padding:9px 18px; border-radius:6px; text-decoration:none; font-weight:700; font-size:0.9rem; box-shadow:0 2px 4px rgba(225,29,72,0.35); display:inline-flex; align-items:center; gap:6px;">
+                        🎬 Baixar Vídeo-Aula (.mp4)
+                    </a>
+                    ` : ''}
                     ${skill.path ? `
                     <a href="${skill.path}" download="${skill.path.split('/').pop()}" style="background:${themeColor}; color:#fff; padding:9px 18px; border-radius:6px; text-decoration:none; font-weight:700; font-size:0.9rem; box-shadow:0 2px 4px ${themeColor}40; display:inline-flex; align-items:center; gap:6px;">
                         ⬇️ Baixar Arquivo
@@ -442,9 +447,50 @@ window.createStandardToolView = function(config) {
             </div>
         `;
 
+        let videoPlayerHtml = '';
+        if (skill.videoUrl) {
+            const vidId = `tool-vid-${skill.id}`;
+            const fmtSec = (sec) => {
+                const m = Math.floor(sec / 60);
+                const s = Math.floor(sec % 60);
+                return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+            };
+            let chaptersHtml = '';
+            if (Array.isArray(skill.chapters) && skill.chapters.length > 0) {
+                chaptersHtml = `
+                    <div style="border-top:1px solid #1e293b; padding:14px 16px; background:#0f172a;">
+                        <div style="font-size:12px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:10px;">
+                            📑 Índice de Slides da Vídeo-Aula (${skill.chapters.length} capítulos · clique para pular para o minuto exato)
+                        </div>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:8px; max-height:290px; overflow-y:auto; padding-right:4px;">
+                            ${skill.chapters.map((ch, idx) => `
+                                <button type="button" class="tool-vid-chap-btn" data-start="${ch.start}" onclick="(function(){ var v=document.getElementById('${vidId}'); if(v){ v.currentTime=${ch.start}+0.05; v.play().catch(function(){}); } })()" style="text-align:left; background:#162036; border:1px solid #293856; border-radius:8px; padding:9px 11px; color:#e2e8f0; cursor:pointer; font-size:12px; line-height:1.35;">
+                                    <div style="font-weight:700; color:#f8fafc;">
+                                        <span style="font-family:monospace; color:${themeColor}; margin-right:6px;">${fmtSec(ch.start)}</span>${ch.title || ('Slide ' + ch.slide)}
+                                    </div>
+                                    ${ch.takeaway ? `<div style="color:#94a3b8; font-size:11px; margin-top:3px;">${ch.takeaway}</div>` : ''}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            videoPlayerHtml = `
+                <div style="max-width:980px; margin:0 auto 28px; background:#090e1c; border:1px solid #1e293b; border-radius:12px; overflow:hidden; box-shadow:0 8px 24px rgba(15,23,42,0.18);">
+                    <div style="padding:10px 16px; background:#0f172a; border-bottom:1px solid #1e293b; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                        <span style="font-size:12.5px; font-weight:700; color:#f8fafc;">🎬 Player de Vídeo-Aula Narrada (Full HD 1080p · Voz Neural pt-BR)</span>
+                        <span style="font-size:11.5px; color:#94a3b8;">Use os controles de velocidade (1.25x / 1.5x) ou Tela Cheia no player</span>
+                    </div>
+                    <video id="${vidId}" src="${skill.videoUrl}" controls preload="metadata" style="width:100%; display:block; background:#000; aspect-ratio:16/9;"></video>
+                    ${chaptersHtml}
+                </div>
+            `;
+        }
+
         contentArea.innerHTML = `
             <div style="padding:10px 20px 40px; background:#fff; min-height:100%; border-radius:12px;">
                 ${headerCard}
+                ${videoPlayerHtml}
                 ${htmlContent ? `<div class="tool-doc-content" style="max-width:980px; margin:0 auto; line-height:1.75; font-size:1.05rem;">${htmlContent}</div>` : ''}
             </div>
         `;

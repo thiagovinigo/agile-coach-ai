@@ -14,6 +14,7 @@ function initDiscoveryIaView() {
         githubRepo: 'https://ricneves.ai',
         itemType: 'Discovery de IA',
         pills: [
+            { text: '🎬 Vídeo-Aula Narrada Completa (16 min · 44 Slides)' },
             { text: '🔍 Abrir Apresentação Interativa', link: '#flowgrammers-discovery-view' },
             { text: '📊 10 Abas & Inventário Automático' },
             { text: '🎙️ Roteiro 2h com 40 Perguntas' },
@@ -22,7 +23,8 @@ function initDiscoveryIaView() {
             { text: '📥 Planilhas XLSX & Guia PDF Inclusos' }
         ],
         tabs: [
-            { id: 'all', label: '🌟 Metodologia Completa (8)' },
+            { id: 'all', label: '🌟 Metodologia + Vídeo-Aula (12)' },
+            { id: '0. Vídeo-Aula', label: '🎬 Vídeo-Aula Narrada (1)' },
             { id: '1. Metodologia', label: '🧭 Guia do Consultor (3)' },
             { id: '2. Roteiro', label: '🎙️ Roteiro 2h (40 Perguntas) (2)' },
             { id: '3. Fichas', label: '📝 Fichas de Processo (2)' },

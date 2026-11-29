@@ -1,5 +1,329 @@
-// Dados completos da metodologia de Discovery de IA e Automação (Flow Mastermind · Ric Neves)
+// Dados completos da metodologia de Discovery de IA e Automação + Vídeo-Aula Masterclass
 var discoveryIaData = {
+  "0. Vídeo-Aula Completa (Masterclass 44 Slides)": [
+    {
+      "id": "disc-videoaula-completa",
+      "title": "🎬 Vídeo-Aula Completa: Todo o Conteúdo de Discovery (16 min · 44 Slides)",
+      "icon": "🎬",
+      "path": "discovery-ia/00-videoaula-masterclass.md",
+      "videoUrl": "discovery-ia/videos/Videoaula_Completa_Discovery.mp4",
+      "chapters": [
+        {
+          "slide": 1,
+          "title": "S01 · Capa · Discovery que Vira Projeto",
+          "start": 0.0,
+          "duration": 23.58,
+          "takeaway": "Discovery completo: do pedido vago 'queremos IA' até fila matemática priorizada e backlog pronto."
+        },
+        {
+          "slide": 2,
+          "title": "S02 · Agenda da Aula & Caso Atacarejo",
+          "start": 23.58,
+          "duration": 23.25,
+          "takeaway": "Fio condutor: Método em 5 etapas → Entrevista 2h → Planilha 10 abas → Matriz/Score → Readout."
+        },
+        {
+          "slide": 3,
+          "title": "S03 · A Tese Central: Demo vs. Projeto",
+          "start": 46.83,
+          "duration": 20.56,
+          "takeaway": "Quem chega com solução antes do diagnóstico vende demo; quem chega com discovery vende projeto!"
+        },
+        {
+          "slide": 4,
+          "title": "S04 · O Problema do Piloto Eterno",
+          "start": 67.39,
+          "duration": 19.79,
+          "takeaway": "Três causas do Piloto Eterno: começar pela ferramenta + não medir antes + falta de dono na área."
+        },
+        {
+          "slide": 5,
+          "title": "S05 · Levantamento Comum vs. Discovery de Verdade",
+          "start": 87.18,
+          "duration": 22.34,
+          "takeaway": "Gestor conhece a meta, mas quem executa na tela conhece o atrito real que muda a solução!"
+        },
+        {
+          "slide": 6,
+          "title": "S06 · Parte 1 · O Método em Visão Geral",
+          "start": 109.52,
+          "duration": 9.14,
+          "takeaway": "Parte 1: Um único fluxo estruturado onde nenhuma informação colhida se perde."
+        },
+        {
+          "slide": 7,
+          "title": "S07 · Cinco Etapas, Uma Única Planilha",
+          "start": 118.66,
+          "duration": 20.27,
+          "takeaway": "5 Etapas: 1. Preparar → 2. Entrevistar (2h) → 3. Mapear Fichas → 4. Priorizar Score → 5. Readout."
+        },
+        {
+          "slide": 8,
+          "title": "S08 · Regra de Ouro: Os 4 Números Obrigatórios",
+          "start": 138.93,
+          "duration": 23.61,
+          "takeaway": "Regra de Ouro (Os 4 Números): 1. Volume/mês • 2. Minutos padrão • 3. Pessoas • 4. % Exceções."
+        },
+        {
+          "slide": 9,
+          "title": "S09 · Exemplo Real: 600 Horas por Mês no Fiscal",
+          "start": 162.54,
+          "duration": 25.74,
+          "takeaway": "Conta matadora: 9.000 notas × 4 min ÷ 60 = 600h/mês × R$ 55 = R$ 33.000/mês num único processo!"
+        },
+        {
+          "slide": 10,
+          "title": "S10 · Parte 2 · A Entrevista de 2 Horas",
+          "start": 188.28,
+          "duration": 8.51,
+          "takeaway": "Parte 2: Disciplina de relógio e técnica de sondagem para extrair fatos reais em 2 horas."
+        },
+        {
+          "slide": 11,
+          "title": "S11 · Aba Checklist: Antes, Durante e Depois (17 Itens)",
+          "start": 196.79,
+          "duration": 21.47,
+          "takeaway": "Trinca do Checklist: Convidar quem executa + Gravar conversa + Fechar fichas em até 24 horas!"
+        },
+        {
+          "slide": 12,
+          "title": "S12 · Onde Vão os 120 Minutos (8 Blocos e 40 Perguntas)",
+          "start": 218.26,
+          "duration": 23.85,
+          "takeaway": "Coração da entrevista: Bloco B3 recebe 40 dos 120 minutos para destrinchar os processos na tela!"
+        },
+        {
+          "slide": 13,
+          "title": "S13 · Bloco B3: De 5 a 8 Processos por Área",
+          "start": 242.11,
+          "duration": 22.84,
+          "takeaway": "Regra de bolso do B3: 5 a 8 processos por área (menos que 5 faltou; mais que 8 não fecha a conta)."
+        },
+        {
+          "slide": 14,
+          "title": "S14 · As Seis Perguntas que Valem a Entrevista Inteira",
+          "start": 264.95,
+          "duration": 22.12,
+          "takeaway": "Copiar dado entre sistemas = automação imediata; onde erro é inaceitável = Human-in-the-loop!"
+        },
+        {
+          "slide": 15,
+          "title": "S15 · A Sondagem na Prática: Caso Padrão vs. Exceção",
+          "start": 287.07,
+          "duration": 23.37,
+          "takeaway": "Sempre separe tempo padrão de tempo na exceção: é ali que moram os gargalos invisíveis!"
+        },
+        {
+          "slide": 16,
+          "title": "S16 · Cinco Regras de Ouro na Condução",
+          "start": 310.44,
+          "duration": 24.45,
+          "takeaway": "Proibido propor solução durante a entrevista! E anote a frase literal da dor entre aspas."
+        },
+        {
+          "slide": 17,
+          "title": "S17 · Grave a Entrevista Inteira (Plaud ou Granola)",
+          "start": 334.89,
+          "duration": 19.38,
+          "takeaway": "Gravar (Plaud/Granola) libera sua atenção na sala e vira matéria-prima direta para o Claude."
+        },
+        {
+          "slide": 18,
+          "title": "S18 · Parte 3 · A Planilha Aba por Aba e o Claude",
+          "start": 354.27,
+          "duration": 8.68,
+          "takeaway": "Parte 3: Engrenagem das 10 abas — você preenche a entrada e o modelo calcula o negócio sozinho."
+        },
+        {
+          "slide": 19,
+          "title": "S19 · Dez Abas em Um Único Fluxo Automático",
+          "start": 362.95,
+          "duration": 22.86,
+          "takeaway": "Você alimenta Processos e Oportunidades; Inventário, Priorização e Resumo calculam 100% sozinhos!"
+        },
+        {
+          "slide": 20,
+          "title": "S20 · Aba Capa: As Premissas Vêm Primeiro",
+          "start": 385.82,
+          "duration": 23.3,
+          "takeaway": "Alinhe o custo-hora na Capa durante o Kickoff para nenhum diretor questionar a conta no final!"
+        },
+        {
+          "slide": 21,
+          "title": "S21 · Abas Ficha da Área e Sistemas & Dados",
+          "start": 409.11,
+          "duration": 21.93,
+          "takeaway": "Preencha Ficha da Área primeiro (alimenta os menus) e rastreie API + LGPD em Sistemas e Dados."
+        },
+        {
+          "slide": 22,
+          "title": "S22 · Aba Processos: Uma Ficha de 22 Perguntas por Processo",
+          "start": 431.04,
+          "duration": 21.88,
+          "takeaway": "Ficha de 22 perguntas padroniza qualquer setor: do RH à Logística, tudo entra na mesma régua."
+        },
+        {
+          "slide": 23,
+          "title": "S23 · Aba Inventário: Custo Calculado Sem Digitar!",
+          "start": 452.92,
+          "duration": 22.62,
+          "takeaway": "Teste de Sanidade obrigatório: Horas do processo ÷ Pessoas precisa caber na jornada mensal (<176h)!"
+        },
+        {
+          "slide": 24,
+          "title": "S24 · Skill do Claude: discovery-preencher-planilha",
+          "start": 475.54,
+          "duration": 22.84,
+          "takeaway": "Skill 1 (discovery-preencher-planilha): transforma 2h de áudio bruto em fichas preenchidas e auditáveis."
+        },
+        {
+          "slide": 25,
+          "title": "S25 · O Formato do Dado Escolhe a Solução Certa!",
+          "start": 498.38,
+          "duration": 27.76,
+          "takeaway": "Heurística Técnica: Dado estruturado + regra fixa = Automação n8n; Texto/PDF aberto = Agente de IA!"
+        },
+        {
+          "slide": 26,
+          "title": "S26 · Aba Oportunidades e o Vocabulário Executivo Certo",
+          "start": 526.14,
+          "duration": 21.42,
+          "takeaway": "Vocabulário de Ouro: diga sempre 'Capacidade Liberada', nunca 'corte de folha' — isso ganha os gestores!"
+        },
+        {
+          "slide": 27,
+          "title": "S27 · A Fórmula Matemática do Score (De 1 a 5)",
+          "start": 547.57,
+          "duration": 28.02,
+          "takeaway": "Fórmula do Score: 40% Impacto + 20% Prontidão + 25% (6−Esforço) + 15% (6−Risco). Sem política!"
+        },
+        {
+          "slide": 28,
+          "title": "S28 · A Mesma Escala de 1 a 5 para Todas as Áreas",
+          "start": 575.59,
+          "duration": 19.14,
+          "takeaway": "Divisão saudável: o Gestor valida a nota de Impacto; o Consultor calibra Prontidão, Esforço e Risco."
+        },
+        {
+          "slide": 29,
+          "title": "S29 · Parte 4 · Priorizar e Apresentar no Readout",
+          "start": 594.74,
+          "duration": 8.75,
+          "takeaway": "Parte 4: Da planilha técnica para a tomada de decisão executiva em ondas de 30, 60 e 90 dias."
+        },
+        {
+          "slide": 30,
+          "title": "S30 · Matriz Impacto × Esforço: Os 4 Quadrantes",
+          "start": 603.49,
+          "duration": 22.14,
+          "takeaway": "4 Quadrantes: Quick Wins (0–30d) • Estratégicos (31–90d) • Incrementais • Rever/Backlog."
+        },
+        {
+          "slide": 31,
+          "title": "S31 · O Top 5 Campeão do Exemplo Atacarejo",
+          "start": 625.63,
+          "duration": 25.0,
+          "takeaway": "Repare: os maiores Quick Wins costumam unir automação n8n com dados já estruturados antes de IA complexa!"
+        },
+        {
+          "slide": 32,
+          "title": "S32 · Aba Resumo: O Readout Começa por Um Grande Número",
+          "start": 650.63,
+          "duration": 24.81,
+          "takeaway": "Comece o Readout pelo impacto anual consolidado: R$ 1,24 milhão/ano e 2.289h/mês liberáveis!"
+        },
+        {
+          "slide": 33,
+          "title": "S33 · O Roteiro do Readout Executivo em 30 Minutos",
+          "start": 675.44,
+          "duration": 22.05,
+          "takeaway": "Readout de 30 min termina sempre com pedido de decisão: aprovar a Onda 1 e confirmar os sponsors!"
+        },
+        {
+          "slide": 34,
+          "title": "S34 · Skill do Claude: discovery-readout-executivo",
+          "start": 697.49,
+          "duration": 20.37,
+          "takeaway": "Skill 2 (discovery-readout-executivo): audita duplicidades na matemática e gera o relatório executivo."
+        },
+        {
+          "slide": 35,
+          "title": "S35 · Parte 5 · Venda o Discovery como Produto Fechado!",
+          "start": 717.86,
+          "duration": 22.05,
+          "takeaway": "Regra comercial: 1h de análise para cada 1h de entrevista. O Discovery pago vende a implementação sozinho!"
+        },
+        {
+          "slide": 36,
+          "title": "S36 · Os Cinco Erros que Matam Qualquer Discovery",
+          "start": 739.9,
+          "duration": 21.76,
+          "takeaway": "5 Erros Fatais: Só gestor • Sem número • Solução precoce • Ignorar dado sujo • Sair sem decisão."
+        },
+        {
+          "slide": 37,
+          "title": "S37 · Recap: Os 5 Pilares para Aplicar Amanhã",
+          "start": 761.66,
+          "duration": 18.33,
+          "takeaway": "Resumo em 5 palavras: Roteiro • 4 Números • Gravação • Score • Onda 1."
+        },
+        {
+          "slide": 38,
+          "title": "S38 · O Kit Completo do Consultor no Sistema",
+          "start": 779.99,
+          "duration": 16.12,
+          "takeaway": "Kit completo pronto no portal: Guia 48 págs + Template XLSX + Caso Atacarejo + 2 Skills Claude."
+        },
+        {
+          "slide": 39,
+          "title": "S39 · Ponte Estratégica: Do Discovery de Processos ao Product Discovery Ágil!",
+          "start": 796.11,
+          "duration": 16.31,
+          "takeaway": "Conexão completa: Discovery de Processos/IA + os 5 Frameworks Clássicos de Product Discovery!"
+        },
+        {
+          "slide": 40,
+          "title": "Framework 1 · Dual Track Agile (Discovery & Delivery)",
+          "start": 812.42,
+          "duration": 27.81,
+          "takeaway": "Dual Track Agile: um único time rodando Upstream (validar futuro) e Downstream (codar presente) juntos!"
+        },
+        {
+          "slide": 41,
+          "title": "Framework 2 · Continuous Discovery & OST (Teresa Torres)",
+          "start": 840.23,
+          "duration": 29.37,
+          "takeaway": "Árvore OST (Teresa Torres): Outcome (Meta) → Oportunidades (Dores) → Soluções → Experimentos rápidos!"
+        },
+        {
+          "slide": 42,
+          "title": "Framework 3 · Lean Inception (Paulo Caroli)",
+          "start": 869.6,
+          "duration": 30.09,
+          "takeaway": "Lean Inception (5 dias): corta gorduras no 'É/Não Faz', trava esforço no Sequenciador e entrega o Canvas MVP."
+        },
+        {
+          "slide": 43,
+          "title": "Framework 4 · Design Sprint (Google Ventures)",
+          "start": 899.69,
+          "duration": 27.69,
+          "takeaway": "Design Sprint: Seg Alvo → Ter Crazy 8's → Qua Super Voto → Qui Fachada Figma → Sex Teste c/ 5 usuários!"
+        },
+        {
+          "slide": 44,
+          "title": "Framework 5 · Product Backlog Building — PBB (Fábio Aguiar)",
+          "start": 927.38,
+          "duration": 27.57,
+          "takeaway": "PBB fecha o ciclo completo: Canvas MVP → Passos → PBIs pequenos → User Stories + BDD (Dado/Quando/Então)!"
+        }
+      ],
+      "description": "Vídeo-aula narrada em Full HD 1080p cobrindo 100% do método de Discovery de IA e Automação (39 slides, 10 abas, 4 números, Score e Readout) + os 5 Frameworks de Product Discovery Ágil (Dual Track, Continuous Discovery/OST, Lean Inception, Design Sprint e PBB).",
+      "triggers": [
+        "Assistir vídeo-aula completa de Discovery de IA e Product Discovery"
+      ],
+      "content": "# 🎬 Masterclass Completa de Discovery (44 Slides Narrados)\n\nAperte **Play** no vídeo acima ou clique em qualquer um dos **44 capítulos no índice de slides** para pular diretamente para o minuto exato da explicação!\n\n---\n\n## 🧭 Estrutura Completa da Vídeo-Aula\n\n- **Slides 01 a 05 — Fundamentos & Posicionamento:** Por que quem chega com solução vende demo e quem chega com Discovery vende projeto; como escapar do *Piloto Eterno*.\n- **Slides 06 a 09 — O Método em 5 Etapas & Os 4 Números:** Preparar, Entrevistar, Mapear, Priorizar e Readout + a conta real de **600 horas/mês (R$ 33.000/mês)** na conferência de XML.\n- **Slides 10 a 17 — A Entrevista de 2 Horas:** Checklist de 17 itens, divisão dos 120 minutos em 8 blocos (40 min no B3), sondagem padrão vs. exceção, 5 regras de condução e gravação com Plaud/Granola.\n- **Slides 18 a 28 — As 10 Abas da Planilha & Skills do Claude:** Capa/premissas, Ficha de 22 perguntas, Inventário automático com teste de sanidade (<176h), `discovery-preencher-planilha`, heurística do formato do dado, vocabulário *Capacidade Liberada* e Fórmula do Score.\n- **Slides 29 a 39 — Matriz, Readout Executivo & Venda como Produto:** Os 4 quadrantes, Top 5 Atacarejo (**R$ 1,24 milhão/ano** liberáveis), Readout de 30 min, `discovery-readout-executivo`, precificação (1h análise : 1h entrevista) e 5 erros fatais.\n- **Slides 40 a 44 — Os 5 Frameworks de Product Discovery Ágil:** **Dual Track Agile**, **Continuous Discovery & OST (Teresa Torres)**, **Lean Inception (Paulo Caroli)**, **Design Sprint (Google Ventures)** e **Product Backlog Building — PBB (Fábio Aguiar)**."
+    }
+  ],
   "1. Metodologia & Guia do Consultor": [
     {
       "id": "disc-visao-geral",
