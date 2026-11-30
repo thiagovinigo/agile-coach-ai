@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masterclass HeyGen HyperFrames — Agile Coach AI</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px; background: #060a16; color: #f8fafc; font-family: 'Segoe UI', system-ui, sans-serif; }
+    .wrap { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 1fr 380px; gap: 18px; align-items: start; }
+    @media (max-width: 1024px) { .wrap { grid-template-columns: 1fr; } }
+    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; overflow: hidden; }
+    video { width: 100%; display: block; background: #000; aspect-ratio: 16/9; }
+    .meta { padding: 16px 20px; border-top: 1px solid #1e293b; }
+    .chap-list { padding: 10px; max-height: 640px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .chap-btn {
+      text-align: left; padding: 11px 13px; border-radius: 10px; border: 1px solid #1e293b;
+      background: #131c31; color: #e2e8f0; cursor: pointer; font-size: 12.5px; line-height: 1.4;
+    }
+    .chap-btn:hover, .chap-btn.active { background: #1e3a8a; border-color: #3b82f6; }
+  </style>
+</head>
+<body>
+  <div style="max-width:1320px; margin:0 auto 16px; background:#0f172a; border:1px solid #1e293b; border-radius:14px; padding:14px 20px;">
+    <div style="font-size:12px; color:#60a5fa; font-weight:700; text-transform:uppercase;">🎥 HeyGen HyperFrames • HTML-to-Video Engine & 9 Agent Skills</div>
+    <h1 style="margin:4px 0 0; font-size:20px;">Masterclass HeyGen HyperFrames (10 Slides • Full HD 1080p • Voz Neural)</h1>
+  </div>
+  <div class="wrap">
+    <div class="card">
+      <video id="vid" src="./Videoaula_Completa_Hyperframes.mp4" controls preload="metadata"></video>
+      <div class="meta">
+        <div id="cur-title" style="font-weight:700; font-size:16px; color:#60a5fa; margin-bottom:8px;"></div>
+        <div id="cur-speech" style="font-size:14px; color:#cbd5e1; line-height:1.55; background:#131c31; padding:12px 14px; border-radius:10px; border-left:4px solid #2563eb;"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="padding:14px 16px; border-bottom:1px solid #1e293b; font-size:12.5px; font-weight:700; color:#94a3b8; text-transform:uppercase;">
+        📑 10 Capítulos (Clique p/ pular no vídeo)
+      </div>
+      <div class="chap-list" id="chaps"></div>
+    </div>
+  </div>
+<script>
+const chaps = [{"slide": 1, "title": "S01 · O Que é o HyperFrames da HeyGen (HTML-to-Video)", "start": 0.0, "duration": 27.5, "takeaway": "HyperFrames (HeyGen): transforma HTML + CSS + JS em vídeo MP4 determinístico quadro a quadro (Apache 2.0).", "speech": "Olá! Seja bem-vindo à vídeo-aula completa do HyperFrames, o framework open-source de vídeo da HeyGen construído especialmente para pessoas e agentes de Inteligência Artificial! A proposta é genial: você ou seu agente escrevem HTML, CSS e JavaScript puros, sem precisar de React nem etapa de build, e o motor renderiza vídeos MP4 determinísticos buscando uma linha do tempo pausada quadro a quadro com precisão absoluta!"}, {"slide": 2, "title": "S02 · As 3 Formas de Usar o HyperFrames", "start": 27.5, "duration": 25.94, "takeaway": "3 Portas de Entrada: App Studio Desktop • Skills no Agente ('npx skills add') • Conector MCP / CLI.", "speech": "Existem três maneiras práticas de usar o HyperFrames no dia a dia! A primeira é o aplicativo desktop HyperFrames Studio, onde você edita pelo roteiro ou apontando na tela sem programar. A segunda — a favorita de desenvolvedores — é instalar as Skills oficiais no seu agente de código como Claude Code ou Cursor! E a terceira é via conector MCP direto no chat web ou automatizando tudo pela CLI em esteiras de CI/CD!"}, {"slide": 3, "title": "S03 · Como Funciona na Prática: Anatomia do HTML e GSAP", "start": 53.43, "duration": 30.26, "takeaway": "Contrato HTML: data-composition-id no palco + data-start/data-duration nos clipes + timeline pausada!", "speech": "Veja como o código de um vídeo é limpo no HyperFrames! Você cria uma div principal com data-composition-id e resolução 1920 por 1080. Dentro dela, qualquer vídeo, áudio ou texto recebe atributos data-start, data-duration e data-track-index! Para animar movimentos suaves, basta criar uma timeline pausada no GSAP, Lottie ou Three.js e registrá-la em window ponto timelines. O motor avança frame por frame e mixa todo o áudio no FFmpeg!"}, {"slide": 4, "title": "S04 · HyperFrames vs. Remotion: Qual a Diferença Real?", "start": 83.69, "duration": 28.24, "takeaway": "Diferencial: HTML puro sem bundler (perfeito para agentes de IA) + Licença Apache 2.0 sem restrições.", "speech": "Muita gente pergunta: qual é a diferença entre HyperFrames e Remotion? Ambos são excelentes e usam Chrome headless com FFmpeg por baixo do capô! A grande diferença está na autoria: o Remotion aposta em projetos React com bundler; o HyperFrames aposta em HTML puro sem etapa de build, que os agentes de IA geram muito mais rápido e sem erros de compilação JSX, além da licença Apache 2.0 totalmente livre para empresas!"}, {"slide": 5, "title": "S05 · As 6 Core Skills Oficiais para Agentes (Parte 1)", "start": 111.93, "duration": 26.22, "takeaway": "Nunca crie efeitos complexos do zero antes de checar os ~450 blocos prontos da Skill /hyperframes-registry!", "speech": "O repositório traz nove Skills oficiais que ensinam qualquer agente a produzir vídeos de nível profissional! As três primeiras do pacote Core são: barra hyperframes, que deve ser lida primeiro pois traz o contrato visual e de storyboard; barra hyperframes-cli, para inspecionar frames e validar erros em JSON; e barra hyperframes-registry, com cerca de 450 componentes prontos — de gráficos de dados até transições em shader WebGL!"}, {"slide": 6, "title": "S06 · As 6 Core Skills Oficiais para Agentes (Parte 2)", "start": 138.15, "duration": 27.3, "takeaway": "Destaque: /reverse-any-video reconstrói vídeos em HTML editável e /style-sampling aplica 5 estilos virais!", "speech": "Completando o pacote Core temos três Skills impressionantes! A barra media-use cuida de locução, música, efeitos sonoros, avatares HeyGen, legendas sincronizadas e tratamento de cor com LUTs. A barra reverse-any-video faz engenharia reversa de um vídeo de referência frame a frame transformando-o num projeto HTML editável! E a barra style-sampling cria vídeos educativos completos em cinco estilos consagrados do YouTube!"}, {"slide": 7, "title": "S07 · As 3 Skills Sob Demanda: Figma, Slideshow e Remotion", "start": 165.46, "duration": 24.9, "takeaway": "3 Skills Sob Demanda: /figma (importa design), /slideshow (deck ao vivo) e /remotion-to-hyperframes.", "speech": "Além das seis Core Skills, o HyperFrames traz três Skills sob demanda para não sobrecarregar o contexto do agente sem necessidade: barra figma importa tokens e telas do Figma transformando layouts estáticos em movimento; barra slideshow cria apresentações interativas ao vivo com modo apresentador e notas sem precisar gerar MP4; e barra remotion-to-hyperframes migra projetos React Remotion validando a fidelidade visual quadro a quadro!"}, {"slide": 8, "title": "S08 · Frame.md: Seu Design System Traduzido para a Câmera", "start": 190.36, "duration": 26.13, "takeaway": "frame.md impede vídeos com 'cara de site', adaptando escala, tipografia e contraste para a lente da câmera!", "speech": "Um dos conceitos mais brilhantes do HyperFrames é o arquivo frame ponto md! Toda empresa tem um guia de design para web, mas nenhum foi escrito pensando numa câmera: quando um agente tenta fazer vídeo usando regras de site, saem fontes minúsculas e caras de dashboard! O frame ponto md inverte o design system para escala cinematográfica e traz mais de uma dúzia de presets prontos, como Bold Poster, BlockFrame e Code Editorial!"}, {"slide": 9, "title": "S09 · Pipeline do Motor: CLI, Linter, Producer e Escala Cloud", "start": 216.49, "duration": 25.05, "takeaway": "Pipeline industrial: Linter valida → Engine busca quadros c/ Motion Blur → Producer mixa ou escala na Lambda!", "speech": "Olhando por baixo do capô da engenharia, a stack é dividida em pacotes modulares impecáveis: o pacote Core e o Linter pegam erros de tempo e recursos faltantes antes de gastar CPU; o Engine e o Producer capturam os quadros com suporte a Motion Blur cinematográfico e mixagem multipista de áudio; e quando você precisa de escala industrial, há pacotes prontos para paralelizar a renderização na AWS Lambda, Cloud Run ou Kubernetes!"}, {"slide": 10, "title": "S10 · Comandos Essenciais para Começar Hoje no Seu Agente", "start": 241.54, "duration": 26.68, "takeaway": "Fluxo de 4 passos: skills add → hyperframes init/add → lint & preview → hyperframes render (MP4 pronto!).", "speech": "Para fechar e já sair usando hoje mesmo com Node 22 e FFmpeg: rode npx skills add heygen-com barra hyperframes para dar superpoderes de vídeo ao seu agente! Depois, com init, add, lint, preview e render, você transforma qualquer ideia, página web, documento ou gráfico em vídeos MP4 de altíssimo impacto! Todo o catálogo das nove Skills e guias oficiais já está organizado logo abaixo aqui no portal!"}];
+const vid = document.getElementById('vid');
+const fmt = s => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(Math.floor(s%60)).padStart(2,'0');
+
+document.getElementById('chaps').innerHTML = chaps.map((c, i) => `
+  <button class="chap-btn" id="cb-${i}" onclick="jump(${i})">
+    <div style="font-weight:700; color:#fff;"><span style="font-family:monospace; color:#60a5fa; margin-right:6px;">${fmt(c.start)}</span>${c.title}</div>
+    <div style="color:#94a3b8; margin-top:3px; font-size:11.5px;">${c.takeaway}</div>
+  </button>
+`).join('');
+
+function jump(i) {
+  vid.currentTime = chaps[i].start + 0.05;
+  vid.play().catch(() => {});
+}
+
+function syncUI(t) {
+  let idx = 0;
+  for (let i = 0; i < chaps.length; i++) if (t >= chaps[i].start) idx = i;
+  document.querySelectorAll('.chap-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  document.getElementById('cur-title').textContent = chaps[idx].title;
+  document.getElementById('cur-speech').textContent = '🎙️ "' + chaps[idx].speech + '"';
+}
+
+vid.addEventListener('timeupdate', () => syncUI(vid.currentTime));
+syncUI(0);
+</script>
+</body>
+</html>

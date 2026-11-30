@@ -4,12 +4,13 @@ Motor Oficial Reutilizável de Vídeo-Aulas do Agile Coach AI (tools/videoaula_b
 Suporta:
   1. Páginas de PDF (via PyMuPDF)
   2. Decks de Slides HTML (via Playwright 1920x1080)
-  3. Cards Visuais Gerados Automaticamente a partir de Markdown/Tópicos (via Pillow)
+  3. Cards Visuais Executivos gerados automaticamente a partir de Markdown/Tópicos (via Pillow)
 Adiciona barra inferior de estúdio ("PARA GRAVAR"), sintetiza voz neural pt-BR (edge-tts)
-e gera MP4 Full HD 1080p super leve para web/Vercel + JSON de capítulos por minutagem.
+e gera MP4 Full HD 1080p super leve para web/local + JSON de capítulos por minutagem.
 """
 
 import os
+import re
 import sys
 import json
 import time
@@ -28,6 +29,14 @@ FFMPEG = shutil.which("ffmpeg")
 FFPROBE = shutil.which("ffprobe")
 
 
+def clean_glyphs(text):
+    """Removes emoji codepoints unsupported by standard Windows TrueType fonts so no '□' boxes appear."""
+    if not text:
+        return ""
+    cleaned = re.sub(r"[\U00010000-\U0010ffff\u2600-\u27bf\ufe0f]", "", text)
+    return re.sub(r"\s{2,}", " ", cleaned).strip()
+
+
 def load_font(bold=False, size=24):
     candidates = (
         [r"C:\Windows\Fonts\segoeuib.ttf", r"C:\Windows\Fonts\arialbd.ttf"]
@@ -42,38 +51,41 @@ def load_font(bold=False, size=24):
 
 FONT_TAG = load_font(bold=True, size=20)
 FONT_TIP = load_font(bold=True, size=22)
-FONT_META = load_font(bold=False, size=19)
-FONT_CARD_BADGE = load_font(bold=True, size=22)
-FONT_CARD_TITLE = load_font(bold=True, size=48)
-FONT_CARD_SUB = load_font(bold=False, size=26)
+FONT_META = load_font(bold=True, size=18)
+FONT_CARD_BADGE = load_font(bold=True, size=21)
+FONT_CARD_TITLE = load_font(bold=True, size=46)
+FONT_CARD_SUB = load_font(bold=False, size=25)
+FONT_CARD_NUM = load_font(bold=True, size=19)
 FONT_CARD_BULLET_H = load_font(bold=True, size=26)
 FONT_CARD_BULLET_B = load_font(bold=False, size=22)
 
 
-def draw_card_slide(slide_cfg, accent_rgb, size=(1920, 972)):
-    """Renders a clean dark executive 16:9 slide for Markdown topics without an existing PDF/HTML slide."""
+def draw_card_slide(slide_cfg, accent_rgb, size=(1920, 976)):
+    """Renders a crisp dark executive 16:9 slide for topics without an existing PDF/HTML slide."""
     W, H = size
-    im = Image.new("RGB", (W, H), (9, 14, 28))
+    im = Image.new("RGB", (W, H), (8, 13, 26))
     draw = ImageDraw.Draw(im)
 
-    # Top accent stripe & subtle header card
+    # Top accent bar
     draw.rectangle([0, 0, W, 8], fill=accent_rgb)
-    badge = slide_cfg.get("badge", "MÓDULO COMPLEMENTAR")
-    draw.rounded_rectangle([80, 48, 80 + max(320, len(badge) * 14), 92], radius=8, fill=accent_rgb)
-    draw.text((98, 55), badge, font=FONT_CARD_BADGE, fill=(255, 255, 255))
 
-    title = slide_cfg.get("title", "")
-    draw.text((80, 114), title, font=FONT_CARD_TITLE, fill=(248, 250, 252))
+    badge = clean_glyphs(slide_cfg.get("badge", "MÓDULO OFICIAL"))
+    badge_w = max(300, int(draw.textlength(badge, font=FONT_CARD_BADGE)) + 44)
+    draw.rounded_rectangle([80, 44, 80 + badge_w, 88], radius=8, fill=accent_rgb)
+    draw.text((102, 52), badge, font=FONT_CARD_BADGE, fill=(255, 255, 255))
 
-    subtitle = slide_cfg.get("subtitle", "")
+    title = clean_glyphs(slide_cfg.get("title", ""))
+    draw.text((80, 108), title, font=FONT_CARD_TITLE, fill=(248, 250, 252))
+
+    subtitle = clean_glyphs(slide_cfg.get("subtitle", ""))
     if subtitle:
-        draw.text((80, 180), subtitle, font=FONT_CARD_SUB, fill=(148, 163, 184))
+        draw.text((80, 174), subtitle, font=FONT_CARD_SUB, fill=(148, 163, 184))
 
     bullets = slide_cfg.get("bullets", [])
     cols = 2 if len(bullets) > 2 else 1
     card_w = (W - 160 - (28 if cols == 2 else 0)) // cols
-    start_y = 248
-    row_h = 310 if len(bullets) <= 4 else 210
+    start_y = 240
+    row_h = 318 if len(bullets) <= 4 else 212
 
     for idx, b in enumerate(bullets[:6]):
         r = idx // cols
@@ -83,18 +95,23 @@ def draw_card_slide(slide_cfg, accent_rgb, size=(1920, 972)):
         x1 = x0 + card_w
         y1 = y0 + row_h
 
-        draw.rounded_rectangle([x0, y0, x1, y1], radius=16, fill=(17, 25, 45), outline=(42, 58, 92), width=2)
-        draw.rectangle([x0, y0 + 16, x0 + 6, y1 - 16], fill=accent_rgb)
+        draw.rounded_rectangle([x0, y0, x1, y1], radius=16, fill=(15, 23, 42), outline=(42, 58, 92), width=2)
+        draw.rectangle([x0, y0 + 18, x0 + 6, y1 - 18], fill=accent_rgb)
 
-        bh = b.get("heading", "")
-        bt = b.get("text", "")
-        draw.text((x0 + 28, y0 + 24), bh, font=FONT_CARD_BULLET_H, fill=(255, 255, 255))
+        # Clean numbered pill inside card
+        num_str = f"{idx + 1:02d}"
+        draw.rounded_rectangle([x0 + 26, y0 + 24, x0 + 70, y0 + 58], radius=7, fill=accent_rgb)
+        draw.text((x0 + 36, y0 + 28), num_str, font=FONT_CARD_NUM, fill=(255, 255, 255))
 
-        wrapped = textwrap.wrap(bt, width=52 if cols == 2 else 108)
-        ty = y0 + 68
+        bh = clean_glyphs(b.get("heading", ""))
+        bt = clean_glyphs(b.get("text", ""))
+        draw.text((x0 + 84, y0 + 25), bh, font=FONT_CARD_BULLET_H, fill=(255, 255, 255))
+
+        wrapped = textwrap.wrap(bt, width=54 if cols == 2 else 110)
+        ty = y0 + 76
         for line in wrapped[:6]:
             draw.text((x0 + 28, ty), line, font=FONT_CARD_BULLET_B, fill=(203, 213, 225))
-            ty += 32
+            ty += 34
 
     return im
 
@@ -115,7 +132,6 @@ def capture_html_slides(html_path, indices, tmp_dir):
         page = browser.new_page(viewport={"width": 1920, "height": 1080})
         page.goto(abs_url)
         page.wait_for_timeout(400)
-        # Hide any floating notes panel just in case
         page.add_style_tag(content=".notes-panel, aside.notes { display: none !important; }")
 
         for idx in missing:
@@ -157,17 +173,18 @@ def compose_studio_frame(raw_im, short_label, slide_num, total_slides, instructo
     draw.rectangle([0, STAGE_H, W, H], fill=(12, 18, 34))
     draw.line([(0, STAGE_H), (W, STAGE_H)], fill=(40, 56, 88), width=2)
 
-    pill_text = f" {short_label}  •  Slide {slide_num:02d}/{total_slides:02d} "
-    pill_w = max(310, len(pill_text) * 11)
+    pill_text = clean_glyphs(f"{short_label}  •  Slide {slide_num:02d}/{total_slides:02d}")
+    pill_w = int(draw.textlength(pill_text, font=FONT_TAG)) + 34
     draw.rounded_rectangle([28, STAGE_H + 14, 28 + pill_w, STAGE_H + 46], radius=8, fill=accent_rgb)
-    draw.text((38, STAGE_H + 17), pill_text, font=FONT_TAG, fill=(255, 255, 255))
+    draw.text((45, STAGE_H + 17), pill_text, font=FONT_TAG, fill=(255, 255, 255))
 
-    inst_text = f"🎙️ {instructor}"
-    draw.text((W - max(320, len(inst_text) * 11), STAGE_H + 17), inst_text, font=FONT_META, fill=(148, 163, 184))
+    inst_text = "NARRAÇÃO NEURAL: " + clean_glyphs(instructor)
+    inst_w = int(draw.textlength(inst_text, font=FONT_META))
+    draw.text((W - inst_w - 32, STAGE_H + 18), inst_text, font=FONT_META, fill=(148, 163, 184))
 
-    tip_str = f"PARA GRAVAR:  {takeaway}"
-    if len(tip_str) > 120:
-        tip_str = tip_str[:117] + "..."
+    tip_str = "PARA GRAVAR:  " + clean_glyphs(takeaway)
+    if len(tip_str) > 122:
+        tip_str = tip_str[:119] + "..."
     draw.text((30, STAGE_H + 56), tip_str, font=FONT_TIP, fill=(248, 250, 252))
 
     prog_w = int((slide_num / total_slides) * W)
@@ -267,7 +284,7 @@ def build_from_spec(spec_path):
     spec = json.load(open(spec_path, encoding="utf-8"))
     slides = spec["slides"]
     total = len(slides)
-    accent = tuple(spec.get("accent_rgb", [13, 148, 136]))
+    accent = tuple(spec.get("accent_rgb", [37, 99, 235]))
     short_label = spec["short_label"]
     instructor = spec["instructor"]
     default_voice = spec.get("voice", "pt-BR-AntonioNeural")
@@ -277,7 +294,6 @@ def build_from_spec(spec_path):
     os.makedirs(tmp_dir, exist_ok=True)
 
     print(f"[1/4] Preparing {total} Full-HD frames for '{spec['title']}'...")
-    # Group HTML slides by file to capture in one browser session
     html_groups = {}
     for s in slides:
         if s["source"]["type"] == "html_slide":

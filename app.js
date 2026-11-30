@@ -290,6 +290,34 @@ async function loadAndMigrateContent() {
             const contentArea = document.createElement('div');
             contentArea.className = 'kb-page-content';
 
+            if (viewId === 'kb-scrum') {
+                const scrumChaps = [{"slide": 1, "title": "S01 · O Que Realmente é o Scrum (Scrum Guide 2020)", "start": 0.0, "duration": 27.26, "takeaway": "Scrum não é metodologia rígida: é um framework leve e adaptativo para resolver problemas complexos."}, {"slide": 2, "title": "S02 · Empirismo, Os 3 Pilares e Os 5 Valores", "start": 27.26, "duration": 29.54, "takeaway": "3 Pilares do Empirismo: Transparência + Inspeção + Adaptação (sustentados pelos 5 Valores do Scrum)."}, {"slide": 3, "title": "S03 · As 3 Responsabilidades do Scrum Team (2020)", "start": 56.79, "duration": 30.38, "takeaway": "Scrum Team único e sem hierarquia: PO (valor e ordem) + Scrum Master (eficácia) + Developers (incremento)."}, {"slide": 4, "title": "S04 · The Sprint e as 3 Perguntas da Sprint Planning", "start": 87.17, "duration": 27.47, "takeaway": "Sprint Planning responde 3 tópicos: 1. Por quê? (Sprint Goal) → 2. O quê? (Itens) → 3. Como? (Plano)."}, {"slide": 5, "title": "S05 · Daily Scrum, Sprint Review e Sprint Retrospective", "start": 114.64, "duration": 26.22, "takeaway": "Daily = 15m fixos dos Developers; Review = inspeciona Produto c/ stakeholders; Retro = melhora o Time."}, {"slide": 6, "title": "S06 · Os 3 Artefatos e Seus 3 Compromissos Oficiais", "start": 140.86, "duration": 29.75, "takeaway": "Casamentos oficiais: Product Backlog=Product Goal • Sprint Backlog=Sprint Goal • Increment=DoD!"}, {"slide": 7, "title": "S07 · Estrutura Clássica de um Board Scrum na Prática", "start": 170.62, "duration": 25.98, "takeaway": "Diferença prática: o Board Kanban é fluxo contínuo perpétuo; o Board Scrum reseta a cada nova Sprint."}, {"slide": 8, "title": "S08 · Raio-X de um Board Scrum Saudável (Alta Performance)", "start": 196.6, "duration": 29.15, "takeaway": "Scrum saudável: itens refinados antes, poucas frentes abertas e entregas fechando ao longo de toda a Sprint!"}, {"slide": 9, "title": "S09 · Os 5 Sinais de um Scrum Disfuncional ('Zombie Scrum')", "start": 225.75, "duration": 32.73, "takeaway": "Fuja da mini-cascata na Sprint: 'Em Progresso' lotado e tudo 'quase pronto' no fim = zero agilidade real."}, {"slide": 10, "title": "S10 · Quando Usar Scrum vs. Kanban vs. Scrumban", "start": 258.48, "duration": 27.54, "takeaway": "Demanda planejável em ciclos = Scrum brilha; fila volátil diária = Kanban ou híbrido Scrumban c/ limite de WIP!"}, {"slide": 11, "title": "S11 · Dinâmicas Práticas para Turbinar as Cerimônias", "start": 286.02, "duration": 30.62, "takeaway": "Dica prática: conduza a Daily da direita para a esquerda no quadro ('Pare de começar e comece a terminar!')."}, {"slide": 12, "title": "S12 · Cola Mental 3-5-3: Como Nunca Mais Esquecer o Scrum", "start": 316.64, "duration": 32.18, "takeaway": "Código Mental 3-3-5-3: 3 Pilares • 3 Papéis • 5 Eventos • 3 Artefatos (+ seus 3 Compromissos oficiais)!"}];
+                const fmtSec = (sec) => String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(Math.floor(sec % 60)).padStart(2, '0');
+                const vidBanner = document.createElement('div');
+                vidBanner.style.cssText = 'margin-bottom:26px; background:#090e1c; border:1px solid #1e293b; border-radius:12px; overflow:hidden; box-shadow:0 8px 24px rgba(15,23,42,0.16);';
+                vidBanner.innerHTML = `
+                    <div style="padding:12px 18px; background:#0f172a; border-bottom:1px solid #1e293b; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                        <span style="font-size:13px; font-weight:700; color:#f8fafc;">🔵 Vídeo-Aula Completa de Scrum (Full HD 1080p · 5m48s · Voz Neural pt-BR)</span>
+                        <a href="assets/videos/Videoaula_Completa_Scrum.mp4" download="Videoaula_Completa_Scrum.mp4" style="background:#2563eb; color:#fff; text-decoration:none; padding:5px 12px; border-radius:6px; font-size:12px; font-weight:700;">⬇️ Baixar MP4 (4,1 MB)</a>
+                    </div>
+                    <video id="kb-scrum-video" src="assets/videos/Videoaula_Completa_Scrum.mp4" controls preload="metadata" style="width:100%; display:block; background:#000; aspect-ratio:16/9;"></video>
+                    <div style="padding:14px 16px; background:#0f172a; border-top:1px solid #1e293b;">
+                        <div style="font-size:11.5px; font-weight:700; color:#94a3b8; text-transform:uppercase; margin-bottom:9px;">
+                            📑 Índice dos 12 Slides de Scrum (Clique para pular direto na explicação):
+                        </div>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:8px; max-height:240px; overflow-y:auto;">
+                            ${scrumChaps.map(ch => `
+                                <button type="button" onclick="(function(){var v=document.getElementById('kb-scrum-video'); if(v){v.currentTime=${ch.start}+0.05; v.play().catch(function(){});}})()" style="text-align:left; background:#162036; border:1px solid #293856; border-radius:8px; padding:8px 10px; color:#e2e8f0; cursor:pointer; font-size:12px;">
+                                    <div style="font-weight:700; color:#f8fafc;"><span style="font-family:monospace; color:#60a5fa; margin-right:6px;">${fmtSec(ch.start)}</span>${ch.title}</div>
+                                    <div style="color:#94a3b8; font-size:11px; margin-top:2px;">${ch.takeaway}</div>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                contentArea.appendChild(vidBanner);
+            }
+
             layout.appendChild(sidebar);
             layout.appendChild(contentArea);
             container.appendChild(layout);
