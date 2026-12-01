@@ -25,6 +25,9 @@ import fitz
 import edge_tts
 from PIL import Image, ImageDraw, ImageFont
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tts_pronunciation import prepare_tts_text
+
 FFMPEG = shutil.which("ffmpeg")
 FFPROBE = shutil.which("ffprobe")
 
@@ -199,8 +202,8 @@ async def synthesize_speeches(slides, default_voice, rate, tmp_dir):
 
     async def one(i, item):
         mp3_path = os.path.join(tmp_dir, f"speech_{i:03d}.mp3")
-        text = item["speech"].strip()
         voice = item.get("voice", default_voice)
+        text = prepare_tts_text(item["speech"].strip(), voice)
         h = hashlib.md5((voice + "|" + rate + "|" + text).encode("utf-8")).hexdigest()[:10]
         stamp_path = os.path.join(tmp_dir, f"speech_{i:03d}.{h}.ok")
         if os.path.exists(mp3_path) and os.path.exists(stamp_path) and os.path.getsize(mp3_path) > 1500:
@@ -287,8 +290,8 @@ def build_from_spec(spec_path):
     accent = tuple(spec.get("accent_rgb", [37, 99, 235]))
     short_label = spec["short_label"]
     instructor = spec["instructor"]
-    default_voice = spec.get("voice", "pt-BR-AntonioNeural")
-    rate = spec.get("rate", "+10%")
+    default_voice = spec.get("voice", "pt-BR-ThalitaMultilingualNeural")
+    rate = spec.get("rate", "+6%")
 
     tmp_dir = spec.get("tmp_dir") or os.path.join("scratch", "videoaula_tmp_" + spec["id"])
     os.makedirs(tmp_dir, exist_ok=True)

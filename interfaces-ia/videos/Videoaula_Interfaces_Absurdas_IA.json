@@ -1,0 +1,66 @@
+{
+  "id": "interfaces_absurdas_ia",
+  "title": "Masterclass: Criando Interfaces Absurdas com IA (Design System Vivo, Dashboard SaaS e App Zero-JS)",
+  "instructor": "Kit Prático • Design System + Dashboard + App Mobile",
+  "videoUrl": "interfaces-ia/videos/Videoaula_Interfaces_Absurdas_IA.mp4",
+  "total_duration": 227.67,
+  "size_mb": 2.81,
+  "chapters": [
+    {
+      "slide": 1,
+      "title": "S01 · Por Que a IA Gera Telas Genéricas — E Como Virar o Jogo",
+      "start": 0.0,
+      "duration": 31.02,
+      "takeaway": "Segredo de UI com IA: 1. Extrair Design System Vivo → 2. Travar Tokens → 3. Esqueleto DOM + Checklist!"
+    },
+    {
+      "slide": 2,
+      "title": "S02 · A Stack do Kit: Beleza Extrema em HTML5, CSS3, SVG e WebGL",
+      "start": 31.02,
+      "duration": 26.06,
+      "takeaway": "Stack Premium: CSS Custom Properties + Outfit/Inter + SVG puro + Zero Emojis + WebGL/Motion sutil!"
+    },
+    {
+      "slide": 3,
+      "title": "S03 · Passo 1: Prompt para Extrair o Design System v2",
+      "start": 57.08,
+      "duration": 29.8,
+      "takeaway": "Extract Design System v2 proíbe a IA de inventar estilos: gera a bíblia visual viva que blinda todas as telas!"
+    },
+    {
+      "slide": 4,
+      "title": "S04 · Passo 2: Prompt do Dashboard SaaS (Cadence Analytics)",
+      "start": 86.88,
+      "duration": 27.04,
+      "takeaway": "Prompts de alto nível entregam a árvore exata do DOM e restrições negativas (o que NUNCA gerar)!"
+    },
+    {
+      "slide": 5,
+      "title": "S05 · Truques de Ouro do Dashboard: Matemática de SVG e Escala Relativa",
+      "start": 113.92,
+      "duration": 34.65,
+      "takeaway": "Ensine à IA a fórmula do Donut (C=2πr), escala relativa no Funil (100→64→42→24%) e fill-box nos dots SVG!"
+    },
+    {
+      "slide": 6,
+      "title": "S06 · Passo 3: App Mobile Navegável com ZERO JavaScript (Cadence Run)",
+      "start": 148.57,
+      "duration": 29.78,
+      "takeaway": "Protótipo mobile zero-JS: radios ocultos + seletor CSS (~) + cuidado com conflitos globais de tags como <nav>!"
+    },
+    {
+      "slide": 7,
+      "title": "S07 · Fotos Sem Links Quebrados & Estética de App de Consumo",
+      "start": 178.34,
+      "duration": 27.14,
+      "takeaway": "Use picsum.photos/seed + overlay de gradiente obrigatório + Checklist Final no rodapé de todo prompt de UI!"
+    },
+    {
+      "slide": 8,
+      "title": "S08 · Explore Agora as 3 Demos Vivas & Todos os Prompts no Portal",
+      "start": 205.48,
+      "duration": 22.19,
+      "takeaway": "Aplique hoje: Prompt 1 (Extrair Design System) → reutilize os tokens nos moldes dos Prompts 2 e 3!"
+    }
+  ]
+}

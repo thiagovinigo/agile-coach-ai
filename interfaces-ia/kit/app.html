@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadence Run App</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@200;300;400;500&display=swap">
+  
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Design System CSS -->
+  <link rel="stylesheet" href="assets/css/design-system.css">
+
+  <style>
+    /* Mecânica e variáveis base (complementando o DS) */
+    body {
+      margin: 0;
+      background: var(--bg-0);
+      color: var(--text);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage {
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone {
+      width: 390px;
+      height: 844px;
+      border-radius: 40px;
+      border: 1px solid var(--border-m);
+      overflow: hidden;
+      background: var(--bg-1);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: var(--glow-md);
+    }
+
+    /* Radios invisíveis */
+    .phone > input[name="nav"] {
+      display: none;
+    }
+
+    /* Statusbar */
+    .statusbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--heading);
+      z-index: 50;
+    }
+    .statusbar .time { margin-left: 4px; }
+    .statusbar .icons { display: flex; gap: 6px; margin-right: 4px; }
+
+    /* Screens Container */
+    .screens {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Screen Setup */
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      padding: 16px;
+      height: 100%;
+      overflow: hidden;
+      animation: screen-in 0.35s var(--ease-out);
+    }
+
+    @keyframes screen-in {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* Roteamento puramente CSS */
+    #nav-inicio:checked     ~ .screens #s-inicio     { display: flex; }
+    #nav-atividades:checked ~ .screens #s-atividades { display: flex; }
+    #nav-correr:checked     ~ .screens #s-correr     { display: flex; }
+    #nav-plano:checked      ~ .screens #s-plano      { display: flex; }
+    #nav-perfil:checked     ~ .screens #s-perfil     { display: flex; }
+    #nav-detalhe:checked    ~ .screens #s-detalhe    { display: flex; }
+
+    /* Tabbar */
+    .tabbar {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 12px 16px 24px;
+      background: rgba(10, 10, 24, 0.95);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-s);
+      z-index: 50;
+    }
+    .tabbar label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.2s;
+      width: 56px;
+    }
+    .tabbar label i { font-size: 20px; }
+
+    /* Aba ativa */
+    #nav-inicio:checked     ~ .tabbar label[for="nav-inicio"],
+    #nav-atividades:checked ~ .tabbar label[for="nav-atividades"],
+    #nav-plano:checked      ~ .tabbar label[for="nav-plano"],
+    #nav-perfil:checked     ~ .tabbar label[for="nav-perfil"] {
+      color: var(--accent);
+    }
+
+    /* Botão Correr Central */
+    .tabbar label.tab-run {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-light), var(--accent-dark));
+      color: #fff !important;
+      justify-content: center;
+      margin-top: -36px;
+      box-shadow: var(--glow-md);
+      border: 6px solid var(--bg-1);
+    }
+    .tabbar label.tab-run i { font-size: 24px; margin-left: 2px; }
+    .tabbar label.tab-run span { display: none; }
+
+    /* Componentes Genéricos */
+    .title-lg { font-family: var(--font-head); font-size: 28px; color: var(--heading); font-weight: 300; }
+    .title-md { font-family: var(--font-head); font-size: 20px; color: var(--heading); font-weight: 300; }
+    .text-sm { font-size: 13px; color: var(--muted); line-height: 1.4; }
+    .text-xs { font-size: 11px; color: var(--muted); line-height: 1.4; }
+    .text-accent { color: var(--accent); }
+    
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-s);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-clickable {
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .card-clickable:active {
+      background: rgba(255,255,255,0.06);
+    }
+
+    .photo-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      flex-shrink: 0;
+    }
+    .photo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--bg-0) 10%, transparent 60%);
+    }
+    .photo-content {
+      position: absolute;
+      inset: 0;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .chip-row {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .chip {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-s);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chip-active {
+      background: rgba(20, 184, 166, 0.15);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 500;
+    }
+    
+    .badge-accent {
+      background: var(--accent);
+      color: var(--bg-1);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .badge-ghost {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      color: var(--heading);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* SVG Progress Ring */
+    .progress-ring { transform: rotate(-90deg); }
+    .progress-ring circle { fill: transparent; stroke-width: 6; }
+    .progress-ring .bg { stroke: rgba(255,255,255,0.1); }
+    .progress-ring .fg { stroke: var(--accent); stroke-dasharray: 251.3; stroke-dashoffset: 47.7; stroke-linecap: round; } 
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="phone">
+
+      <!-- 1) RADIOS DE NAVEGAÇÃO -->
+      <input type="radio" name="nav" id="nav-inicio" checked>
+      <input type="radio" name="nav" id="nav-atividades">
+      <input type="radio" name="nav" id="nav-correr">
+      <input type="radio" name="nav" id="nav-plano">
+      <input type="radio" name="nav" id="nav-perfil">
+      <input type="radio" name="nav" id="nav-detalhe">
+
+      <!-- 2) STATUSBAR -->
+      <div class="statusbar">
+        <div class="time">9:41</div>
+        <div class="icons">
+          <i class="fa-solid fa-signal"></i>
+          <i class="fa-solid fa-wifi"></i>
+          <i class="fa-solid fa-battery-full"></i>
+        </div>
+      </div>
+
+      <!-- 3) TELAS -->
+      <div class="screens">
+        
+        <!-- S-INICIO -->
+        <section class="screen" id="s-inicio">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h1 class="title-lg" style="font-size:24px;">Bom dia, Lucas</h1>
+            <img src="https://picsum.photos/seed/user/100/100" style="width:40px; height:40px; border-radius:50%; object-fit:cover; border:1px solid var(--border-m);" alt="">
+          </div>
+
+          <div class="photo-wrapper" style="height: 250px;">
+            <img src="https://picsum.photos/seed/dawn/600/400" alt="">
+            <div class="photo-overlay"></div>
+            <div class="photo-content" style="align-items:center; text-align:center; padding-bottom:24px;">
+              <h2 class="title-md">Meta da semana</h2>
+              <div style="position:relative; width:110px; height:110px; margin: 12px 0;">
+                <svg class="progress-ring" viewBox="0 0 100 100" style="width:110px; height:110px;">
+                  <circle class="bg" cx="50" cy="50" r="40"></circle>
+                  <circle class="fg" cx="50" cy="50" r="40"></circle>
+                </svg>
+                <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-head); font-size:26px; font-weight:300; color:var(--heading);">81%</div>
+              </div>
+              <div class="text-sm">32,4 / 40 km</div>
+            </div>
+          </div>
+
+          <div class="chip-row">
+            <div class="chip"><i class="fa-solid fa-stopwatch text-accent"></i> Pace 5'12"</div>
+            <div class="chip"><i class="fa-solid fa-clock text-accent"></i> Tempo 2h48</div>
+            <div class="chip"><i class="fa-solid fa-mountain text-accent"></i> Elevação 284m</div>
+          </div>
+
+          <div class="card">
+            <div class="text-xs text-accent" style="text-transform:uppercase; font-weight:600; letter-spacing:0.1em;">Próximo treino</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+              <div>
+                <div class="title-md" style="font-size:18px;">Intervalado 6×800m</div>
+                <div class="text-sm">amanhã</div>
+              </div>
+              <div class="badge-ghost" style="border:1px solid var(--border-m);">Pace alvo 4'15"</div>
+            </div>
+          </div>
+
+          <h3 class="title-md" style="font-size:18px;">Recentes</h3>
+          
+          <label for="nav-detalhe" class="card card-clickable" style="flex-direction:row; align-items:center; padding:12px; gap:16px;">
+            <div class="photo-wrapper" style="width:48px; height:48px; border-radius:10px;">
+              <img src="https://picsum.photos/seed/road/100/100" alt="">
+              <div class="photo-overlay" style="background:linear-gradient(to top, var(--bg-1) 0%, transparent 100%);"></div>
+            </div>
+            <div style="flex:1;">
+              <div class="text-sm" style="font-weight:500; color:var(--heading); font-size:15px;">Rodagem leve</div>
+              <div class="text-xs">Ontem</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="text-sm" style="font-weight:600; color:var(--heading);">8.2 km</div>
+              <div class="text-xs text-accent">5'20" /km</div>
+            </div>
+          </label>
+          
+          <label for="nav-detalhe" class="card card-clickable" style="flex-direction:row; align-items:center; padding:12px; gap:16px;">
+            <div class="photo-wrapper" style="width:48px; height:48px; border-radius:10px;">
+              <img src="https://picsum.photos/seed/shoes/100/100" alt="">
+              <div class="photo-overlay" style="background:linear-gradient(to top, var(--bg-1) 0%, transparent 100%);"></div>
+            </div>
+            <div style="flex:1;">
+              <div class="text-sm" style="font-weight:500; color:var(--heading); font-size:15px;">Tiro 400m</div>
+              <div class="text-xs">Terça-feira</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="text-sm" style="font-weight:600; color:var(--heading);">6.0 km</div>
+              <div class="text-xs text-accent">4'45" /km</div>
+            </div>
+          </label>
+        </section>
+
+        <!-- S-ATIVIDADES -->
+        <section class="screen" id="s-atividades">
+          <h1 class="title-lg" style="font-size:26px;">Atividades</h1>
+          <div class="chip-row">
+            <div class="chip chip-active">Tudo</div>
+            <div class="chip">Longão</div>
+            <div class="chip">Intervalado</div>
+            <div class="chip">Base</div>
+          </div>
+
+          <label for="nav-detalhe" class="photo-wrapper card-clickable" style="height:150px; display:flex; flex-direction:column; justify-content:flex-end;">
+            <img src="https://picsum.photos/seed/trail2/600/350" alt="" style="position:absolute; inset:0;">
+            <div class="photo-overlay"></div>
+            <div class="photo-content">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:auto;">
+                <span class="badge-ghost">Longão</span>
+                <span class="badge-accent">Recorde 5K</span>
+              </div>
+              <div style="margin-top:16px;">
+                <h3 class="title-md" style="margin-bottom:2px;">Longão de domingo</h3>
+                <div class="text-sm">Ontem</div>
+                <div style="display:flex; gap:16px; margin-top:8px;">
+                  <div class="text-xs" style="color:var(--heading);"><i class="fa-solid fa-route text-accent" style="width:14px;"></i> 18.4 km</div>
+                  <div class="text-xs" style="color:var(--heading);"><i class="fa-solid fa-clock text-accent" style="width:14px;"></i> 1h38</div>
+                  <div class="text-xs" style="color:var(--heading);"><i class="fa-solid fa-bolt text-accent" style="width:14px;"></i> 5'20"</div>
+                </div>
+              </div>
+            </div>
+          </label>
+
+          <label for="nav-detalhe" class="photo-wrapper card-clickable" style="height:150px; display:flex; flex-direction:column; justify-content:flex-end;">
+            <img src="https://picsum.photos/seed/city/600/350" alt="" style="position:absolute; inset:0;">
+            <div class="photo-overlay"></div>
+            <div class="photo-content">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:auto;">
+                <span class="badge-ghost">Rodagem</span>
+              </div>
+              <div style="margin-top:16px;">
+                <h3 class="title-md" style="margin-bottom:2px;">Corrida noturna</h3>
+                <div class="text-sm">Sexta-feira</div>
+                <div style="display:flex; gap:16px; margin-top:8px;">
+                  <div class="text-xs" style="color:var(--heading);"><i class="fa-solid fa-route text-accent" style="width:14px;"></i> 8.2 km</div>
+                  <div class="text-xs" style="color:var(--heading);"><i class="fa-solid fa-clock text-accent" style="width:14px;"></i> 44m</div>
+                  <div class="text-xs" style="color:var(--heading);"><i class="fa-solid fa-bolt text-accent" style="width:14px;"></i> 5'25"</div>
+                </div>
+              </div>
+            </div>
+          </label>
+
+          <label for="nav-detalhe" class="photo-wrapper card-clickable" style="height:150px; display:flex; flex-direction:column; justify-content:flex-end;">
+            <img src="https://picsum.photos/seed/run3/600/350" alt="" style="position:absolute; inset:0;">
+            <div class="photo-overlay"></div>
+            <div class="photo-content">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:auto;">
+                <span class="badge-ghost">Intervalado</span>
+              </div>
+              <div style="margin-top:16px;">
+                <h3 class="title-md" style="margin-bottom:2px;">Tiros na pista</h3>
+                <div class="text-sm">Terça-feira</div>
+                <div style="display:flex; gap:16px; margin-top:8px;">
+                  <div class="text-xs" style="color:var(--heading);"><i class="fa-solid fa-route text-accent" style="width:14px;"></i> 6.0 km</div>
+                  <div class="text-xs" style="color:var(--heading);"><i class="fa-solid fa-clock text-accent" style="width:14px;"></i> 28m</div>
+                  <div class="text-xs" style="color:var(--heading);"><i class="fa-solid fa-bolt text-accent" style="width:14px;"></i> 4'45"</div>
+                </div>
+              </div>
+            </div>
+          </label>
+        </section>
+
+        <!-- S-CORRER -->
+        <section class="screen" id="s-correr" style="text-align:center; padding: 24px 24px;">
+          <div style="height:180px; display:flex; align-items:center; justify-content:center; position:relative;">
+            <svg width="240" height="160" viewBox="0 0 240 160" style="overflow:visible;">
+              <defs>
+                <linearGradient id="mapGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="var(--accent-light)"/>
+                  <stop offset="100%" stop-color="var(--accent-dark)"/>
+                </linearGradient>
+              </defs>
+              <path d="M 10,140 Q 60,150 90,90 T 170,40 T 220,100" fill="none" stroke="url(#mapGrad)" stroke-width="6" stroke-linecap="round"/>
+              <g transform="translate(220, 100)" style="transform-box: fill-box; transform-origin: center;">
+                <circle cx="0" cy="0" r="14" fill="var(--accent)">
+                  <animate attributeName="r" values="8;20;8" dur="2s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="0.8;0;0.8" dur="2s" repeatCount="indefinite" />
+                </circle>
+                <circle cx="0" cy="0" r="6" fill="#fff" />
+              </g>
+            </svg>
+          </div>
+          
+          <div style="margin:16px 0;">
+            <div style="font-family:var(--font-head); font-weight:200; font-size:90px; line-height:1; color:var(--heading);">5'04"</div>
+            <div class="text-xs" style="letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-top:8px;">Pace atual</div>
+          </div>
+
+          <div style="display:flex; justify-content:space-around; margin-bottom:32px;">
+            <div>
+              <div style="font-family:var(--font-head); font-size:36px; font-weight:300; color:var(--heading);">4,2</div>
+              <div class="text-xs">km</div>
+            </div>
+            <div>
+              <div style="font-family:var(--font-head); font-size:36px; font-weight:300; color:var(--heading);">21:18</div>
+              <div class="text-xs">tempo</div>
+            </div>
+          </div>
+
+          <div style="text-align:left; margin-bottom:32px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="text-xs" style="text-transform:uppercase; letter-spacing:0.1em;">Zonas de FC</span>
+              <span class="text-accent text-sm" style="font-weight:600;"><i class="fa-solid fa-heart" style="margin-right:4px;"></i>152 bpm</span>
+            </div>
+            <div style="display:flex; height:12px; gap:4px;">
+              <div style="flex:1; background:rgba(255,255,255,0.05); border-radius:6px;"></div>
+              <div style="flex:1; background:rgba(255,255,255,0.05); border-radius:6px;"></div>
+              <div style="flex:1; background:var(--accent); border-radius:6px; box-shadow:var(--glow-sm);"></div>
+              <div style="flex:1; background:rgba(255,255,255,0.05); border-radius:6px;"></div>
+              <div style="flex:1; background:rgba(255,255,255,0.05); border-radius:6px;"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:6px;">
+              <span class="text-xs">Z1</span>
+              <span class="text-xs text-accent" style="font-weight:600;">Z3</span>
+              <span class="text-xs">Z5</span>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:center; align-items:center; gap:24px; margin-top:auto;">
+            <label for="nav-atividades" class="card-clickable" style="display:flex; align-items:center; justify-content:center; width:64px; height:64px; border-radius:50%; background:linear-gradient(135deg, var(--accent-light), var(--accent-dark)); box-shadow:var(--glow-md); color:#fff; cursor:pointer;">
+              <i class="fa-solid fa-pause" style="font-size:24px;"></i>
+            </label>
+            <label for="nav-atividades" class="card-clickable text-sm" style="padding:14px 28px; border-radius:999px; border:1px solid var(--border-m); color:var(--text); cursor:pointer;">
+              Finalizar
+            </label>
+          </div>
+        </section>
+
+        <!-- S-DETALHE -->
+        <section class="screen" id="s-detalhe" style="padding:0; gap:0;">
+          <div class="photo-wrapper" style="height: 190px; margin: 0; border-radius: 0;">
+            <img src="https://picsum.photos/seed/trail3/600/300" alt="">
+            <div class="photo-overlay"></div>
+            
+            <label for="nav-atividades" class="card-clickable" style="position:absolute; top:16px; left:16px; z-index:20; display:flex; gap:8px; align-items:center; background:rgba(6,6,16,0.7); backdrop-filter:blur(8px); padding:8px 16px; border-radius:999px;">
+              <i class="fa-solid fa-chevron-left text-accent"></i> <span class="text-sm" style="color:var(--heading); font-weight:500;">Atividades</span>
+            </label>
+            
+            <div class="photo-content">
+              <h1 class="title-lg" style="margin-bottom:4px; font-size:26px;">Longão de domingo</h1>
+              <div class="text-sm">14 de Maio · 06:30</div>
+            </div>
+          </div>
+
+          <div style="padding:16px; display:flex; flex-direction:column; gap:24px;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div class="card" style="align-items:center; padding:16px 8px;">
+                <div class="text-xs" style="text-transform:uppercase; letter-spacing:0.05em;">Distância</div>
+                <div style="font-family:var(--font-head); font-size:24px; font-weight:300; color:var(--heading);">18.4 <span style="font-size:12px; color:var(--muted);">km</span></div>
+              </div>
+              <div class="card" style="align-items:center; padding:16px 8px;">
+                <div class="text-xs" style="text-transform:uppercase; letter-spacing:0.05em;">Tempo</div>
+                <div style="font-family:var(--font-head); font-size:24px; font-weight:300; color:var(--heading);">1:38:12</div>
+              </div>
+              <div class="card" style="align-items:center; padding:16px 8px;">
+                <div class="text-xs" style="text-transform:uppercase; letter-spacing:0.05em;">Pace Médio</div>
+                <div style="font-family:var(--font-head); font-size:24px; font-weight:300; color:var(--heading);">5'20"</div>
+              </div>
+              <div class="card" style="align-items:center; padding:16px 8px;">
+                <div class="text-xs" style="text-transform:uppercase; letter-spacing:0.05em;">FC Média</div>
+                <div style="font-family:var(--font-head); font-size:24px; font-weight:300; color:var(--heading);">148 <span style="font-size:12px; color:var(--muted);">bpm</span></div>
+              </div>
+              <div class="card" style="align-items:center; padding:16px 8px;">
+                <div class="text-xs" style="text-transform:uppercase; letter-spacing:0.05em;">Cadência</div>
+                <div style="font-family:var(--font-head); font-size:24px; font-weight:300; color:var(--heading);">168 <span style="font-size:12px; color:var(--muted);">spm</span></div>
+              </div>
+              <div class="card" style="align-items:center; padding:16px 8px;">
+                <div class="text-xs" style="text-transform:uppercase; letter-spacing:0.05em;">Calorias</div>
+                <div style="font-family:var(--font-head); font-size:24px; font-weight:300; color:var(--heading);">1.240</div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="title-md" style="margin-bottom:16px; font-size:18px;">Pace por km</h3>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div class="text-xs" style="width:16px; text-align:right;">1</div>
+                  <div style="flex:1; height:6px; background:rgba(255,255,255,0.05); border-radius:3px;">
+                    <div style="width:70%; height:100%; background:var(--muted); border-radius:3px;"></div>
+                  </div>
+                  <div class="text-sm" style="width:40px; text-align:right;">5'30"</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div class="text-xs" style="width:16px; text-align:right;">2</div>
+                  <div style="flex:1; height:6px; background:rgba(255,255,255,0.05); border-radius:3px;">
+                    <div style="width:68%; height:100%; background:var(--muted); border-radius:3px;"></div>
+                  </div>
+                  <div class="text-sm" style="width:40px; text-align:right;">5'25"</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div class="text-xs" style="width:16px; text-align:right;">3</div>
+                  <div style="flex:1; height:6px; background:rgba(255,255,255,0.05); border-radius:3px;">
+                    <div style="width:60%; height:100%; background:var(--accent); border-radius:3px; box-shadow:var(--glow-sm);"></div>
+                  </div>
+                  <div class="text-sm text-accent" style="font-weight:600; width:40px; text-align:right;">5'10"</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div class="text-xs" style="width:16px; text-align:right;">4</div>
+                  <div style="flex:1; height:6px; background:rgba(255,255,255,0.05); border-radius:3px;">
+                    <div style="width:65%; height:100%; background:var(--muted); border-radius:3px;"></div>
+                  </div>
+                  <div class="text-sm" style="width:40px; text-align:right;">5'18"</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div class="text-xs" style="width:16px; text-align:right;">5</div>
+                  <div style="flex:1; height:6px; background:rgba(255,255,255,0.05); border-radius:3px;">
+                    <div style="width:64%; height:100%; background:var(--muted); border-radius:3px;"></div>
+                  </div>
+                  <div class="text-sm" style="width:40px; text-align:right;">5'15"</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div class="text-xs" style="width:16px; text-align:right;">6</div>
+                  <div style="flex:1; height:6px; background:rgba(255,255,255,0.05); border-radius:3px;">
+                    <div style="width:66%; height:100%; background:var(--muted); border-radius:3px;"></div>
+                  </div>
+                  <div class="text-sm" style="width:40px; text-align:right;">5'22"</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- S-PLANO -->
+        <section class="screen" id="s-plano">
+          <h1 class="title-lg" style="font-size:26px;">Meu Plano</h1>
+          
+          <div class="photo-wrapper" style="height:140px;">
+            <img src="https://picsum.photos/seed/shoes2/600/300" alt="">
+            <div class="photo-overlay" style="background:rgba(10,10,24,0.75);"></div>
+            <div class="photo-content" style="justify-content:center; text-align:center;">
+              <h2 class="title-lg" style="margin-bottom:4px; font-size:22px;">Sub-50 nos 10K</h2>
+              <div class="text-sm" style="margin-bottom:16px;">Semana 6 de 12</div>
+              <div style="height:6px; background:rgba(255,255,255,0.1); border-radius:3px; width:80%; margin:0 auto; position:relative; overflow:hidden;">
+                <div style="position:absolute; top:0; left:0; height:100%; width:50%; background:var(--accent);"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:0; overflow:hidden;">
+            <div style="padding:10px 16px; border-bottom:1px solid var(--border-s); display:flex; align-items:center; gap:12px;">
+              <div style="width:24px; height:24px; border-radius:50%; background:var(--accent); color:var(--bg-1); display:flex; align-items:center; justify-content:center; font-size:12px;"><i class="fa-solid fa-check"></i></div>
+              <div style="flex:1;"><div class="text-sm" style="color:var(--heading); font-weight:500;">Segunda</div><div class="text-xs">Rodagem 8km</div></div>
+              <div class="text-xs text-accent" style="font-weight:500;">5'20"</div>
+            </div>
+            <div style="padding:10px 16px; border-bottom:1px solid var(--border-s); display:flex; align-items:center; gap:12px;">
+              <div style="width:24px; height:24px; border-radius:50%; background:var(--accent); color:var(--bg-1); display:flex; align-items:center; justify-content:center; font-size:12px;"><i class="fa-solid fa-check"></i></div>
+              <div style="flex:1;"><div class="text-sm" style="color:var(--heading); font-weight:500;">Terça</div><div class="text-xs">Tiros 6x400m</div></div>
+              <div class="text-xs text-accent" style="font-weight:500;">4'45"</div>
+            </div>
+            <div style="padding:10px 16px; border-bottom:1px solid var(--border-s); border-left:3px solid var(--accent); background:rgba(20,184,166,0.05); display:flex; align-items:center; gap:12px;">
+              <div style="width:24px; height:24px; border-radius:50%; border:2px solid var(--accent); display:flex; align-items:center; justify-content:center;"></div>
+              <div style="flex:1;"><div class="text-sm" style="color:var(--heading); font-weight:500;">Quarta <span class="text-accent">(Hoje)</span></div><div class="text-xs">Leve 6km</div></div>
+            </div>
+            <div style="padding:10px 16px; border-bottom:1px solid var(--border-s); display:flex; align-items:center; gap:12px; opacity:0.6;">
+              <div style="width:24px; height:24px; border-radius:50%; border:2px solid var(--border-m); display:flex; align-items:center; justify-content:center;"></div>
+              <div style="flex:1;"><div class="text-sm" style="color:var(--heading); font-weight:500;">Quinta</div><div class="text-xs">Descanso</div></div>
+            </div>
+            <div style="padding:10px 16px; border-bottom:1px solid var(--border-s); display:flex; align-items:center; gap:12px; opacity:0.6;">
+              <div style="width:24px; height:24px; border-radius:50%; border:2px solid var(--border-m); display:flex; align-items:center; justify-content:center;"></div>
+              <div style="flex:1;"><div class="text-sm" style="color:var(--heading); font-weight:500;">Sexta</div><div class="text-xs">Rodagem 10km</div></div>
+            </div>
+            <div style="padding:10px 16px; border-bottom:1px solid var(--border-s); display:flex; align-items:center; gap:12px; opacity:0.6;">
+              <div style="width:24px; height:24px; border-radius:50%; border:2px solid var(--border-m); display:flex; align-items:center; justify-content:center;"></div>
+              <div style="flex:1;"><div class="text-sm" style="color:var(--heading); font-weight:500;">Sábado</div><div class="text-xs">Descanso</div></div>
+            </div>
+            <div style="padding:10px 16px; display:flex; align-items:center; gap:12px; opacity:0.6;">
+              <div style="width:24px; height:24px; border-radius:50%; border:2px solid var(--border-m); display:flex; align-items:center; justify-content:center;"></div>
+              <div style="flex:1;"><div class="text-sm" style="color:var(--heading); font-weight:500;">Domingo</div><div class="text-xs">Longão 18km</div></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:auto;">
+            <div class="text-xs" style="text-transform:uppercase; letter-spacing:0.1em; margin-bottom:16px; color:var(--muted); text-align:center;">Resumo da semana</div>
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                  <span class="text-sm">Planejado</span>
+                  <span class="text-sm" style="font-weight:600; color:var(--heading);">42 km</span>
+                </div>
+                <div style="height:8px; background:rgba(255,255,255,0.05); border-radius:4px;">
+                  <div style="width:100%; height:100%; background:var(--muted); border-radius:4px;"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                  <span class="text-sm">Realizado</span>
+                  <span class="text-sm text-accent" style="font-weight:600;">32,4 km</span>
+                </div>
+                <div style="height:8px; background:rgba(255,255,255,0.05); border-radius:4px;">
+                  <div style="width:77%; height:100%; background:var(--accent); border-radius:4px; box-shadow:var(--glow-sm);"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- S-PERFIL -->
+        <section class="screen" id="s-perfil">
+          <div style="text-align:center; padding:16px 0 8px;">
+            <img src="https://picsum.photos/seed/user/200/200" style="width:96px; height:96px; border-radius:50%; object-fit:cover; margin-bottom:12px; border:2px solid var(--accent-dark);" alt="">
+            <h1 class="title-lg" style="font-size:24px; margin-bottom:4px;">Lucas Petry</h1>
+            <div class="badge-ghost" style="display:inline-flex; align-items:center; gap:6px; margin-top:4px;"><i class="fa-solid fa-star text-accent"></i> Plano Pro</div>
+          </div>
+
+          <div style="display:flex; gap:12px; margin-bottom:4px;">
+            <div class="card" style="flex:1; text-align:center; padding:12px 4px;">
+              <div style="font-family:var(--font-head); font-size:24px; font-weight:300; color:var(--heading);">682</div>
+              <div class="text-xs" style="margin-top:2px;">km no ano</div>
+            </div>
+            <div class="card" style="flex:1; text-align:center; padding:12px 4px;">
+              <div style="font-family:var(--font-head); font-size:24px; font-weight:300; color:var(--heading);">84</div>
+              <div class="text-xs" style="margin-top:2px;">corridas</div>
+            </div>
+            <div class="card" style="flex:1; text-align:center; padding:12px 4px;">
+              <div style="font-family:var(--font-head); font-size:24px; font-weight:300; color:var(--accent);">5</div>
+              <div class="text-xs" style="margin-top:2px;">sem. streak</div>
+            </div>
+          </div>
+
+          <h3 class="title-md" style="font-size:18px; margin-top:8px;">Recordes Pessoais</h3>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="card" style="padding:16px;">
+              <div class="text-xs" style="margin-bottom:4px; text-transform:uppercase; letter-spacing:0.05em;">1K</div>
+              <div style="font-family:var(--font-head); font-size:26px; font-weight:300; color:var(--heading);">3'45"</div>
+            </div>
+            <div class="card" style="padding:16px; position:relative; border-color:var(--accent); background:rgba(20,184,166,0.05);">
+              <div style="position:absolute; top:-10px; right:12px;" class="badge-accent">Novo!</div>
+              <div class="text-xs" style="margin-bottom:4px; text-transform:uppercase; letter-spacing:0.05em;">5K</div>
+              <div style="font-family:var(--font-head); font-size:26px; font-weight:300; color:var(--accent-light);">19'58"</div>
+            </div>
+            <div class="card" style="padding:16px;">
+              <div class="text-xs" style="margin-bottom:4px; text-transform:uppercase; letter-spacing:0.05em;">10K</div>
+              <div style="font-family:var(--font-head); font-size:26px; font-weight:300; color:var(--heading);">44'20"</div>
+            </div>
+            <div class="card" style="padding:16px;">
+              <div class="text-xs" style="margin-bottom:4px; text-transform:uppercase; letter-spacing:0.05em;">21K</div>
+              <div style="font-family:var(--font-head); font-size:26px; font-weight:300; color:var(--heading);">1:42:15</div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:0; overflow:hidden; margin-top:auto;">
+            <div class="card-clickable" style="padding:16px; border-bottom:1px solid var(--border-s); display:flex; justify-content:space-between; align-items:center;">
+              <div style="display:flex; align-items:center; gap:16px;">
+                <i class="fa-solid fa-user text-muted" style="font-size:16px; width:20px; text-align:center;"></i>
+                <span class="text-sm" style="color:var(--heading); font-weight:500;">Conta</span>
+              </div>
+              <i class="fa-solid fa-chevron-right text-xs text-muted"></i>
+            </div>
+            <div class="card-clickable" style="padding:16px; border-bottom:1px solid var(--border-s); display:flex; justify-content:space-between; align-items:center;">
+              <div style="display:flex; align-items:center; gap:16px;">
+                <i class="fa-solid fa-bell text-muted" style="font-size:16px; width:20px; text-align:center;"></i>
+                <span class="text-sm" style="color:var(--heading); font-weight:500;">Notificações</span>
+              </div>
+              <i class="fa-solid fa-chevron-right text-xs text-muted"></i>
+            </div>
+            <div class="card-clickable" style="padding:16px; border-bottom:1px solid var(--border-s); display:flex; justify-content:space-between; align-items:center;">
+              <div style="display:flex; align-items:center; gap:16px;">
+                <i class="fa-solid fa-ruler text-muted" style="font-size:16px; width:20px; text-align:center;"></i>
+                <span class="text-sm" style="color:var(--heading); font-weight:500;">Unidades</span>
+              </div>
+              <i class="fa-solid fa-chevron-right text-xs text-muted"></i>
+            </div>
+            <div class="card-clickable" style="padding:16px; display:flex; justify-content:space-between; align-items:center;">
+              <div style="display:flex; align-items:center; gap:16px;">
+                <i class="fa-solid fa-right-from-bracket" style="color:#ef4444; font-size:16px; width:20px; text-align:center;"></i>
+                <span class="text-sm" style="color:#ef4444; font-weight:500;">Sair</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- 4) TABBAR -->
+      <div class="tabbar">
+        <label for="nav-inicio">
+          <i class="fa-solid fa-house"></i>
+          <span>Início</span>
+        </label>
+        <label for="nav-atividades">
+          <i class="fa-solid fa-list-ul"></i>
+          <span>Atividades</span>
+        </label>
+        <label for="nav-correr" class="tab-run">
+          <i class="fa-solid fa-play"></i>
+          <span>Correr</span>
+        </label>
+        <label for="nav-plano">
+          <i class="fa-solid fa-calendar-days"></i>
+          <span>Plano</span>
+        </label>
+        <label for="nav-perfil">
+          <i class="fa-solid fa-user"></i>
+          <span>Perfil</span>
+        </label>
+      </div>
+
+    </section>
+  </div>
+</body>
+</html>

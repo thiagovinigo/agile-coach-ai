@@ -1,72 +1,127 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vídeo-Aula Completa de Scrum — Agile Coach AI</title>
+  <title>Estúdio Híbrido de Vídeo-Aula · Scrum Guide 2020</title>
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: 20px; background: #060a16; color: #f8fafc; font-family: 'Segoe UI', system-ui, sans-serif; }
-    .wrap { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 1fr 380px; gap: 18px; align-items: start; }
-    @media (max-width: 1024px) { .wrap { grid-template-columns: 1fr; } }
-    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; overflow: hidden; }
-    video { width: 100%; display: block; background: #000; aspect-ratio: 16/9; }
-    .meta { padding: 16px 20px; border-top: 1px solid #1e293b; }
-    .chap-list { padding: 10px; max-height: 640px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
-    .chap-btn {
-      text-align: left; padding: 11px 13px; border-radius: 10px; border: 1px solid #1e293b;
-      background: #131c31; color: #e2e8f0; cursor: pointer; font-size: 12.5px; line-height: 1.4;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #060a14; color: #f8fafc;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      padding: 28px 22px 56px;
     }
-    .chap-btn:hover, .chap-btn.active { background: #1e3a8a; border-color: #3b82f6; }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; margin-bottom: 18px;
+    }
+    h1 { font-size: 24px; font-weight: 800; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tab-btn {
+      cursor: pointer; padding: 10px 16px; border-radius: 10px;
+      border: 1px solid #334155; background: #0f172a; color: #cbd5e1;
+      font-size: 13px; font-weight: 700; transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: #2563eb; border-color: #38bdf8; color: #ffffff;
+      box-shadow: 0 6px 20px rgba(14,165,233,0.3);
+    }
+    .card {
+      background: #0f172a; border: 1px solid #1e293b; border-radius: 16px;
+      overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .bar {
+      padding: 12px 18px; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid #1e293b; background: #0b1222;
+    }
+    .dl {
+      background: #10b981; color: #052e16; text-decoration: none;
+      padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 800;
+    }
+    video { width: 100%; aspect-ratio: 16/9; background: #000; display: block; }
+    .chaps { padding: 18px; }
+    .chaps-title { font-size: 12px; text-transform: uppercase; color: #94a3b8; font-weight: 700; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+    .cbtn {
+      text-align: left; background: #162036; border: 1px solid #293856;
+      border-radius: 10px; padding: 10px 12px; color: #f8fafc; cursor: pointer;
+    }
+    .cbtn:hover { border-color: #38bdf8; background: #1e293b; }
+    .ctime { font-family: monospace; color: #38bdf8; font-weight: 700; margin-right: 6px; }
+    .ctake { font-size: 12px; color: #94a3b8; margin-top: 4px; line-height: 1.35; }
   </style>
 </head>
 <body>
-  <div style="max-width:1320px; margin:0 auto 16px; background:#0f172a; border:1px solid #1e293b; border-radius:14px; padding:14px 20px;">
-    <div style="font-size:12px; color:#60a5fa; font-weight:700; text-transform:uppercase;">🔵 Formação Oficial Agile Coach AI • Scrum Guide 2020 Refinado</div>
-    <h1 style="margin:4px 0 0; font-size:20px;">Vídeo-Aula Completa de Scrum (12 Slides • Full HD 1080p • Voz Neural)</h1>
-  </div>
   <div class="wrap">
-    <div class="card">
-      <video id="vid" src="./Videoaula_Completa_Scrum.mp4" controls preload="metadata"></video>
-      <div class="meta">
-        <div id="cur-title" style="font-weight:700; font-size:16px; color:#60a5fa; margin-bottom:8px;"></div>
-        <div id="cur-speech" style="font-size:14px; color:#cbd5e1; line-height:1.55; background:#131c31; padding:12px 14px; border-radius:10px; border-left:4px solid #2563eb;"></div>
+    <div class="top">
+      <div>
+        <h1>Estúdio Híbrido de Vídeo-Aula · Scrum Guide 2020</h1>
+        <p style="color:#94a3b8;font-size:14px;margin-top:4px;">Arquitetura Híbrida: alterne entre o Resumo Cinematográfico 30fps (HyperFrames) e a Formação Completa (12 Slides).</p>
+      </div>
+      <div class="tabs">
+        <button id="tabHF" class="tab-btn active" onclick="setMode('hf')">🎬 Resumo Motion 30fps (HyperFrames · 1m27s)</button>
+        <button id="tabFull" class="tab-btn" onclick="setMode('full')">📚 Formação Completa (12 Slides · 5m49s)</button>
       </div>
     </div>
+
     <div class="card">
-      <div style="padding:14px 16px; border-bottom:1px solid #1e293b; font-size:12.5px; font-weight:700; color:#94a3b8; text-transform:uppercase;">
-        📑 12 Capítulos (Clique p/ pular no vídeo)
+      <div class="bar">
+        <span id="lblActive" style="font-size:13px;font-weight:700;">🎬 Modo Ativo: HeyGen HyperFrames Motion Graphics (1080p · 30fps · Voz Neural pt-BR)</span>
+        <a id="lnkDl" class="dl" href="Videoaula_Scrum_HyperFrames.mp4" download>⬇️ Baixar MP4 (2.9 MB)</a>
       </div>
-      <div class="chap-list" id="chaps"></div>
+      <video id="mainVid" controls preload="metadata" src="Videoaula_Scrum_HyperFrames.mp4"></video>
+      <div class="chaps">
+        <div class="chaps-title">📑 Índice Interativo de Capítulos (Clique para pular direto):</div>
+        <div id="chapGrid" class="grid"></div>
+      </div>
     </div>
   </div>
-<script>
-const chaps = [{"slide": 1, "title": "S01 · O Que Realmente é o Scrum (Scrum Guide 2020)", "start": 0.0, "duration": 27.26, "takeaway": "Scrum não é metodologia rígida: é um framework leve e adaptativo para resolver problemas complexos.", "speech": "Olá! Seja muito bem-vindo à vídeo-aula completa da nossa área de Scrum! Criado por Ken Schwaber e Jeff Sutherland e atualizado no Scrum Guide 2020, o Scrum não é uma metodologia engessada que dita receitas prontas. Ele é um framework leve e propositalmente incompleto para ajudar pessoas e times a gerar valor em problemas complexos! Como diz o próprio guia: o Scrum é simples de entender, mas exige disciplina real para dominar!"}, {"slide": 2, "title": "S02 · Empirismo, Os 3 Pilares e Os 5 Valores", "start": 27.26, "duration": 29.54, "takeaway": "3 Pilares do Empirismo: Transparência + Inspeção + Adaptação (sustentados pelos 5 Valores do Scrum).", "speech": "Toda a força do Scrum vem do Empirismo — decidir com base em fatos observados — sustentado por três pilares inseparáveis! Primeiro, Transparência: mostrar a realidade nua e crua com linguagem comum. Segundo, Inspeção frequente para achar desvios cedo. E terceiro, Adaptação rápida para corrigir a rota! Sem os cinco valores humanos — Comprometimento, Foco, Abertura, Respeito e Coragem — as pessoas escondem atrasos e o empirismo morre!"}, {"slide": 3, "title": "S03 · As 3 Responsabilidades do Scrum Team (2020)", "start": 56.79, "duration": 30.38, "takeaway": "Scrum Team único e sem hierarquia: PO (valor e ordem) + Scrum Master (eficácia) + Developers (incremento).", "speech": "No Scrum Guide 2020 temos três responsabilidades claras dentro de um único time sem chefes internos! O Product Owner maximiza o valor do produto e ordena o Product Backlog — sempre uma única pessoa, jamais um comitê! O Scrum Master responde pela eficácia do Scrum removendo impedimentos como líder servidor. E os Developers são todos que constroem o incremento pronto! Repare na mudança de 2020: acabou a divisão de subtimes — todos formam uma só equipe auto-gerenciável!"}, {"slide": 4, "title": "S04 · The Sprint e as 3 Perguntas da Sprint Planning", "start": 87.17, "duration": 27.47, "takeaway": "Sprint Planning responde 3 tópicos: 1. Por quê? (Sprint Goal) → 2. O quê? (Itens) → 3. Como? (Plano).", "speech": "Entramos nos cinco eventos do Scrum! Tudo acontece dentro da Sprint, um ciclo fixo de no máximo um mês onde nenhuma mudança pode colocar o objetivo em risco e a qualidade nunca diminui. Ela abre com a Sprint Planning, de até 8 horas para Sprints de um mês, respondendo três perguntas nessa ordem: primeiro, POR QUE esta Sprint é valiosa definindo o Sprint Goal; segundo, O QUE cabe na capacidade real; e terceiro, COMO os Developers construirão o incremento!"}, {"slide": 5, "title": "S05 · Daily Scrum, Sprint Review e Sprint Retrospective", "start": 114.64, "duration": 26.22, "takeaway": "Daily = 15m fixos dos Developers; Review = inspeciona Produto c/ stakeholders; Retro = melhora o Time.", "speech": "Todos os dias os Developers fazem a Daily Scrum em cravados 15 minutos — seja a Sprint de duas semanas ou um mês — para ajustar o plano rumo ao Sprint Goal, nunca como prestação de contas para chefe! No fim do ciclo fazemos a Sprint Review com clientes e stakeholders testando software funcionando e adaptando prioridades. E encerramos na Sprint Retrospective melhorando processos, ferramentas e nossa Definition of Done para a Sprint seguinte!"}, {"slide": 6, "title": "S06 · Os 3 Artefatos e Seus 3 Compromissos Oficiais", "start": 140.86, "duration": 29.75, "takeaway": "Casamentos oficiais: Product Backlog=Product Goal • Sprint Backlog=Sprint Goal • Increment=DoD!", "speech": "Grave este slide porque é o ponto que mais confunde profissionais e mais cai em certificações! No Scrum 2020, cada um dos três artefatos tem seu compromisso oficial: o Product Backlog tem o Product Goal como estrela-guia; o Sprint Backlog tem o Sprint Goal dando foco e flexibilidade; e o Incremento tem a Definition of Done! Se um item não atinge a Definition of Done, ele nem aparece na Review e volta ao Product Backlog. E lembre: você pode fazer várias Releases durante a Sprint!"}, {"slide": 7, "title": "S07 · Estrutura Clássica de um Board Scrum na Prática", "start": 170.62, "duration": 25.98, "takeaway": "Diferença prática: o Board Kanban é fluxo contínuo perpétuo; o Board Scrum reseta a cada nova Sprint.", "speech": "Olhando para a prática na parede ou no Jira, como funciona um Board Scrum clássico? No topo brilha o Sprint Goal concreto, por exemplo: permitir consulta de extrato com paginação até sexta-feira. Abaixo correm os itens por A Fazer, Em Progresso, Em Revisão e Concluído segundo a Definition of Done. Diferente do Kanban, que é um fluxo perpétuo, o board do Scrum reflete o contrato daquele ciclo e se renova a cada Sprint!"}, {"slide": 8, "title": "S08 · Raio-X de um Board Scrum Saudável (Alta Performance)", "start": 196.6, "duration": 29.15, "takeaway": "Scrum saudável: itens refinados antes, poucas frentes abertas e entregas fechando ao longo de toda a Sprint!", "speech": "Como um Agile Coach bate o olho num quadro e sabe na hora que aquele Scrum é saudável? Primeiro: o Sprint Goal orienta decisões reais e os itens já entram refinados. Segundo: poucas tarefas abertas simultaneamente — as histórias começam a fechar já na terça ou quarta-feira! Terceiro: impedimentos ficam visíveis para ação imediata. E quarto: a carga respeita a capacidade histórica real do time, usando o Burndown para autogestão e não para vigilância de chefia!"}, {"slide": 9, "title": "S09 · Os 5 Sinais de um Scrum Disfuncional ('Zombie Scrum')", "start": 225.75, "duration": 32.73, "takeaway": "Fuja da mini-cascata na Sprint: 'Em Progresso' lotado e tudo 'quase pronto' no fim = zero agilidade real.", "speech": "Por outro lado, conheça os cinco sintomas do famoso Scrum Teatro ou Zombie Scrum! Primeiro: Sprint Goal falso do tipo 'entregar todos os cards', transformando a equipe num bando de ilhas individuais. Segundo: itens sem refinamento explodindo no meio do caminho. Terceiro: coluna Em Progresso lotada com todo mundo fazendo três coisas ao mesmo tempo. Quarto: tudo 'noventa por cento pronto' na última sexta-feira — uma mini-cascata disfarçada! E quinto: escopo invadido todo dia sem proteção!"}, {"slide": 10, "title": "S10 · Quando Usar Scrum vs. Kanban vs. Scrumban", "start": 258.48, "duration": 27.54, "takeaway": "Demanda planejável em ciclos = Scrum brilha; fila volátil diária = Kanban ou híbrido Scrumban c/ limite de WIP!", "speech": "Uma dúvida campeã na vida real: quando escolher Scrum puro e quando ir para Kanban ou Scrumban? O Scrum é imbatível para estruturar times novos, construir produtos evolutivos e criar ritmo previsível de planejamento, entrega e reflexão! Já se a equipe atende chamados urgentes que mudam a cada hora, travar uma Sprint gera atrito — aí entra o Kanban ou o híbrido Scrumban, somando as cerimônias de aprendizado do Scrum com limites rígidos de WIP e métricas de fluxo!"}, {"slide": 11, "title": "S11 · Dinâmicas Práticas para Turbinar as Cerimônias", "start": 286.02, "duration": 30.62, "takeaway": "Dica prática: conduza a Daily da direita para a esquerda no quadro ('Pare de começar e comece a terminar!').", "speech": "Para transformar reuniões chatas em cerimônias de alto impacto, use nossas técnicas de facilitação! No Refinamento, aplique histórias INVEST com critérios BDD. Na Planning, use Planning Poker não para cobrar horas, mas para revelar divergências técnicas antes de codar! Na Daily, experimente ler o quadro da direita para a esquerda — focando primeiro em terminar o que está quase pronto! E na Retrospectiva, alterne matrizes como DAKI ou Barco a Vela gerando no máximo duas ações SMART reais!"}, {"slide": 12, "title": "S12 · Cola Mental 3-5-3: Como Nunca Mais Esquecer o Scrum", "start": 316.64, "duration": 32.18, "takeaway": "Código Mental 3-3-5-3: 3 Pilares • 3 Papéis • 5 Eventos • 3 Artefatos (+ seus 3 Compromissos oficiais)!", "speech": "Chegamos ao fechamento da nossa aula de Scrum! Para gravar toda a estrutura para sempre na memória, use o código 3-3-5-3: três pilares empíricos — Transparência, Inspeção e Adaptação; três responsabilidades num time único — PO, Scrum Master e Developers; cinco eventos oficiais — a Sprint abrigando Planning, Daily de 15 minutos, Review e Retrospective; e três artefatos casados com seus três compromissos — Product Goal, Sprint Goal e Definition of Done! Agora você domina o Scrum por inteiro!"}];
-const vid = document.getElementById('vid');
-const fmt = s => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(Math.floor(s%60)).padStart(2,'0');
 
-document.getElementById('chaps').innerHTML = chaps.map((c, i) => `
-  <button class="chap-btn" id="cb-${i}" onclick="jump(${i})">
-    <div style="font-weight:700; color:#fff;"><span style="font-family:monospace; color:#60a5fa; margin-right:6px;">${fmt(c.start)}</span>${c.title}</div>
-    <div style="color:#94a3b8; margin-top:3px; font-size:11.5px;">${c.takeaway}</div>
-  </button>
-`).join('');
+  <script>
+    const modes = {
+      hf: {
+        src: "Videoaula_Scrum_HyperFrames.mp4",
+        label: "🎬 Modo Ativo: HeyGen HyperFrames Motion Graphics (1080p · 30fps · Voz Neural pt-BR)",
+        dlText: "⬇️ Baixar MP4 (2.9 MB)",
+        chaps: [{"slide": 1, "title": "Ato 01 · Mito da Metodologia Rígida vs. Framework Empírico", "start": 0.0, "takeaway": "Animação 30fps: risca o mito engessado e gira o ciclo adaptativo de valor."}, {"slide": 2, "title": "Ato 02 · Templo do Empirismo: 3 Pilares + 5 Valores na Voz", "start": 27.26, "takeaway": "Cada pilar ergue-se e cada um dos 5 Valores acende no segundo falado."}, {"slide": 3, "title": "Ato 03 · PO + SM + Developers → 1 Único Scrum Team (2020)", "start": 56.8, "takeaway": "Convergência visual eliminando subtimes separados em uma unidade auto-gerenciável."}]
+      },
+      full: {
+        src: "Videoaula_Completa_Scrum.mp4",
+        label: "📚 Modo Ativo: Formação Completa 12 Slides (1080p · Todo o Conteúdo + Barra Para Gravar)",
+        dlText: "⬇️ Baixar MP4 (3.97 MB)",
+        chaps: [{"slide": 1, "title": "S01 · O Que Realmente é o Scrum (Scrum Guide 2020)", "start": 0.0, "duration": 26.03, "takeaway": "Scrum não é metodologia rígida: é um framework leve e adaptativo para resolver problemas complexos."}, {"slide": 2, "title": "S02 · Empirismo, Os 3 Pilares e Os 5 Valores", "start": 26.03, "duration": 28.91, "takeaway": "3 Pilares do Empirismo: Transparência + Inspeção + Adaptação (sustentados pelos 5 Valores do Scrum)."}, {"slide": 3, "title": "S03 · As 3 Responsabilidades do Scrum Team (2020)", "start": 54.94, "duration": 29.06, "takeaway": "Scrum Team único e sem hierarquia: PO (valor e ordem) + Scrum Master (eficácia) + Developers (incremento)."}, {"slide": 4, "title": "S04 · The Sprint e as 3 Perguntas da Sprint Planning", "start": 84.0, "duration": 26.32, "takeaway": "Sprint Planning responde 3 tópicos: 1. Por quê? (Sprint Goal) → 2. O quê? (Itens) → 3. Como? (Plano)."}, {"slide": 5, "title": "S05 · Daily Scrum, Sprint Review e Sprint Retrospective", "start": 110.32, "duration": 25.46, "takeaway": "Daily = 15m fixos dos Developers; Review = inspeciona Produto c/ stakeholders; Retro = melhora o Time."}, {"slide": 6, "title": "S06 · Os 3 Artefatos e Seus 3 Compromissos Oficiais", "start": 135.78, "duration": 28.72, "takeaway": "Casamentos oficiais: Product Backlog=Product Goal • Sprint Backlog=Sprint Goal • Increment=DoD!"}, {"slide": 7, "title": "S07 · Estrutura Clássica de um Board Scrum na Prática", "start": 164.5, "duration": 25.0, "takeaway": "Diferença prática: o Board Kanban é fluxo contínuo perpétuo; o Board Scrum reseta a cada nova Sprint."}, {"slide": 8, "title": "S08 · Raio-X de um Board Scrum Saudável (Alta Performance)", "start": 189.5, "duration": 28.07, "takeaway": "Scrum saudável: itens refinados antes, poucas frentes abertas e entregas fechando ao longo de toda a Sprint!"}, {"slide": 9, "title": "S09 · Os 5 Sinais de um Scrum Disfuncional ('Zombie Scrum')", "start": 217.57, "duration": 30.5, "takeaway": "Fuja da mini-cascata na Sprint: 'Em Progresso' lotado e tudo 'quase pronto' no fim = zero agilidade real."}, {"slide": 10, "title": "S10 · Quando Usar Scrum vs. Kanban vs. Scrumban", "start": 248.06, "duration": 27.5, "takeaway": "Demanda planejável em ciclos = Scrum brilha; fila volátil diária = Kanban ou híbrido Scrumban c/ limite de WIP!"}, {"slide": 11, "title": "S11 · Dinâmicas Práticas para Turbinar as Cerimônias", "start": 275.56, "duration": 29.85, "takeaway": "Dica prática: conduza a Daily da direita para a esquerda no quadro ('Pare de começar e comece a terminar!')."}, {"slide": 12, "title": "S12 · Cola Mental 3-5-3: Como Nunca Mais Esquecer o Scrum", "start": 305.41, "duration": 31.96, "takeaway": "Código Mental 3-3-5-3: 3 Pilares • 3 Papéis • 5 Eventos • 3 Artefatos (+ seus 3 Compromissos oficiais)!"}]
+      }
+    };
 
-function jump(i) {
-  vid.currentTime = chaps[i].start + 0.05;
-  vid.play().catch(() => {});
-}
+    const fmt = (s) => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(Math.floor(s%60)).padStart(2,'0');
+    const vid = document.getElementById('mainVid');
+    const grid = document.getElementById('chapGrid');
+    const lbl = document.getElementById('lblActive');
+    const dl = document.getElementById('lnkDl');
 
-function syncUI(t) {
-  let idx = 0;
-  for (let i = 0; i < chaps.length; i++) if (t >= chaps[i].start) idx = i;
-  document.querySelectorAll('.chap-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
-  document.getElementById('cur-title').textContent = chaps[idx].title;
-  document.getElementById('cur-speech').textContent = '🎙️ "' + chaps[idx].speech + '"';
-}
+    function renderChaps(list) {
+      grid.innerHTML = list.map(c => `
+        <button class="cbtn" onclick="vid.currentTime=${c.start}+0.05; vid.play();">
+          <div style="font-size:13px;font-weight:700;"><span class="ctime">${fmt(c.start)}</span>${c.title}</div>
+          <div class="ctake">${c.takeaway}</div>
+        </button>
+      `).join('');
+    }
 
-vid.addEventListener('timeupdate', () => syncUI(vid.currentTime));
-syncUI(0);
-</script>
+    function setMode(m) {
+      const cfg = modes[m];
+      document.getElementById('tabHF').classList.toggle('active', m === 'hf');
+      document.getElementById('tabFull').classList.toggle('active', m === 'full');
+      vid.pause();
+      vid.src = cfg.src;
+      lbl.textContent = cfg.label;
+      dl.href = cfg.src;
+      dl.textContent = cfg.dlText;
+      renderChaps(cfg.chaps);
+    }
+
+    renderChaps(modes.hf.chaps);
+  </script>
 </body>
 </html>

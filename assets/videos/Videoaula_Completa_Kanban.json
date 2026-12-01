@@ -1,0 +1,94 @@
+{
+  "id": "kanban_completo",
+  "title": "Vídeo-Aula Completa de Kanban: Mudança Evolutiva, 6 Práticas, STATIK, Lei de Little e Escala",
+  "instructor": "Agile Coach Master • Método Kanban (David J. Anderson)",
+  "videoUrl": "assets/videos/Videoaula_Completa_Kanban.mp4",
+  "total_duration": 232.3,
+  "size_mb": 2.89,
+  "chapters": [
+    {
+      "slide": 1,
+      "title": "S01 · O Que Realmente é o Método Kanban (Anderson, 2010)",
+      "start": 0.0,
+      "duration": 22.91,
+      "takeaway": "Kanban é um método de mudança evolutiva sem choque: comece com o que você já faz hoje!"
+    },
+    {
+      "slide": 2,
+      "title": "S02 · Os 9 Valores do Kanban (Essential Kanban Condensed)",
+      "start": 22.91,
+      "duration": 20.92,
+      "takeaway": "9 Valores com Respeito ao centro: equilibrar demanda e capacidade sem microgerenciar pessoas."
+    },
+    {
+      "slide": 3,
+      "title": "S03 · Os 6 Princípios Fundamentais (Mudança + Serviço)",
+      "start": 43.83,
+      "duration": 21.42,
+      "takeaway": "Regra de ouro: gerencie o trabalho (filas e bloqueios), nunca microgerencie as pessoas!"
+    },
+    {
+      "slide": 4,
+      "title": "S04 · As 6 Práticas Essenciais do Método Kanban",
+      "start": 65.26,
+      "duration": 19.34,
+      "takeaway": "Sem Limite de WIP e Políticas Explícitas você não tem sistema puxado: tem só lista de tarefas!"
+    },
+    {
+      "slide": 5,
+      "title": "S05 · Papéis de Fluxo: SRM, SDM e Flow Manager",
+      "start": 84.59,
+      "duration": 17.13,
+      "takeaway": "SRM cuida da entrada certa (Demanda); SDM cuida da vazão rápida e limpa (Entrega)."
+    },
+    {
+      "slide": 6,
+      "title": "S06 · As 3 Agendas Estratégicas do Kanban",
+      "start": 101.72,
+      "duration": 15.04,
+      "takeaway": "3 Agendas: Sustentabilidade (Time) + Orientação a Serviços (Cliente) + Sobrevivência (Mercado)."
+    },
+    {
+      "slide": 7,
+      "title": "S07 · Upstream, Downstream e o Commitment Point",
+      "start": 116.76,
+      "duration": 18.52,
+      "takeaway": "Antes do Commitment Point existem Opções (Upstream); depois dele existe Compromisso de Entrega!"
+    },
+    {
+      "slide": 8,
+      "title": "S08 · STATIK: Os 8 Passos para Desenhar um Sistema Kanban",
+      "start": 135.28,
+      "duration": 19.41,
+      "takeaway": "STATIK: 8 passos sistêmicos para desenhar um Kanban sob medida a partir das insatisfações reais."
+    },
+    {
+      "slide": 9,
+      "title": "S09 · Classes de Serviço e Custo do Atraso (Cost of Delay)",
+      "start": 154.69,
+      "duration": 18.16,
+      "takeaway": "4 Classes de Serviço (Expedite, Data Fixa, Standard, Intangível) guiadas pelo Custo do Atraso."
+    },
+    {
+      "slide": 10,
+      "title": "S10 · Lei de Little, Métricas de Fluxo e Simulação Monte Carlo",
+      "start": 172.85,
+      "duration": 20.13,
+      "takeaway": "Lei de Little (Lead Time = WIP ÷ Throughput): menos WIP aberto = entregas muito mais rápidas!"
+    },
+    {
+      "slide": 11,
+      "title": "S11 · Escalando Kanban: Largura, Altura e Profundidade",
+      "start": 192.98,
+      "duration": 16.62,
+      "takeaway": "Escala orgânica em 3 Eixos: Largura (ponta a ponta), Altura (portfólio) e Profundidade (maturidade)."
+    },
+    {
+      "slide": 12,
+      "title": "S12 · Casos Reais Comprovados (Encoparts & Aerosud) e Resumo",
+      "start": 209.6,
+      "duration": 22.7,
+      "takeaway": "Cola Mental 9-6-6-3: 9 Valores • 6 Princípios • 6 Práticas • 3 Agendas (Eficiência Encoparts: 34%→67%!)."
+    }
+  ]
+}

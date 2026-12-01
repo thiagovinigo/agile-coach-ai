@@ -3,77 +3,77 @@
   "title": "Masterclass HeyGen HyperFrames: HTML-to-Video Determinístico, 9 Agent Skills, Frame.md e CLI",
   "instructor": "Arquitetura de Vídeo com IA • Agile Coach AI",
   "videoUrl": "hyperframes/videos/Videoaula_Completa_Hyperframes.mp4",
-  "total_duration": 268.22,
-  "size_mb": 3.12,
+  "total_duration": 260.68,
+  "size_mb": 3.06,
   "chapters": [
     {
       "slide": 1,
       "title": "S01 · O Que é o HyperFrames da HeyGen (HTML-to-Video)",
       "start": 0.0,
-      "duration": 27.5,
+      "duration": 25.65,
       "takeaway": "HyperFrames (HeyGen): transforma HTML + CSS + JS em vídeo MP4 determinístico quadro a quadro (Apache 2.0)."
     },
     {
       "slide": 2,
       "title": "S02 · As 3 Formas de Usar o HyperFrames",
-      "start": 27.5,
-      "duration": 25.94,
+      "start": 25.65,
+      "duration": 25.82,
       "takeaway": "3 Portas de Entrada: App Studio Desktop • Skills no Agente ('npx skills add') • Conector MCP / CLI."
     },
     {
       "slide": 3,
       "title": "S03 · Como Funciona na Prática: Anatomia do HTML e GSAP",
-      "start": 53.43,
-      "duration": 30.26,
+      "start": 51.46,
+      "duration": 29.75,
       "takeaway": "Contrato HTML: data-composition-id no palco + data-start/data-duration nos clipes + timeline pausada!"
     },
     {
       "slide": 4,
       "title": "S04 · HyperFrames vs. Remotion: Qual a Diferença Real?",
-      "start": 83.69,
-      "duration": 28.24,
+      "start": 81.22,
+      "duration": 26.9,
       "takeaway": "Diferencial: HTML puro sem bundler (perfeito para agentes de IA) + Licença Apache 2.0 sem restrições."
     },
     {
       "slide": 5,
       "title": "S05 · As 6 Core Skills Oficiais para Agentes (Parte 1)",
-      "start": 111.93,
-      "duration": 26.22,
+      "start": 108.11,
+      "duration": 25.48,
       "takeaway": "Nunca crie efeitos complexos do zero antes de checar os ~450 blocos prontos da Skill /hyperframes-registry!"
     },
     {
       "slide": 6,
       "title": "S06 · As 6 Core Skills Oficiais para Agentes (Parte 2)",
-      "start": 138.15,
-      "duration": 27.3,
+      "start": 133.59,
+      "duration": 26.63,
       "takeaway": "Destaque: /reverse-any-video reconstrói vídeos em HTML editável e /style-sampling aplica 5 estilos virais!"
     },
     {
       "slide": 7,
       "title": "S07 · As 3 Skills Sob Demanda: Figma, Slideshow e Remotion",
-      "start": 165.46,
-      "duration": 24.9,
+      "start": 160.22,
+      "duration": 25.26,
       "takeaway": "3 Skills Sob Demanda: /figma (importa design), /slideshow (deck ao vivo) e /remotion-to-hyperframes."
     },
     {
       "slide": 8,
       "title": "S08 · Frame.md: Seu Design System Traduzido para a Câmera",
-      "start": 190.36,
-      "duration": 26.13,
+      "start": 185.49,
+      "duration": 24.78,
       "takeaway": "frame.md impede vídeos com 'cara de site', adaptando escala, tipografia e contraste para a lente da câmera!"
     },
     {
       "slide": 9,
       "title": "S09 · Pipeline do Motor: CLI, Linter, Producer e Escala Cloud",
-      "start": 216.49,
-      "duration": 25.05,
+      "start": 210.27,
+      "duration": 25.29,
       "takeaway": "Pipeline industrial: Linter valida → Engine busca quadros c/ Motion Blur → Producer mixa ou escala na Lambda!"
     },
     {
       "slide": 10,
       "title": "S10 · Comandos Essenciais para Começar Hoje no Seu Agente",
-      "start": 241.54,
-      "duration": 26.68,
+      "start": 235.56,
+      "duration": 25.12,
       "takeaway": "Fluxo de 4 passos: skills add → hyperframes init/add → lint & preview → hyperframes render (MP4 pronto!)."
     }
   ]

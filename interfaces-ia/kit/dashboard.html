@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cadence Analytics — Dashboard de Marketing</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@200;300;400;500&display=swap"/>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+    /* CSS Variables from Design System */
+    :root {
+      --bg-0: #060610;
+      --bg-1: #0A0A18;
+      --bg-2: #0D0D1F;
+      --accent: #14B8A6;
+      --accent-dark: #0D9488;
+      --accent-light: #2DD4BF;
+      --accent-300: #5EEAD4;
+      --text: #E8E8ED;
+      --heading: #FAFAFA;
+      --muted: rgba(255, 255, 255, 0.45);
+      --glass: rgba(255, 255, 255, 0.03);
+      --border-s: rgba(20, 184, 166, 0.12);
+      --border-m: rgba(20, 184, 166, 0.20);
+      --border-l: rgba(20, 184, 166, 0.30);
+      --warn: #F59E0B;
+      --crit: #EF4444;
+      --font-body: 'Inter', sans-serif;
+      --font-head: 'Outfit', sans-serif;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      background: var(--bg-0);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Typography */
+    h1, h2, h3 { font-family: var(--font-head); color: var(--heading); font-weight: 300; }
+    .text-gradient {
+      background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 50%, var(--accent-300) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Layout */
+    .app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      background: var(--bg-1);
+      border-right: 1px solid var(--border-s);
+      display: flex;
+      flex-direction: column;
+      transition: width 0.3s var(--ease-out);
+      z-index: 100;
+    }
+    
+    .sidebar.collapsed {
+      width: 64px;
+    }
+
+    .sidebar-header {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow: hidden;
+    }
+
+    .logo-text {
+      font-family: var(--font-head);
+      font-size: 1.5rem;
+      color: var(--heading);
+      white-space: nowrap;
+      transition: opacity 0.3s;
+    }
+    .sidebar.collapsed .logo-text::before { content: "C"; }
+    .sidebar.collapsed .logo-text span { display: none; }
+
+    .collapse-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      transition: color 0.2s;
+      width: max-content;
+    }
+    .collapse-btn:hover { color: var(--heading); }
+    .collapse-btn i { font-size: 1rem; transition: transform 0.3s; }
+    .sidebar.collapsed .collapse-btn i { transform: rotate(180deg); }
+    .sidebar.collapsed .collapse-btn span { display: none; }
+
+    .sidebar-nav {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 0 12px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      color: var(--muted);
+      text-decoration: none;
+      border-radius: 6px;
+      transition: all 0.2s;
+      white-space: nowrap;
+      position: relative;
+    }
+    .nav-item i { width: 16px; text-align: center; font-size: 1.1rem; }
+    .nav-item span { transition: opacity 0.2s; }
+    .sidebar.collapsed .nav-item span { display: none; }
+    .sidebar.collapsed .nav-item { justify-content: center; padding: 10px 0; }
+
+    .nav-item:hover { color: var(--heading); background: rgba(255, 255, 255, 0.03); }
+    .nav-item.active {
+      background: rgba(20, 184, 166, 0.08);
+      color: var(--accent-light);
+    }
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      left: -12px;
+      top: 10%;
+      height: 80%;
+      width: 2px;
+      background: var(--accent);
+      border-radius: 0 4px 4px 0;
+    }
+    .sidebar.collapsed .nav-item.active::before { left: 0; }
+
+    /* Tooltip */
+    .tooltip {
+      position: absolute;
+      left: 100%;
+      top: 50%;
+      transform: translateY(-50%) translateX(8px);
+      background: var(--bg-2);
+      color: var(--heading);
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      border: 1px solid var(--border-s);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+      z-index: 200;
+    }
+    .sidebar.collapsed .nav-item:hover .tooltip { opacity: 1; }
+
+    .sidebar-footer {
+      padding: 24px;
+      border-top: 1px solid var(--border-s);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow: hidden;
+    }
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      color: #fff;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .user-info { display: flex; flex-direction: column; white-space: nowrap; }
+    .user-name { font-size: 0.85rem; color: var(--heading); }
+    .user-plan { font-size: 0.75rem; color: var(--accent); }
+    .sidebar.collapsed .sidebar-footer { padding: 24px 0; justify-content: center; }
+    .sidebar.collapsed .user-info { display: none; }
+
+    /* Main Content */
+    .content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Topbar */
+    .topbar {
+      height: 80px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-s);
+      background: rgba(6, 6, 16, 0.8);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+    .topbar h1 { font-size: 1.5rem; }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .update-time {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .period-selector {
+      display: flex;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 8px;
+      padding: 4px;
+      border: 1px solid var(--border-s);
+    }
+    .period-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .period-btn.active {
+      background: rgba(20, 184, 166, 0.15);
+      color: var(--accent-light);
+    }
+    .btn-export {
+      background: transparent;
+      border: 1px solid var(--border-m);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-export:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(20, 184, 166, 0.05);
+    }
+
+    /* Dashboard Layout */
+    .dashboard {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .row-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .row-split-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+    .row-split-1-1 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* Cards */
+    .card {
+      background: rgba(10, 10, 24, 0.5);
+      border: 1px solid var(--border-s);
+      border-radius: 12px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(20, 184, 166, 0.3), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .card:hover::before { opacity: 1; }
+
+    /* KPIs */
+    .kpi-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .kpi-val { font-family: var(--font-head); font-size: 2rem; color: var(--heading); margin-bottom: 4px; }
+    .kpi-delta { font-size: 0.8rem; display: flex; align-items: center; gap: 4px; }
+    .delta-pos { color: var(--accent-light); }
+    .delta-neg { color: var(--warn); }
+    .delta-crit { color: var(--crit); }
+    .sparkline {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      opacity: 0.4;
+    }
+
+    /* Charts */
+    .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .chart-title { font-size: 0.9rem; font-weight: 500; }
+    .chart-legend { display: flex; gap: 16px; font-size: 0.75rem; color: var(--muted); }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    .line-chart-container { width: 100%; height: 220px; position: relative; }
+    .donut-chart-container { width: 100%; height: 220px; position: relative; display: flex; justify-content: center; align-items: center; }
+
+    /* SVG Animations */
+    .pulse-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulse-scale 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulse-scale {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(2.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 0; }
+    }
+
+    /* Funnel */
+    .funnel-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .funnel-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+    }
+    .funnel-label { width: 80px; font-size: 0.8rem; color: var(--muted); }
+    .funnel-bar-wrapper { flex: 1; height: 24px; background: rgba(255, 255, 255, 0.05); border-radius: 4px; overflow: hidden; position: relative; }
+    .funnel-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-dark), var(--accent-light));
+      border-radius: 4px;
+      transition: width 0.8s var(--ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+    .funnel-bar::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; bottom: 0; width: 30%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      animation: shimmer 3s infinite;
+    }
+    @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(400%); } }
+    .funnel-val { font-family: var(--font-head); font-size: 0.9rem; font-weight: 500; width: 60px; text-align: right; }
+    
+    .funnel-conv {
+      position: absolute;
+      left: 106px;
+      top: -12px;
+      font-size: 0.7rem;
+      color: var(--accent);
+      background: var(--bg-1);
+      padding: 0 4px;
+      z-index: 2;
+    }
+
+    /* Signals */
+    .signals-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+      height: 200px;
+      overflow-y: hidden;
+      position: relative;
+    }
+    .signal-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.8rem;
+      transition: all 0.3s;
+    }
+    .signal-status { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; animation: pulse-status 2s infinite; }
+    .signal-status.opp { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .signal-status.warn { background: var(--warn); box-shadow: 0 0 8px var(--warn); }
+    .signal-status.crit { background: var(--crit); box-shadow: 0 0 8px var(--crit); }
+    @keyframes pulse-status { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+    
+    .signal-text { flex: 1; color: var(--text); }
+    .signal-time { color: var(--muted); font-size: 0.7rem; }
+
+    /* Table */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 500;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-s);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    td {
+      padding: 16px;
+      font-size: 0.85rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+      transition: background 0.2s;
+    }
+    tr:hover td { background: rgba(20, 184, 166, 0.04); }
+    
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+    .badge.ativa { background: rgba(20, 184, 166, 0.1); color: var(--accent-light); border: 1px solid var(--border-s); }
+    .badge.pausada { background: rgba(255, 255, 255, 0.05); color: var(--muted); border: 1px solid rgba(255, 255, 255, 0.1); }
+    .badge.aprendizado { background: rgba(245, 158, 11, 0.1); color: var(--warn); border: 1px solid rgba(245, 158, 11, 0.2); }
+    
+    .roas-good { color: var(--accent-light); }
+    .roas-mid { color: var(--warn); }
+    .roas-bad { color: var(--crit); }
+
+    .budget-bar {
+      width: 60px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .budget-fill { height: 100%; background: var(--accent); }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .sidebar { width: 64px; }
+      .logo-text span { display: none; }
+      .logo-text::before { content: "C"; }
+      .collapse-btn i { transform: rotate(180deg); }
+      .collapse-btn span { display: none; }
+      .nav-item span { display: none; }
+      .nav-item { justify-content: center; padding: 10px 0; }
+      .nav-item.active::before { left: 0; }
+      .sidebar-footer { padding: 24px 0; justify-content: center; }
+      .user-info { display: none; }
+      .row-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .row-split-2-1 { grid-template-columns: 1fr; }
+    }
+    
+    @media (max-width: 768px) {
+      .app { flex-direction: column; }
+      .sidebar { 
+        position: fixed; 
+        left: -240px; 
+        width: 240px; 
+        height: 100vh;
+        z-index: 1000;
+      }
+      .sidebar.mobile-open { left: 0; }
+      .row-grid-4 { grid-template-columns: 1fr; }
+      .row-split-1-1 { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-text"><span>Cadence</span></div>
+        <button class="collapse-btn" id="collapseBtn">
+          <i class="fa-solid fa-chevron-left"></i>
+          <span>Recolher</span>
+        </button>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Visão Geral</span>
+          <div class="tooltip">Visão Geral</div>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fa-solid fa-bullhorn"></i>
+          <span>Campanhas</span>
+          <div class="tooltip">Campanhas</div>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fa-solid fa-filter"></i>
+          <span>Funil</span>
+          <div class="tooltip">Funil</div>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fa-solid fa-users"></i>
+          <span>Audiências</span>
+          <div class="tooltip">Audiências</div>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fa-solid fa-image"></i>
+          <span>Criativos</span>
+          <div class="tooltip">Criativos</div>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>Relatórios</span>
+          <div class="tooltip">Relatórios</div>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fa-solid fa-gear"></i>
+          <span>Configurações</span>
+          <div class="tooltip">Configurações</div>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-avatar">LP</div>
+        <div class="user-info">
+          <span class="user-name">Lucas Petry</span>
+          <span class="user-plan">Pro Plan</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+      
+      <!-- Topbar -->
+      <header class="topbar">
+        <h1>Visão Geral de <span class="text-gradient">Marketing</span></h1>
+        
+        <div class="topbar-right">
+          <span class="update-time">Atualizado há 2 min</span>
+          
+          <div class="period-selector">
+            <button class="period-btn" data-period="7d">7d</button>
+            <button class="period-btn active" data-period="30d">30d</button>
+            <button class="period-btn" data-period="90d">90d</button>
+          </div>
+          
+          <button class="btn-export">
+            <i class="fa-solid fa-download"></i> Exportar
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard -->
+      <div class="dashboard">
+        
+        <!-- Linha 1: KPIs -->
+        <div class="row-grid-4">
+          <div class="card">
+            <div class="kpi-label">Investimento Total</div>
+            <div class="kpi-val" id="kpi-inv">R$ 0</div>
+            <div class="kpi-delta delta-pos" id="delta-inv"><i class="fa-solid fa-arrow-up"></i> +12,4%</div>
+            <svg class="sparkline" viewBox="0 0 100 40" preserveAspectRatio="none">
+              <path d="M0 30 Q 10 20, 20 25 T 40 20 T 60 15 T 80 10 T 100 5 L 100 40 L 0 40 Z" fill="url(#spark-grad)" />
+              <path d="M0 30 Q 10 20, 20 25 T 40 20 T 60 15 T 80 10 T 100 5" fill="none" stroke="var(--accent)" stroke-width="2" />
+              <defs>
+                <linearGradient id="spark-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.2"/>
+                  <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          
+          <div class="card">
+            <div class="kpi-label">ROAS</div>
+            <div class="kpi-val" id="kpi-roas">0.0x</div>
+            <div class="kpi-delta delta-pos" id="delta-roas"><i class="fa-solid fa-arrow-up"></i> +0.6x</div>
+            <svg class="sparkline" viewBox="0 0 100 40" preserveAspectRatio="none">
+              <path d="M0 35 Q 20 30, 40 25 T 80 15 T 100 10 L 100 40 L 0 40 Z" fill="url(#spark-grad)" />
+              <path d="M0 35 Q 20 30, 40 25 T 80 15 T 100 10" fill="none" stroke="var(--accent)" stroke-width="2" />
+            </svg>
+          </div>
+
+          <div class="card">
+            <div class="kpi-label">CPA Médio</div>
+            <div class="kpi-val" id="kpi-cpa">R$ 0,00</div>
+            <div class="kpi-delta delta-pos" id="delta-cpa"><i class="fa-solid fa-arrow-down"></i> −8,2%</div>
+            <svg class="sparkline" viewBox="0 0 100 40" preserveAspectRatio="none">
+              <path d="M0 10 Q 20 15, 40 20 T 80 30 T 100 35 L 100 40 L 0 40 Z" fill="url(#spark-grad)" />
+              <path d="M0 10 Q 20 15, 40 20 T 80 30 T 100 35" fill="none" stroke="var(--accent)" stroke-width="2" />
+            </svg>
+          </div>
+
+          <div class="card">
+            <div class="kpi-label">CTR Médio</div>
+            <div class="kpi-val" id="kpi-ctr">0,00%</div>
+            <div class="kpi-delta delta-neg" id="delta-ctr"><i class="fa-solid fa-arrow-down"></i> −0,3pts</div>
+            <svg class="sparkline" viewBox="0 0 100 40" preserveAspectRatio="none">
+              <path d="M0 15 Q 15 10, 30 15 T 60 20 T 80 25 T 100 30 L 100 40 L 0 40 Z" fill="url(#spark-grad-warn)" />
+              <path d="M0 15 Q 15 10, 30 15 T 60 20 T 80 25 T 100 30" fill="none" stroke="var(--warn)" stroke-width="2" />
+              <defs>
+                <linearGradient id="spark-grad-warn" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--warn)" stop-opacity="0.2"/>
+                  <stop offset="100%" stop-color="var(--warn)" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Linha 2: Charts -->
+        <div class="row-split-2-1">
+          <!-- Gráfico de Linha -->
+          <div class="card">
+            <div class="chart-header">
+              <div class="chart-title">Investimento vs Receita</div>
+              <div class="chart-legend">
+                <div class="legend-item"><div class="legend-dot" style="background: var(--accent);"></div> Investimento</div>
+                <div class="legend-item"><div class="legend-dot" style="background: var(--accent-light);"></div> Receita</div>
+              </div>
+            </div>
+            <div class="line-chart-container">
+              <svg width="100%" height="100%" viewBox="0 0 600 200" preserveAspectRatio="none" id="lineChartSvg">
+                <defs>
+                  <linearGradient id="line-grad-inv" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.15"/>
+                    <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="line-grad-rev" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--accent-light)" stop-opacity="0.15"/>
+                    <stop offset="100%" stop-color="var(--accent-light)" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                
+                <!-- Grid Lines X -->
+                <line x1="0" y1="170" x2="600" y2="170" stroke="var(--border-s)" stroke-width="1" />
+                <line x1="0" y1="85" x2="600" y2="85" stroke="var(--border-s)" stroke-width="1" stroke-dasharray="4" />
+                
+                <!-- Paths will be drawn by JS -->
+                <path id="pathAreaInv" fill="url(#line-grad-inv)" />
+                <path id="pathLineInv" fill="none" stroke="var(--accent)" stroke-width="2" />
+                
+                <path id="pathAreaRev" fill="url(#line-grad-rev)" />
+                <path id="pathLineRev" fill="none" stroke="var(--accent-light)" stroke-width="2" stroke-dasharray="6,4" />
+                
+                <!-- Pulsing Dots (cx/cy fixed by JS) -->
+                <circle id="dotInvBase" r="4" fill="var(--bg-1)" stroke="var(--accent)" stroke-width="2" />
+                <circle id="dotInvPulse" r="4" fill="var(--accent)" class="pulse-dot" />
+                
+                <circle id="dotRevBase" r="4" fill="var(--bg-1)" stroke="var(--accent-light)" stroke-width="2" />
+                <circle id="dotRevPulse" r="4" fill="var(--accent-light)" class="pulse-dot" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Donut -->
+          <div class="card">
+            <div class="chart-header" style="margin-bottom: 0;">
+              <div class="chart-title">Distribuição por Canal</div>
+            </div>
+            <div class="donut-chart-container">
+              <svg width="200" height="200" viewBox="0 0 100 100">
+                <!-- 
+                  r = 40. Math: C = 2 * PI * 40 = 251.327
+                  Meta: 46% = 115.61 
+                  Google: 28% = 70.37
+                  TikTok: 16% = 40.21
+                  Email: 10% = 25.13
+                -->
+                <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="12" />
+                
+                <!-- Meta: 46% -->
+                <circle cx="50" cy="50" r="40" fill="none" stroke="var(--accent-dark)" stroke-width="12"
+                        stroke-dasharray="115.61 251.327" stroke-dashoffset="0" transform="rotate(-90 50 50)" />
+                
+                <!-- Google: 28% -->
+                <circle cx="50" cy="50" r="40" fill="none" stroke="var(--accent)" stroke-width="12"
+                        stroke-dasharray="70.37 251.327" stroke-dashoffset="-115.61" transform="rotate(-90 50 50)" />
+                        
+                <!-- TikTok: 16% -->
+                <circle cx="50" cy="50" r="40" fill="none" stroke="var(--accent-light)" stroke-width="12"
+                        stroke-dasharray="40.21 251.327" stroke-dashoffset="-185.98" transform="rotate(-90 50 50)" />
+                        
+                <!-- Email: 10% -->
+                <circle cx="50" cy="50" r="40" fill="none" stroke="var(--accent-300)" stroke-width="12"
+                        stroke-dasharray="25.13 251.327" stroke-dashoffset="-226.19" transform="rotate(-90 50 50)" />
+                
+                <text x="50" y="47" font-family="Outfit" font-size="7" fill="var(--muted)" text-anchor="middle">Meta Ads</text>
+                <text x="50" y="58" font-family="Outfit" font-size="12" fill="var(--heading)" text-anchor="middle">46%</text>
+              </svg>
+            </div>
+            <div class="chart-legend" style="flex-wrap: wrap; justify-content: center; margin-top: -10px;">
+              <div class="legend-item"><div class="legend-dot" style="background: var(--accent-dark);"></div> Meta</div>
+              <div class="legend-item"><div class="legend-dot" style="background: var(--accent);"></div> Google</div>
+              <div class="legend-item"><div class="legend-dot" style="background: var(--accent-light);"></div> TikTok</div>
+              <div class="legend-item"><div class="legend-dot" style="background: var(--accent-300);"></div> E-mail</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Linha 3: Funil e Signals -->
+        <div class="row-split-1-1">
+          <div class="card">
+            <div class="chart-header">
+              <div class="chart-title">Funil de Conversão</div>
+            </div>
+            <div class="funnel-container" id="funnelContainer">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="chart-header" style="margin-bottom: 0;">
+              <div class="chart-title">Sinais ao Vivo</div>
+              <span class="badge ativa"><i class="fa-solid fa-circle" style="font-size: 0.5rem; margin-right:4px;"></i> Monitorando</span>
+            </div>
+            <div class="signals-list" id="signalsList">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Linha 4: Table -->
+        <div class="card" style="padding: 0;">
+          <div class="chart-header" style="padding: 24px 24px 0 24px;">
+            <div class="chart-title">Top Campanhas</div>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Campanha</th>
+                  <th>Status</th>
+                  <th>Investimento</th>
+                  <th>Impressões</th>
+                  <th>CTR</th>
+                  <th>CPA</th>
+                  <th>ROAS</th>
+                  <th>Orçamento</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // --- Data Mocks ---
+    const data30d = {
+      kpis: {
+        inv: { val: 84320, delta: "+12,4%", pos: true },
+        roas: { val: 4.8, delta: "+0.6x", pos: true },
+        cpa: { val: 42.80, delta: "−8,2%", pos: true }, // queda é boa
+        ctr: { val: 2.34, delta: "−0.3pts", pos: false }
+      },
+      chart: {
+        inv: [30, 45, 40, 60, 55, 70, 65, 80, 90, 85, 100],
+        rev: [120, 150, 140, 180, 175, 210, 205, 240, 260, 250, 290]
+      }
+    };
+    const data7d = {
+      kpis: {
+        inv: { val: 19450, delta: "+4,1%", pos: true },
+        roas: { val: 5.2, delta: "+0.2x", pos: true },
+        cpa: { val: 38.50, delta: "−2,4%", pos: true },
+        ctr: { val: 2.51, delta: "+0.1pts", pos: true }
+      },
+      chart: {
+        inv: [50, 55, 45, 60, 70, 65, 75, 80, 70, 85, 95],
+        rev: [200, 210, 190, 230, 250, 240, 280, 290, 270, 310, 340]
+      }
+    };
+    const data90d = {
+      kpis: {
+        inv: { val: 245100, delta: "+18,5%", pos: true },
+        roas: { val: 4.2, delta: "−0.4x", pos: false },
+        cpa: { val: 48.20, delta: "+12,1%", pos: false },
+        ctr: { val: 2.15, delta: "−0.5pts", pos: false }
+      },
+      chart: {
+        inv: [20, 25, 30, 28, 35, 40, 38, 45, 50, 48, 60],
+        rev: [80, 95, 110, 105, 130, 140, 135, 160, 175, 170, 200]
+      }
+    };
+
+    const funnelData = [
+      { label: "Impressões", val: "2.4M", width: "100%", raw: 2400000 },
+      { label: "Cliques", val: "56K", width: "64%", raw: 56000, conv: "2,3%" },
+      { label: "Leads", val: "8.2K", width: "42%", raw: 8200, conv: "14,6%" },
+      { label: "Vendas", val: "1.9K", width: "24%", raw: 1900, conv: "23,1%" }
+    ];
+
+    const signalsPool = [
+      { text: "Campanha [BOF] Remarketing 7D — ROAS bateu 8.5x hoje", type: "opp", time: "Agora mesmo" },
+      { text: "Campanha [TOF] Display Branding — CPA subiu 18% em 24h", type: "warn", time: "Há 4 min" },
+      { text: "Orçamento diário de [MOF] Lookalike quase esgotado", type: "warn", time: "Há 12 min" },
+      { text: "Criativo 'Video_V3' atingiu 10k cliques com CTR de 3.2%", type: "opp", time: "Há 25 min" },
+      { text: "Pixel de conversão Meta não registrou vendas nos últimos 60 min", type: "crit", time: "Há 30 min" },
+      { text: "Aumento de 40% no tráfego orgânico identificado", type: "opp", time: "Há 1 hora" }
+    ];
+
+    const tableData = [
+      { name: "[TOF] Vídeo Descoberta — Advantage+", status: "Ativa", inv: "R$ 12.450", imp: "450K", ctr: "1,85%", cpa: "R$ 38,90", roas: 3.2, budget: 85 },
+      { name: "[BOF] Remarketing 7D", status: "Ativa", inv: "R$ 4.200", imp: "85K", ctr: "3,45%", cpa: "R$ 15,20", roas: 8.5, budget: 45 },
+      { name: "[MOF] Lookalike 1% Compradores", status: "Aprendizado", inv: "R$ 2.800", imp: "120K", ctr: "2,10%", cpa: "R$ 45,00", roas: 2.1, budget: 95 },
+      { name: "[TOF] Search Institucional", status: "Ativa", inv: "R$ 5.100", imp: "65K", ctr: "8,50%", cpa: "R$ 22,40", roas: 5.4, budget: 60 },
+      { name: "[TOF] TikTok Creators Program", status: "Pausada", inv: "R$ 8.900", imp: "800K", ctr: "0,95%", cpa: "R$ 72,10", roas: 1.2, budget: 100 },
+      { name: "[MOF] Display Retargeting 30D", status: "Ativa", inv: "R$ 1.500", imp: "200K", ctr: "1,20%", cpa: "R$ 28,50", roas: 4.1, budget: 30 }
+    ];
+
+    // --- State & Elements ---
+    let currentPeriod = "30d";
+    
+    // KPIs
+    const formatCurrency = (val) => val.toLocaleString('pt-BR', { minimumFractionDigits: val % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
+    
+    function updateKPIs(data) {
+      document.getElementById('kpi-inv').innerText = `R$ ${formatCurrency(data.kpis.inv.val)}`;
+      document.getElementById('delta-inv').innerHTML = `<i class="fa-solid fa-arrow-${data.kpis.inv.pos ? 'up' : 'down'}"></i> ${data.kpis.inv.delta}`;
+      document.getElementById('delta-inv').className = `kpi-delta ${data.kpis.inv.pos ? 'delta-pos' : 'delta-neg'}`;
+
+      document.getElementById('kpi-roas').innerText = `${data.kpis.roas.val.toFixed(1)}x`;
+      document.getElementById('delta-roas').innerHTML = `<i class="fa-solid fa-arrow-${data.kpis.roas.pos ? 'up' : 'down'}"></i> ${data.kpis.roas.delta}`;
+      document.getElementById('delta-roas').className = `kpi-delta ${data.kpis.roas.pos ? 'delta-pos' : 'delta-neg'}`;
+
+      document.getElementById('kpi-cpa').innerText = `R$ ${formatCurrency(data.kpis.cpa.val)}`;
+      document.getElementById('delta-cpa').innerHTML = `<i class="fa-solid fa-arrow-${data.kpis.cpa.pos ? 'down' : 'up'}"></i> ${data.kpis.cpa.delta}`; // CPA pos = down
+      document.getElementById('delta-cpa').className = `kpi-delta ${data.kpis.cpa.pos ? 'delta-pos' : 'delta-neg'}`;
+
+      document.getElementById('kpi-ctr').innerText = `${data.kpis.ctr.val.toFixed(2)}%`;
+      document.getElementById('delta-ctr').innerHTML = `<i class="fa-solid fa-arrow-${data.kpis.ctr.pos ? 'up' : 'down'}"></i> ${data.kpis.ctr.delta}`;
+      document.getElementById('delta-ctr').className = `kpi-delta ${data.kpis.ctr.pos ? 'delta-pos' : 'delta-neg'}`;
+    }
+
+    // SVG Chart
+    function updateChart(data) {
+      const svgW = 600;
+      const svgH = 200;
+      const padY = 40;
+      const hArea = svgH - padY * 2; // 120
+      
+      const invData = data.chart.inv;
+      const revData = data.chart.rev;
+      const maxVal = Math.max(...revData) * 1.2; // scale
+
+      const points = invData.length;
+      const stepX = svgW / (points - 1);
+
+      let dInvArea = `M0,${svgH}`;
+      let dInvLine = `M0,${svgH - (invData[0]/maxVal)*hArea - padY}`;
+      
+      let dRevArea = `M0,${svgH}`;
+      let dRevLine = `M0,${svgH - (revData[0]/maxVal)*hArea - padY}`;
+
+      let lastX, lastYInv, lastYRev;
+
+      for(let i=0; i<points; i++) {
+        const x = i * stepX;
+        const yInv = svgH - (invData[i]/maxVal)*hArea - padY;
+        const yRev = svgH - (revData[i]/maxVal)*hArea - padY;
+        
+        if (i === 0) {
+          dInvArea += ` L${x},${yInv}`;
+          dRevArea += ` L${x},${yRev}`;
+        } else {
+          // simple bezier for smoothing
+          const prevX = (i-1) * stepX;
+          const cpX = prevX + (stepX/2);
+          const prevYInv = svgH - (invData[i-1]/maxVal)*hArea - padY;
+          const prevYRev = svgH - (revData[i-1]/maxVal)*hArea - padY;
+
+          dInvArea += ` C${cpX},${prevYInv} ${cpX},${yInv} ${x},${yInv}`;
+          dInvLine += ` C${cpX},${prevYInv} ${cpX},${yInv} ${x},${yInv}`;
+          
+          dRevArea += ` C${cpX},${prevYRev} ${cpX},${yRev} ${x},${yRev}`;
+          dRevLine += ` C${cpX},${prevYRev} ${cpX},${yRev} ${x},${yRev}`;
+        }
+        lastX = x;
+        lastYInv = yInv;
+        lastYRev = yRev;
+      }
+
+      dInvArea += ` L${svgW},${svgH} Z`;
+      dRevArea += ` L${svgW},${svgH} Z`;
+
+      document.getElementById('pathAreaInv').setAttribute('d', dInvArea);
+      document.getElementById('pathLineInv').setAttribute('d', dInvLine);
+      
+      document.getElementById('pathAreaRev').setAttribute('d', dRevArea);
+      document.getElementById('pathLineRev').setAttribute('d', dRevLine);
+
+      // Instantly position dots
+      const setDot = (baseId, pulseId, x, y) => {
+        document.getElementById(baseId).setAttribute('cx', x);
+        document.getElementById(baseId).setAttribute('cy', y);
+        document.getElementById(pulseId).setAttribute('cx', x);
+        document.getElementById(pulseId).setAttribute('cy', y);
+      };
+
+      setDot('dotInvBase', 'dotInvPulse', lastX, lastYInv);
+      setDot('dotRevBase', 'dotRevPulse', lastX, lastYRev);
+    }
+
+    // Render Funnel
+    function renderFunnel() {
+      const container = document.getElementById('funnelContainer');
+      let html = '';
+      funnelData.forEach((item, i) => {
+        if(i > 0) {
+          html += `<div class="funnel-conv">↓ ${item.conv}</div>`;
+        }
+        html += `
+          <div class="funnel-row">
+            <div class="funnel-label">${item.label}</div>
+            <div class="funnel-bar-wrapper">
+              <div class="funnel-bar" style="width: 0" data-width="${item.width}"></div>
+            </div>
+            <div class="funnel-val">${item.val}</div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+      
+      // trigger animation
+      setTimeout(() => {
+        document.querySelectorAll('.funnel-bar').forEach(bar => {
+          bar.style.width = bar.getAttribute('data-width');
+        });
+      }, 100);
+    }
+
+    // Render Signals
+    function renderSignals() {
+      const list = document.getElementById('signalsList');
+      // show first 3
+      let currentIdx = 0;
+      
+      const render = () => {
+        let html = '';
+        for(let i=0; i<3; i++) {
+          const sig = signalsPool[(currentIdx + i) % signalsPool.length];
+          html += `
+            <div class="signal-item">
+              <div class="signal-status ${sig.type}"></div>
+              <div class="signal-text">${sig.text}</div>
+              <div class="signal-time">${sig.time}</div>
+            </div>
+          `;
+        }
+        list.innerHTML = html;
+        currentIdx = (currentIdx + 1) % signalsPool.length;
+      };
+
+      render();
+      setInterval(render, 4000);
+    }
+
+    // Render Table
+    function renderTable() {
+      const tbody = document.getElementById('tableBody');
+      let html = '';
+      tableData.forEach(row => {
+        let roasClass = 'roas-good';
+        if (row.roas < 2) roasClass = 'roas-bad';
+        else if (row.roas < 4) roasClass = 'roas-mid';
+        
+        const badgeClass = row.status.toLowerCase();
+        
+        html += `
+          <tr>
+            <td style="font-weight:500; color:var(--heading)">${row.name}</td>
+            <td><span class="badge ${badgeClass}">${row.status}</span></td>
+            <td>${row.inv}</td>
+            <td>${row.imp}</td>
+            <td>${row.ctr}</td>
+            <td>${row.cpa}</td>
+            <td class="${roasClass}" style="font-weight:600">${row.roas.toFixed(1)}x</td>
+            <td>
+              <div class="budget-bar">
+                <div class="budget-fill" style="width: ${row.budget}%; background: ${row.budget > 90 ? 'var(--warn)' : 'var(--accent)'}"></div>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = html;
+    }
+
+    // Handlers
+    document.getElementById('collapseBtn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+
+    document.querySelectorAll('.period-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        const period = e.target.getAttribute('data-period');
+        if (period === '7d') { updateKPIs(data7d); updateChart(data7d); }
+        if (period === '30d') { updateKPIs(data30d); updateChart(data30d); }
+        if (period === '90d') { updateKPIs(data90d); updateChart(data90d); }
+      });
+    });
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      updateKPIs(data30d);
+      updateChart(data30d);
+      renderFunnel();
+      renderSignals();
+      renderTable();
+    });
+
+  </script>
+</body>
+</html>

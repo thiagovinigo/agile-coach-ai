@@ -290,32 +290,79 @@ async function loadAndMigrateContent() {
             const contentArea = document.createElement('div');
             contentArea.className = 'kb-page-content';
 
-            if (viewId === 'kb-scrum') {
-                const scrumChaps = [{"slide": 1, "title": "S01 · O Que Realmente é o Scrum (Scrum Guide 2020)", "start": 0.0, "duration": 27.26, "takeaway": "Scrum não é metodologia rígida: é um framework leve e adaptativo para resolver problemas complexos."}, {"slide": 2, "title": "S02 · Empirismo, Os 3 Pilares e Os 5 Valores", "start": 27.26, "duration": 29.54, "takeaway": "3 Pilares do Empirismo: Transparência + Inspeção + Adaptação (sustentados pelos 5 Valores do Scrum)."}, {"slide": 3, "title": "S03 · As 3 Responsabilidades do Scrum Team (2020)", "start": 56.79, "duration": 30.38, "takeaway": "Scrum Team único e sem hierarquia: PO (valor e ordem) + Scrum Master (eficácia) + Developers (incremento)."}, {"slide": 4, "title": "S04 · The Sprint e as 3 Perguntas da Sprint Planning", "start": 87.17, "duration": 27.47, "takeaway": "Sprint Planning responde 3 tópicos: 1. Por quê? (Sprint Goal) → 2. O quê? (Itens) → 3. Como? (Plano)."}, {"slide": 5, "title": "S05 · Daily Scrum, Sprint Review e Sprint Retrospective", "start": 114.64, "duration": 26.22, "takeaway": "Daily = 15m fixos dos Developers; Review = inspeciona Produto c/ stakeholders; Retro = melhora o Time."}, {"slide": 6, "title": "S06 · Os 3 Artefatos e Seus 3 Compromissos Oficiais", "start": 140.86, "duration": 29.75, "takeaway": "Casamentos oficiais: Product Backlog=Product Goal • Sprint Backlog=Sprint Goal • Increment=DoD!"}, {"slide": 7, "title": "S07 · Estrutura Clássica de um Board Scrum na Prática", "start": 170.62, "duration": 25.98, "takeaway": "Diferença prática: o Board Kanban é fluxo contínuo perpétuo; o Board Scrum reseta a cada nova Sprint."}, {"slide": 8, "title": "S08 · Raio-X de um Board Scrum Saudável (Alta Performance)", "start": 196.6, "duration": 29.15, "takeaway": "Scrum saudável: itens refinados antes, poucas frentes abertas e entregas fechando ao longo de toda a Sprint!"}, {"slide": 9, "title": "S09 · Os 5 Sinais de um Scrum Disfuncional ('Zombie Scrum')", "start": 225.75, "duration": 32.73, "takeaway": "Fuja da mini-cascata na Sprint: 'Em Progresso' lotado e tudo 'quase pronto' no fim = zero agilidade real."}, {"slide": 10, "title": "S10 · Quando Usar Scrum vs. Kanban vs. Scrumban", "start": 258.48, "duration": 27.54, "takeaway": "Demanda planejável em ciclos = Scrum brilha; fila volátil diária = Kanban ou híbrido Scrumban c/ limite de WIP!"}, {"slide": 11, "title": "S11 · Dinâmicas Práticas para Turbinar as Cerimônias", "start": 286.02, "duration": 30.62, "takeaway": "Dica prática: conduza a Daily da direita para a esquerda no quadro ('Pare de começar e comece a terminar!')."}, {"slide": 12, "title": "S12 · Cola Mental 3-5-3: Como Nunca Mais Esquecer o Scrum", "start": 316.64, "duration": 32.18, "takeaway": "Código Mental 3-3-5-3: 3 Pilares • 3 Papéis • 5 Eventos • 3 Artefatos (+ seus 3 Compromissos oficiais)!"}];
+            const hybridVideoConfigs = {"kb-scrum": {"title": "Estúdio Híbrido de Scrum (Motion 30fps + Formação 12 Slides)", "accent": "#2563eb", "hf": {"src": "assets/videos/Videoaula_Scrum_HyperFrames.mp4", "btn": "🎬 Resumo Motion 30fps (HyperFrames · 1m27s)", "head": "🎬 Resumo Executivo em Motion Graphics (HyperFrames 1080p · 30fps · Voz Neural pt-BR)", "dl": "⬇️ Baixar Motion (2.9 MB)", "chaps": [{"slide": 1, "title": "Ato 01 · Mito da Metodologia Rígida vs. Framework Empírico", "start": 0.0, "takeaway": "Animação 30fps: risca o mito engessado e gira o ciclo adaptativo de valor."}, {"slide": 2, "title": "Ato 02 · Templo do Empirismo: 3 Pilares + 5 Valores na Voz", "start": 27.26, "takeaway": "Cada pilar ergue-se e cada um dos 5 Valores acende no segundo falado."}, {"slide": 3, "title": "Ato 03 · PO + SM + Developers → 1 Único Scrum Team (2020)", "start": 56.8, "takeaway": "Convergência visual eliminando subtimes separados em uma unidade auto-gerenciável."}]}, "full": {"src": "assets/videos/Videoaula_Completa_Scrum.mp4", "btn": "📚 Aula Completa (12 Slides · 5m49s)", "head": "📚 Formação Completa de Scrum (12 Slides · 5m49s · Voz Neural pt-BR)", "dl": "⬇️ Baixar Completa (3.97 MB)", "chaps": [{"slide": 1, "title": "S01 · O Que Realmente é o Scrum (Scrum Guide 2020)", "start": 0.0, "duration": 26.03, "takeaway": "Scrum não é metodologia rígida: é um framework leve e adaptativo para resolver problemas complexos."}, {"slide": 2, "title": "S02 · Empirismo, Os 3 Pilares e Os 5 Valores", "start": 26.03, "duration": 28.91, "takeaway": "3 Pilares do Empirismo: Transparência + Inspeção + Adaptação (sustentados pelos 5 Valores do Scrum)."}, {"slide": 3, "title": "S03 · As 3 Responsabilidades do Scrum Team (2020)", "start": 54.94, "duration": 29.06, "takeaway": "Scrum Team único e sem hierarquia: PO (valor e ordem) + Scrum Master (eficácia) + Developers (incremento)."}, {"slide": 4, "title": "S04 · The Sprint e as 3 Perguntas da Sprint Planning", "start": 84.0, "duration": 26.32, "takeaway": "Sprint Planning responde 3 tópicos: 1. Por quê? (Sprint Goal) → 2. O quê? (Itens) → 3. Como? (Plano)."}, {"slide": 5, "title": "S05 · Daily Scrum, Sprint Review e Sprint Retrospective", "start": 110.32, "duration": 25.46, "takeaway": "Daily = 15m fixos dos Developers; Review = inspeciona Produto c/ stakeholders; Retro = melhora o Time."}, {"slide": 6, "title": "S06 · Os 3 Artefatos e Seus 3 Compromissos Oficiais", "start": 135.78, "duration": 28.72, "takeaway": "Casamentos oficiais: Product Backlog=Product Goal • Sprint Backlog=Sprint Goal • Increment=DoD!"}, {"slide": 7, "title": "S07 · Estrutura Clássica de um Board Scrum na Prática", "start": 164.5, "duration": 25.0, "takeaway": "Diferença prática: o Board Kanban é fluxo contínuo perpétuo; o Board Scrum reseta a cada nova Sprint."}, {"slide": 8, "title": "S08 · Raio-X de um Board Scrum Saudável (Alta Performance)", "start": 189.5, "duration": 28.07, "takeaway": "Scrum saudável: itens refinados antes, poucas frentes abertas e entregas fechando ao longo de toda a Sprint!"}, {"slide": 9, "title": "S09 · Os 5 Sinais de um Scrum Disfuncional ('Zombie Scrum')", "start": 217.57, "duration": 30.5, "takeaway": "Fuja da mini-cascata na Sprint: 'Em Progresso' lotado e tudo 'quase pronto' no fim = zero agilidade real."}, {"slide": 10, "title": "S10 · Quando Usar Scrum vs. Kanban vs. Scrumban", "start": 248.06, "duration": 27.5, "takeaway": "Demanda planejável em ciclos = Scrum brilha; fila volátil diária = Kanban ou híbrido Scrumban c/ limite de WIP!"}, {"slide": 11, "title": "S11 · Dinâmicas Práticas para Turbinar as Cerimônias", "start": 275.56, "duration": 29.85, "takeaway": "Dica prática: conduza a Daily da direita para a esquerda no quadro ('Pare de começar e comece a terminar!')."}, {"slide": 12, "title": "S12 · Cola Mental 3-5-3: Como Nunca Mais Esquecer o Scrum", "start": 305.41, "duration": 31.96, "takeaway": "Código Mental 3-3-5-3: 3 Pilares • 3 Papéis • 5 Eventos • 3 Artefatos (+ seus 3 Compromissos oficiais)!"}]}}, "kb-kanban": {"title": "Estúdio Híbrido de Kanban (Motion 30fps + Formação 12 Slides)", "accent": "#0284c7", "hf": {"src": "assets/videos/Videoaula_Kanban_HyperFrames.mp4", "btn": "🎬 Resumo Motion 30fps (HyperFrames · 0m54s)", "head": "🎬 Quadro Puxado Vivo em Motion Graphics (HyperFrames 1080p · 30fps · Voz Neural pt-BR)", "dl": "⬇️ Baixar Motion (2.0 MB)", "chaps": [{"slide": 1, "title": "Ato 01 · Mito dos Post-its vs. Mudança Evolutiva (Anderson)", "start": 0.0, "takeaway": "Comece com o que você faz hoje: zero ruptura de cargos e foco onde o valor trava."}, {"slide": 2, "title": "Ato 02 · Quadro Puxado Vivo: Limite de WIP 2/2 em Movimento", "start": 17.7, "takeaway": "Veja o excesso de WIP travar o quadro e o card concluído puxar o próximo da fila!"}, {"slide": 3, "title": "Ato 03 · Lei de Little (WIP ÷ Throughput) & Case Encoparts", "start": 37.15, "takeaway": "Gráfico animado real: eficiência de fluxo saltando de 34% para 67% em 2 meses."}]}, "full": {"src": "assets/videos/Videoaula_Completa_Kanban.mp4", "btn": "📚 Aula Completa (12 Slides · 4m02s)", "head": "📚 Formação Completa de Kanban (12 Slides · 4m02s · STATIK, WIP & Lei de Little)", "dl": "⬇️ Baixar Completa (2.89 MB)", "chaps": [{"slide": 1, "title": "S01 · O Que Realmente é o Método Kanban (Anderson, 2010)", "start": 0.0, "duration": 22.91, "takeaway": "Kanban é um método de mudança evolutiva sem choque: comece com o que você já faz hoje!"}, {"slide": 2, "title": "S02 · Os 9 Valores do Kanban (Essential Kanban Condensed)", "start": 22.91, "duration": 20.92, "takeaway": "9 Valores com Respeito ao centro: equilibrar demanda e capacidade sem microgerenciar pessoas."}, {"slide": 3, "title": "S03 · Os 6 Princípios Fundamentais (Mudança + Serviço)", "start": 43.83, "duration": 21.42, "takeaway": "Regra de ouro: gerencie o trabalho (filas e bloqueios), nunca microgerencie as pessoas!"}, {"slide": 4, "title": "S04 · As 6 Práticas Essenciais do Método Kanban", "start": 65.26, "duration": 19.34, "takeaway": "Sem Limite de WIP e Políticas Explícitas você não tem sistema puxado: tem só lista de tarefas!"}, {"slide": 5, "title": "S05 · Papéis de Fluxo: SRM, SDM e Flow Manager", "start": 84.59, "duration": 17.13, "takeaway": "SRM cuida da entrada certa (Demanda); SDM cuida da vazão rápida e limpa (Entrega)."}, {"slide": 6, "title": "S06 · As 3 Agendas Estratégicas do Kanban", "start": 101.72, "duration": 15.04, "takeaway": "3 Agendas: Sustentabilidade (Time) + Orientação a Serviços (Cliente) + Sobrevivência (Mercado)."}, {"slide": 7, "title": "S07 · Upstream, Downstream e o Commitment Point", "start": 116.76, "duration": 18.52, "takeaway": "Antes do Commitment Point existem Opções (Upstream); depois dele existe Compromisso de Entrega!"}, {"slide": 8, "title": "S08 · STATIK: Os 8 Passos para Desenhar um Sistema Kanban", "start": 135.28, "duration": 19.41, "takeaway": "STATIK: 8 passos sistêmicos para desenhar um Kanban sob medida a partir das insatisfações reais."}, {"slide": 9, "title": "S09 · Classes de Serviço e Custo do Atraso (Cost of Delay)", "start": 154.69, "duration": 18.16, "takeaway": "4 Classes de Serviço (Expedite, Data Fixa, Standard, Intangível) guiadas pelo Custo do Atraso."}, {"slide": 10, "title": "S10 · Lei de Little, Métricas de Fluxo e Simulação Monte Carlo", "start": 172.85, "duration": 20.13, "takeaway": "Lei de Little (Lead Time = WIP ÷ Throughput): menos WIP aberto = entregas muito mais rápidas!"}, {"slide": 11, "title": "S11 · Escalando Kanban: Largura, Altura e Profundidade", "start": 192.98, "duration": 16.62, "takeaway": "Escala orgânica em 3 Eixos: Largura (ponta a ponta), Altura (portfólio) e Profundidade (maturidade)."}, {"slide": 12, "title": "S12 · Casos Reais Comprovados (Encoparts & Aerosud) e Resumo", "start": 209.6, "duration": 22.7, "takeaway": "Cola Mental 9-6-6-3: 9 Valores • 6 Princípios • 6 Práticas • 3 Agendas (Eficiência Encoparts: 34%→67%!)."}]}}};
+            if (hybridVideoConfigs[viewId]) {
+                const cfg = hybridVideoConfigs[viewId];
                 const fmtSec = (sec) => String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(Math.floor(sec % 60)).padStart(2, '0');
+                const vidId = viewId + '-video';
+                const gridId = viewId + '-chap-grid';
+                const headId = viewId + '-vid-head';
+                const dlId = viewId + '-vid-dl';
+                const btnHfId = viewId + '-btn-hf';
+                const btnFullId = viewId + '-btn-full';
+
                 const vidBanner = document.createElement('div');
                 vidBanner.style.cssText = 'margin-bottom:26px; background:#090e1c; border:1px solid #1e293b; border-radius:12px; overflow:hidden; box-shadow:0 8px 24px rgba(15,23,42,0.16);';
                 vidBanner.innerHTML = `
-                    <div style="padding:12px 18px; background:#0f172a; border-bottom:1px solid #1e293b; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-                        <span style="font-size:13px; font-weight:700; color:#f8fafc;">🔵 Vídeo-Aula Completa de Scrum (Full HD 1080p · 5m48s · Voz Neural pt-BR)</span>
-                        <a href="assets/videos/Videoaula_Completa_Scrum.mp4" download="Videoaula_Completa_Scrum.mp4" style="background:#2563eb; color:#fff; text-decoration:none; padding:5px 12px; border-radius:6px; font-size:12px; font-weight:700;">⬇️ Baixar MP4 (4,1 MB)</a>
+                    <div style="padding:12px 18px; background:#0b1324; border-bottom:1px solid #1e293b; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button id="${btnHfId}" type="button" style="background:${cfg.accent}; color:#fff; border:1px solid #38bdf8; padding:6px 13px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer;">${cfg.hf.btn}</button>
+                            <button id="${btnFullId}" type="button" style="background:#162036; color:#cbd5e1; border:1px solid #334155; padding:6px 13px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer;">${cfg.full.btn}</button>
+                        </div>
+                        <a id="${dlId}" href="${cfg.hf.src}" download style="background:#10b981; color:#052e16; text-decoration:none; padding:5px 12px; border-radius:6px; font-size:12px; font-weight:800;">${cfg.hf.dl}</a>
                     </div>
-                    <video id="kb-scrum-video" src="assets/videos/Videoaula_Completa_Scrum.mp4" controls preload="metadata" style="width:100%; display:block; background:#000; aspect-ratio:16/9;"></video>
+                    <div id="${headId}" style="padding:8px 18px; background:#0f172a; border-bottom:1px solid #1e293b; font-size:12.5px; font-weight:700; color:#e2e8f0;">${cfg.hf.head}</div>
+                    <video id="${vidId}" src="${cfg.hf.src}" controls preload="metadata" style="width:100%; display:block; background:#000; aspect-ratio:16/9;"></video>
                     <div style="padding:14px 16px; background:#0f172a; border-top:1px solid #1e293b;">
                         <div style="font-size:11.5px; font-weight:700; color:#94a3b8; text-transform:uppercase; margin-bottom:9px;">
-                            📑 Índice dos 12 Slides de Scrum (Clique para pular direto na explicação):
+                            📑 Índice Interativo (Clique para pular direto na explicação):
                         </div>
-                        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:8px; max-height:240px; overflow-y:auto;">
-                            ${scrumChaps.map(ch => `
-                                <button type="button" onclick="(function(){var v=document.getElementById('kb-scrum-video'); if(v){v.currentTime=${ch.start}+0.05; v.play().catch(function(){});}})()" style="text-align:left; background:#162036; border:1px solid #293856; border-radius:8px; padding:8px 10px; color:#e2e8f0; cursor:pointer; font-size:12px;">
-                                    <div style="font-weight:700; color:#f8fafc;"><span style="font-family:monospace; color:#60a5fa; margin-right:6px;">${fmtSec(ch.start)}</span>${ch.title}</div>
-                                    <div style="color:#94a3b8; font-size:11px; margin-top:2px;">${ch.takeaway}</div>
-                                </button>
-                            `).join('')}
-                        </div>
+                        <div id="${gridId}" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:8px; max-height:240px; overflow-y:auto;"></div>
                     </div>
                 `;
                 contentArea.appendChild(vidBanner);
+
+                const renderMode = (modeKey) => {
+                    const m = cfg[modeKey];
+                    const vEl = vidBanner.querySelector('#' + vidId);
+                    const gEl = vidBanner.querySelector('#' + gridId);
+                    const hEl = vidBanner.querySelector('#' + headId);
+                    const dEl = vidBanner.querySelector('#' + dlId);
+                    const bHf = vidBanner.querySelector('#' + btnHfId);
+                    const bFl = vidBanner.querySelector('#' + btnFullId);
+                    if (vEl && vEl.getAttribute('src') !== m.src) {
+                        vEl.pause();
+                        vEl.setAttribute('src', m.src);
+                    }
+                    if (hEl) hEl.textContent = m.head;
+                    if (dEl) { dEl.href = m.src; dEl.textContent = m.dl; }
+                    if (bHf) {
+                        bHf.style.background = modeKey === 'hf' ? cfg.accent : '#162036';
+                        bHf.style.color = modeKey === 'hf' ? '#fff' : '#cbd5e1';
+                    }
+                    if (bFl) {
+                        bFl.style.background = modeKey === 'full' ? cfg.accent : '#162036';
+                        bFl.style.color = modeKey === 'full' ? '#fff' : '#cbd5e1';
+                    }
+                    if (gEl) {
+                        gEl.innerHTML = m.chaps.map(ch => `
+                            <button type="button" data-seek="${ch.start}" style="text-align:left; background:#162036; border:1px solid #293856; border-radius:8px; padding:8px 10px; color:#e2e8f0; cursor:pointer; font-size:12px;">
+                                <div style="font-weight:700; color:#f8fafc;"><span style="font-family:monospace; color:#38bdf8; margin-right:6px;">${fmtSec(ch.start)}</span>${ch.title}</div>
+                                <div style="color:#94a3b8; font-size:11px; margin-top:2px;">${ch.takeaway}</div>
+                            </button>
+                        `).join('');
+                        gEl.querySelectorAll('button[data-seek]').forEach(btn => {
+                            btn.addEventListener('click', () => {
+                                const sec = parseFloat(btn.getAttribute('data-seek')) || 0;
+                                if (vEl) { vEl.currentTime = sec + 0.05; vEl.play().catch(() => {}); }
+                            });
+                        });
+                    }
+                };
+
+                vidBanner.querySelector('#' + btnHfId).addEventListener('click', () => renderMode('hf'));
+                vidBanner.querySelector('#' + btnFullId).addEventListener('click', () => renderMode('full'));
+                renderMode('hf');
             }
 
             layout.appendChild(sidebar);

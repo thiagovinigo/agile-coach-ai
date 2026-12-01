@@ -3,91 +3,91 @@
   "title": "Vídeo-Aula Completa de Scrum: Guia 2020 Refinado, Board na Prática, Anti-Padrões e Facilitação",
   "instructor": "Agile Coach Master • Scrum Guide 2020",
   "videoUrl": "assets/videos/Videoaula_Completa_Scrum.mp4",
-  "total_duration": 348.82,
-  "size_mb": 4.09,
+  "total_duration": 337.37,
+  "size_mb": 3.97,
   "chapters": [
     {
       "slide": 1,
       "title": "S01 · O Que Realmente é o Scrum (Scrum Guide 2020)",
       "start": 0.0,
-      "duration": 27.26,
+      "duration": 26.03,
       "takeaway": "Scrum não é metodologia rígida: é um framework leve e adaptativo para resolver problemas complexos."
     },
     {
       "slide": 2,
       "title": "S02 · Empirismo, Os 3 Pilares e Os 5 Valores",
-      "start": 27.26,
-      "duration": 29.54,
+      "start": 26.03,
+      "duration": 28.91,
       "takeaway": "3 Pilares do Empirismo: Transparência + Inspeção + Adaptação (sustentados pelos 5 Valores do Scrum)."
     },
     {
       "slide": 3,
       "title": "S03 · As 3 Responsabilidades do Scrum Team (2020)",
-      "start": 56.79,
-      "duration": 30.38,
+      "start": 54.94,
+      "duration": 29.06,
       "takeaway": "Scrum Team único e sem hierarquia: PO (valor e ordem) + Scrum Master (eficácia) + Developers (incremento)."
     },
     {
       "slide": 4,
       "title": "S04 · The Sprint e as 3 Perguntas da Sprint Planning",
-      "start": 87.17,
-      "duration": 27.47,
+      "start": 84.0,
+      "duration": 26.32,
       "takeaway": "Sprint Planning responde 3 tópicos: 1. Por quê? (Sprint Goal) → 2. O quê? (Itens) → 3. Como? (Plano)."
     },
     {
       "slide": 5,
       "title": "S05 · Daily Scrum, Sprint Review e Sprint Retrospective",
-      "start": 114.64,
-      "duration": 26.22,
+      "start": 110.32,
+      "duration": 25.46,
       "takeaway": "Daily = 15m fixos dos Developers; Review = inspeciona Produto c/ stakeholders; Retro = melhora o Time."
     },
     {
       "slide": 6,
       "title": "S06 · Os 3 Artefatos e Seus 3 Compromissos Oficiais",
-      "start": 140.86,
-      "duration": 29.75,
+      "start": 135.78,
+      "duration": 28.72,
       "takeaway": "Casamentos oficiais: Product Backlog=Product Goal • Sprint Backlog=Sprint Goal • Increment=DoD!"
     },
     {
       "slide": 7,
       "title": "S07 · Estrutura Clássica de um Board Scrum na Prática",
-      "start": 170.62,
-      "duration": 25.98,
+      "start": 164.5,
+      "duration": 25.0,
       "takeaway": "Diferença prática: o Board Kanban é fluxo contínuo perpétuo; o Board Scrum reseta a cada nova Sprint."
     },
     {
       "slide": 8,
       "title": "S08 · Raio-X de um Board Scrum Saudável (Alta Performance)",
-      "start": 196.6,
-      "duration": 29.15,
+      "start": 189.5,
+      "duration": 28.07,
       "takeaway": "Scrum saudável: itens refinados antes, poucas frentes abertas e entregas fechando ao longo de toda a Sprint!"
     },
     {
       "slide": 9,
       "title": "S09 · Os 5 Sinais de um Scrum Disfuncional ('Zombie Scrum')",
-      "start": 225.75,
-      "duration": 32.73,
+      "start": 217.57,
+      "duration": 30.5,
       "takeaway": "Fuja da mini-cascata na Sprint: 'Em Progresso' lotado e tudo 'quase pronto' no fim = zero agilidade real."
     },
     {
       "slide": 10,
       "title": "S10 · Quando Usar Scrum vs. Kanban vs. Scrumban",
-      "start": 258.48,
-      "duration": 27.54,
+      "start": 248.06,
+      "duration": 27.5,
       "takeaway": "Demanda planejável em ciclos = Scrum brilha; fila volátil diária = Kanban ou híbrido Scrumban c/ limite de WIP!"
     },
     {
       "slide": 11,
       "title": "S11 · Dinâmicas Práticas para Turbinar as Cerimônias",
-      "start": 286.02,
-      "duration": 30.62,
+      "start": 275.56,
+      "duration": 29.85,
       "takeaway": "Dica prática: conduza a Daily da direita para a esquerda no quadro ('Pare de começar e comece a terminar!')."
     },
     {
       "slide": 12,
       "title": "S12 · Cola Mental 3-5-3: Como Nunca Mais Esquecer o Scrum",
-      "start": 316.64,
-      "duration": 32.18,
+      "start": 305.41,
+      "duration": 31.96,
       "takeaway": "Código Mental 3-3-5-3: 3 Pilares • 3 Papéis • 5 Eventos • 3 Artefatos (+ seus 3 Compromissos oficiais)!"
     }
   ]

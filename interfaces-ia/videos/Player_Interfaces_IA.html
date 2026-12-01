@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎨 Masterclass: Criando Interfaces Absurdas com IA</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #060a14; color: #f8fafc; font-family: 'Segoe UI', system-ui, sans-serif; padding: 28px 22px 56px; }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    h1 { font-size: 24px; font-weight: 800; }
+    .sub { color: #94a3b8; font-size: 14px; margin: 6px 0 18px; }
+    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+    .bar { padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; background: #0b1222; flex-wrap: wrap; gap: 10px; }
+    .dl { background: #14b8a6; color: #fff; text-decoration: none; padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 800; }
+    video { width: 100%; aspect-ratio: 16/9; background: #000; display: block; }
+    .chaps { padding: 18px; }
+    .chaps-title { font-size: 12px; text-transform: uppercase; color: #94a3b8; font-weight: 700; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
+    .cbtn { text-align: left; background: #162036; border: 1px solid #293856; border-radius: 10px; padding: 10px 12px; color: #f8fafc; cursor: pointer; }
+    .cbtn:hover { border-color: #14b8a6; background: #1e293b; }
+    .ctime { font-family: monospace; color: #38bdf8; font-weight: 700; margin-right: 6px; }
+    .ctake { font-size: 12px; color: #94a3b8; margin-top: 4px; line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🎨 Masterclass: Criando Interfaces Absurdas com IA</h1>
+    <p class="sub">Design System Vivo + Dashboard SaaS Cadence Analytics + App Mobile Cadence Run (Zero-JS) + 3 Prompts Canônicos.</p>
+    <div class="card">
+      <div class="bar">
+        <span style="font-size:13px;font-weight:700;">🎬 Full HD 1080p · 3m47s · Voz Neural Bilíngue (pt-BR + Inglês)</span>
+        <a class="dl" href="Videoaula_Interfaces_Absurdas_IA.mp4" download>⬇️ Baixar MP4 (2.81 MB)</a>
+      </div>
+      <video id="vid" controls preload="metadata" src="Videoaula_Interfaces_Absurdas_IA.mp4"></video>
+      <div class="chaps">
+        <div class="chaps-title">📑 Índice de Capítulos (8 Slides — clique para pular direto):</div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const chaps = [{"slide": 1, "title": "S01 · Por Que a IA Gera Telas Genéricas — E Como Virar o Jogo", "start": 0.0, "duration": 31.02, "takeaway": "Segredo de UI com IA: 1. Extrair Design System Vivo → 2. Travar Tokens → 3. Esqueleto DOM + Checklist!"}, {"slide": 2, "title": "S02 · A Stack do Kit: Beleza Extrema em HTML5, CSS3, SVG e WebGL", "start": 31.02, "duration": 26.06, "takeaway": "Stack Premium: CSS Custom Properties + Outfit/Inter + SVG puro + Zero Emojis + WebGL/Motion sutil!"}, {"slide": 3, "title": "S03 · Passo 1: Prompt para Extrair o Design System v2", "start": 57.08, "duration": 29.8, "takeaway": "Extract Design System v2 proíbe a IA de inventar estilos: gera a bíblia visual viva que blinda todas as telas!"}, {"slide": 4, "title": "S04 · Passo 2: Prompt do Dashboard SaaS (Cadence Analytics)", "start": 86.88, "duration": 27.04, "takeaway": "Prompts de alto nível entregam a árvore exata do DOM e restrições negativas (o que NUNCA gerar)!"}, {"slide": 5, "title": "S05 · Truques de Ouro do Dashboard: Matemática de SVG e Escala Relativa", "start": 113.92, "duration": 34.65, "takeaway": "Ensine à IA a fórmula do Donut (C=2πr), escala relativa no Funil (100→64→42→24%) e fill-box nos dots SVG!"}, {"slide": 6, "title": "S06 · Passo 3: App Mobile Navegável com ZERO JavaScript (Cadence Run)", "start": 148.57, "duration": 29.78, "takeaway": "Protótipo mobile zero-JS: radios ocultos + seletor CSS (~) + cuidado com conflitos globais de tags como <nav>!"}, {"slide": 7, "title": "S07 · Fotos Sem Links Quebrados & Estética de App de Consumo", "start": 178.34, "duration": 27.14, "takeaway": "Use picsum.photos/seed + overlay de gradiente obrigatório + Checklist Final no rodapé de todo prompt de UI!"}, {"slide": 8, "title": "S08 · Explore Agora as 3 Demos Vivas & Todos os Prompts no Portal", "start": 205.48, "duration": 22.19, "takeaway": "Aplique hoje: Prompt 1 (Extrair Design System) → reutilize os tokens nos moldes dos Prompts 2 e 3!"}];
+    const fmt = s => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(Math.floor(s%60)).padStart(2,'0');
+    const vid = document.getElementById('vid');
+    document.getElementById('grid').innerHTML = chaps.map(c => `
+      <button class="cbtn" onclick="vid.currentTime=${c.start}+0.05; vid.play();">
+        <div style="font-size:13px;font-weight:700;"><span class="ctime">${fmt(c.start)}</span>${c.title}</div>
+        <div class="ctake">${c.takeaway}</div>
+      </button>
+    `).join('');
+  </script>
+</body>
+</html>

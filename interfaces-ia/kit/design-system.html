@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cadence — Design System</title>
+<!-- fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@200;300;400;500&display=swap"/>
+<!-- css -->
+<link rel="stylesheet" href="assets/css/design-system.css"/>
+<!-- Tailwind CDN runtime -->
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  .ds-nav {
+    position: sticky; top: 0; z-index: 9999;
+    background: rgba(10,10,12,0.8); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px;
+  }
+  .ds-nav .nav-links { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+  .ds-nav .nav-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .ds-nav .nav-links a:hover { color: #fff; }
+  .ds-section { padding: 100px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+  .ds-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .ds-title {
+    font-family: 'Outfit', sans-serif; font-size: 32px; font-weight: 400; color: #fff;
+    margin-bottom: 48px; display: flex; align-items: center; gap: 12px;
+  }
+  .ds-title span { color: var(--primary); font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+  .ds-row { margin-bottom: 64px; }
+  .ds-row-title {
+    font-size: 12px; font-family: 'Inter', sans-serif; text-transform: uppercase; letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.4); margin-bottom: 32px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 12px;
+  }
+  
+  /* Typo */
+  .ds-typo-table { width: 100%; border-collapse: collapse; }
+  .ds-typo-table td { padding: 32px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); vertical-align: middle; }
+  .ds-typo-name { font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, 0.5); width: 25%; }
+  .ds-typo-preview { width: 55%; }
+  .ds-typo-metrics { text-align: right; font-size: 14px; color: rgba(255, 255, 255, 0.4); font-family: monospace; width: 20%; }
+  
+  /* Colors */
+  .ds-color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 32px; }
+  .ds-color-swatch { height: 120px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 16px; }
+  .ds-color-name { font-size: 14px; font-weight: 500; color: #fff; margin-bottom: 4px; }
+  .ds-color-hex { font-size: 12px; color: rgba(255, 255, 255, 0.5); font-family: monospace; }
+  
+  /* Components */
+  .ds-comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; align-items: start; }
+  .ds-comp-box { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 48px 32px; display: flex; flex-direction: column; gap: 24px; align-items: center; position: relative; }
+  .ds-comp-label { position: absolute; top: 16px; left: 16px; font-size: 12px; color: rgba(255, 255, 255, 0.4); font-family: 'Inter', sans-serif; text-transform: uppercase; letter-spacing: 0.05em; }
+  
+  /* Layout */
+  .ds-layout-box { background: rgba(255, 255, 255, 0.01); border: 1px dashed rgba(255, 255, 255, 0.15); border-radius: 16px; padding: 48px; overflow: hidden; }
+  
+  /* Icons */
+  .ds-icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 32px; text-align: center; }
+  .ds-icon-box { display: flex; flex-direction: column; align-items: center; gap: 16px; color: rgba(255,255,255,0.7); }
+  .ds-icon-box i, .ds-icon-box svg { width: 24px; height: 24px; }
+  .ds-icon-name { font-size: 12px; font-family: monospace; }
+</style>
+</head>
+<body>
+
+<nav class="ds-nav">
+  <div class="nav-logo" style="margin:0">Cadence DS</div>
+  <ul class="nav-links">
+    <li><a href="#ds-hero">Hero</a></li>
+    <li><a href="#ds-typography">Tipografia</a></li>
+    <li><a href="#ds-colors">Cores</a></li>
+    <li><a href="#ds-components">Componentes</a></li>
+    <li><a href="#ds-layout">Layout</a></li>
+    <li><a href="#ds-motion">Animação</a></li>
+    <li><a href="#ds-icons">Ícones</a></li>
+  </ul>
+  <div class="nav-cta">
+    <button class="btn-nav btn-nav-solid">GitHub</button>
+  </div>
+</nav>
+
+<!-- 0) Hero (Clone) -->
+<div id="ds-hero" style="position:relative;">
+  <section id="hero">
+    <canvas id="heroCanvas" width="1920" height="1080" style="width:1920px;height:1080px"></canvas>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-stars">
+      <div class="hero-star hero-star-1"></div>
+      <div class="hero-star hero-star-2"></div>
+      <div class="hero-star hero-star-3"></div>
+      <div class="hero-star hero-star-4"></div>
+      <div class="hero-star hero-star-5"></div>
+      <div class="hero-star hero-star-6"></div>
+    </div>
+    <div class="hero-orbits">
+      <div class="hero-orbit hero-orbit-1"><div class="hero-orbit-dot"></div></div>
+      <div class="hero-orbit hero-orbit-2"><div class="hero-orbit-dot"></div></div>
+      <div class="hero-orbit hero-orbit-3"><div class="hero-orbit-dot"></div></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow"><i data-lucide="layers"></i>Design System Showcase</div>
+      <h1 class="hero-title">Cadence Design,<br/><span class="text-gradient">System</span></h1>
+      <p class="hero-subtitle">Uma biblioteca de padrões viva para alinhar design e engenharia. Explore a tipografia, cores, componentes e animações que formam a experiência Cadence.</p>
+      <div class="hero-ctas">
+        <button class="btn-hero-primary"><i data-lucide="code"></i>Explorar Código</button>
+        <button class="btn-hero-ghost"><i data-lucide="figma"></i>Abrir Figma</button>
+      </div>
+      <div class="hero-metrics">
+        <div class="hero-metric"><span class="hero-metric-val">3.2x</span><span class="hero-metric-label">Velocidade do pipeline</span></div>
+        <div class="hero-metric-sep"></div>
+        <div class="hero-metric"><span class="hero-metric-val">98,7%</span><span class="hero-metric-label">Precisão de previsão</span></div>
+        <div class="hero-metric-sep"></div>
+        <div class="hero-metric"><span class="hero-metric-val">$2.1B</span><span class="hero-metric-label">Receita gerenciada</span></div>
+        <div class="hero-metric-sep"></div>
+        <div class="hero-metric"><span class="hero-metric-val">47%</span><span class="hero-metric-label">Menos perdas</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- 1) Typography -->
+<section id="ds-typography" class="ds-section">
+  <div class="ds-container">
+    <h2 class="ds-title"><span>01</span> Typography</h2>
+    
+    <table class="ds-typo-table">
+      <tr>
+        <td class="ds-typo-name">Heading 1</td>
+        <td class="ds-typo-preview"><h1 class="hero-title" style="margin:0; padding:0">Inteligência de Receita</h1></td>
+        <td class="ds-typo-metrics">64px / 1.1</td>
+      </tr>
+      <tr>
+        <td class="ds-typo-name">Heading 1 (Gradient)</td>
+        <td class="ds-typo-preview"><h1 class="hero-title" style="margin:0; padding:0"><span class="text-gradient">Unificada</span></h1></td>
+        <td class="ds-typo-metrics">64px / 1.1</td>
+      </tr>
+      <tr>
+        <td class="ds-typo-name">Heading 2</td>
+        <td class="ds-typo-preview"><h2 style="margin:0; padding:0">Cada camada da receita</h2></td>
+        <td class="ds-typo-metrics">48px / 1.1</td>
+      </tr>
+      <tr>
+        <td class="ds-typo-name">Heading 3 (CTA)</td>
+        <td class="ds-typo-preview"><h2 class="cta-title" style="margin:0; padding:0">Comece a fechar trimestres</h2></td>
+        <td class="ds-typo-metrics">40px / 1.1</td>
+      </tr>
+      <tr>
+        <td class="ds-typo-name">Section Label</td>
+        <td class="ds-typo-preview"><span class="section-label" style="margin:0; padding:0; display:inline-block">Capacidades da Plataforma</span></td>
+        <td class="ds-typo-metrics">14px / 1.5</td>
+      </tr>
+      <tr>
+        <td class="ds-typo-name">Bold L (Card Title)</td>
+        <td class="ds-typo-preview"><span class="bc-header-title">Análise de Pipeline</span></td>
+        <td class="ds-typo-metrics">20px / 1.4</td>
+      </tr>
+      <tr>
+        <td class="ds-typo-name">Bold M (Metric)</td>
+        <td class="ds-typo-preview"><span class="hero-metric-label">Velocidade do pipeline</span></td>
+        <td class="ds-typo-metrics">14px / 1.4</td>
+      </tr>
+      <tr>
+        <td class="ds-typo-name">Paragraph Large</td>
+        <td class="ds-typo-preview"><p class="hero-subtitle" style="margin:0; padding:0">Alinhe seus times de vendas, marketing e sucesso do cliente em uma única fonte da verdade.</p></td>
+        <td class="ds-typo-metrics">20px / 1.5</td>
+      </tr>
+      <tr>
+        <td class="ds-typo-name">Paragraph Regular</td>
+        <td class="ds-typo-preview"><p style="margin:0; padding:0">Visibilidade em tempo real de cada estágio do negócio. Detecte gargalos, meça velocidade e acompanhe taxas de conversão.</p></td>
+        <td class="ds-typo-metrics">16px / 1.6</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- 2) Colors & Surfaces -->
+<section id="ds-colors" class="ds-section">
+  <div class="ds-container">
+    <h2 class="ds-title"><span>02</span> Colors & Surfaces</h2>
+    
+    <div class="ds-row">
+      <h3 class="ds-row-title">Brand & Accents</h3>
+      <div class="ds-color-grid">
+        <div><div class="ds-color-swatch" style="background: #14B8A6;"></div><div class="ds-color-name">Teal 500 (Primary)</div><div class="ds-color-hex">#14B8A6</div></div>
+        <div><div class="ds-color-swatch" style="background: #2DD4BF;"></div><div class="ds-color-name">Teal 400 (Light)</div><div class="ds-color-hex">#2DD4BF</div></div>
+        <div><div class="ds-color-swatch" style="background: #0D9488;"></div><div class="ds-color-name">Teal 600 (Dark)</div><div class="ds-color-hex">#0D9488</div></div>
+        <div><div class="ds-color-swatch" style="background: #0F766E;"></div><div class="ds-color-name">Teal 700 (Darker)</div><div class="ds-color-hex">#0F766E</div></div>
+        <div><div class="ds-color-swatch" style="background: #5EEAD4;"></div><div class="ds-color-name">Teal 300 (Accent)</div><div class="ds-color-hex">#5EEAD4</div></div>
+        <div><div class="ds-color-swatch" style="background: #F59E0B;"></div><div class="ds-color-name">Amber 500 (Warning)</div><div class="ds-color-hex">#F59E0B</div></div>
+      </div>
+    </div>
+    
+    <div class="ds-row">
+      <h3 class="ds-row-title">Backgrounds & Surfaces</h3>
+      <div class="ds-color-grid">
+        <div><div class="ds-color-swatch" style="background: #0A0A0C; border: 1px solid rgba(255,255,255,0.1);"></div><div class="ds-color-name">Background Base</div><div class="ds-color-hex">#0A0A0C</div></div>
+        <div><div class="ds-color-swatch" style="background: rgba(255,255,255,0.02); backdrop-filter: blur(12px);"></div><div class="ds-color-name">Surface (Cards)</div><div class="ds-color-hex">rgba(W,0.02)</div></div>
+        <div><div class="ds-color-swatch" style="background: rgba(255,255,255,0.05);"></div><div class="ds-color-name">Surface Hover</div><div class="ds-color-hex">rgba(W,0.05)</div></div>
+        <div><div class="ds-color-swatch" style="background: rgba(255,255,255,0.08);"></div><div class="ds-color-name">Borders / Dividers</div><div class="ds-color-hex">rgba(W,0.08)</div></div>
+      </div>
+    </div>
+
+    <div class="ds-row">
+      <h3 class="ds-row-title">Gradients</h3>
+      <div class="ds-color-grid">
+        <div><div class="ds-color-swatch" style="background: linear-gradient(135deg, #14B8A6, #2DD4BF);"></div><div class="ds-color-name">Primary Gradient</div><div class="ds-color-hex">135deg Teal</div></div>
+        <div><div class="ds-color-swatch" style="background: linear-gradient(to right, #2DD4BF, #5EEAD4, #14B8A6);"></div><div class="ds-color-name">Text Gradient</div><div class="ds-color-hex">Right Teal</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3) UI Components -->
+<section id="ds-components" class="ds-section">
+  <div class="ds-container">
+    <h2 class="ds-title"><span>03</span> UI Components</h2>
+    
+    <div class="ds-row">
+      <h3 class="ds-row-title">Buttons</h3>
+      <div class="ds-comp-grid">
+        <div class="ds-comp-box">
+          <span class="ds-comp-label">Hero Primary</span>
+          <button class="btn-hero-primary"><i data-lucide="play-circle"></i>Primary Action</button>
+        </div>
+        <div class="ds-comp-box">
+          <span class="ds-comp-label">Hero Ghost</span>
+          <button class="btn-hero-ghost"><i data-lucide="monitor-play"></i>Ghost Action</button>
+        </div>
+        <div class="ds-comp-box">
+          <span class="ds-comp-label">Nav Solid</span>
+          <button class="btn-nav btn-nav-solid">Nav Solid</button>
+        </div>
+        <div class="ds-comp-box">
+          <span class="ds-comp-label">Nav Ghost</span>
+          <button class="btn-nav btn-nav-ghost">Nav Ghost</button>
+        </div>
+        <div class="ds-comp-box">
+          <span class="ds-comp-label">Pricing Ghost</span>
+          <button class="pricing-cta pricing-cta-ghost">Falar com vendas</button>
+        </div>
+        <div class="ds-comp-box">
+          <span class="ds-comp-label">Pricing Solid</span>
+          <button class="pricing-cta pricing-cta-solid">Iniciar teste</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ds-row">
+      <h3 class="ds-row-title">Badges & Tags</h3>
+      <div class="ds-comp-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+        <div class="ds-comp-box"><span class="ds-comp-label">Standard Tag</span><span class="bc-header-tag">Tempo real</span></div>
+        <div class="ds-comp-box"><span class="ds-comp-label">Header Badge</span><span class="hp-header-badge">Integrações</span></div>
+        <div class="ds-comp-box"><span class="ds-comp-label">Integration Badge</span><span class="int-badge">Salesforce</span></div>
+        <div class="ds-comp-box"><span class="ds-comp-label">Pill (On / Glow)</span><span class="hw-int-pill glow"><span class="hw-status-dot on"></span>HubSpot</span></div>
+        <div class="ds-comp-box"><span class="ds-comp-label">Pill (Off)</span><span class="hw-int-pill"><span class="hw-status-dot off"></span>Zendesk</span></div>
+        <div class="ds-comp-box"><span class="ds-comp-label">Popular Badge</span><span class="pricing-popular-badge" style="position:relative; transform:none; top:0"><i data-lucide="star"></i>Mais Popular</span></div>
+      </div>
+    </div>
+    
+    <div class="ds-row">
+      <h3 class="ds-row-title">Cards & Containers</h3>
+      <div class="ds-comp-grid" style="grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));">
+        
+        <div class="ds-comp-box" style="padding: 64px 24px; background: transparent; border: none;">
+          <span class="ds-comp-label">Bento Card Base</span>
+          <div class="bento-card" style="opacity:1; transform:none; position:relative; width:100%">
+            <div class="bc-grid"></div><div class="bc-shimmer"></div>
+            <div class="bc-corner bc-corner-tl"></div><div class="bc-corner bc-corner-br"></div>
+            <div class="bc-header"><div class="bc-live-dot"></div><span class="bc-header-title">Análise de Pipeline</span><span class="bc-header-tag">Tempo real</span></div>
+            <div class="bc-body">
+              <p>Visibilidade em tempo real de cada estágio do negócio. Detecte gargalos, meça velocidade e acompanhe taxas de conversão.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="ds-comp-box" style="padding: 64px 24px; background: transparent; border: none;">
+          <span class="ds-comp-label">Pricing Card Base</span>
+          <div class="pricing-card" style="opacity:1; transform:none; position:relative; width:100%">
+            <p class="pricing-tier">Starter</p>
+            <div class="pricing-price"><sup>$</sup><span class="price-val">199</span></div>
+            <p class="pricing-price-note">por mês · até 5 usuários</p>
+            <p class="pricing-desc">Para times de receita iniciantes que querem o primeiro olhar real sobre o funil.</p>
+            <button class="pricing-cta pricing-cta-ghost">Começar grátis</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    
+    <div class="ds-row">
+      <h3 class="ds-row-title">Data Widgets</h3>
+      <div class="ds-comp-grid">
+        <div class="ds-comp-box" style="align-items:stretch">
+          <span class="ds-comp-label">Metric Item</span>
+          <div class="hero-metric" style="align-items:center; text-align:center; padding-top:24px; border:none; margin:0"><span class="hero-metric-val">3.2x</span><span class="hero-metric-label">Velocidade do pipeline</span></div>
+        </div>
+        <div class="ds-comp-box" style="align-items:stretch">
+          <span class="ds-comp-label">Metric Pill</span>
+          <div style="padding-top:24px; display:flex; justify-content:center;">
+             <div class="metric-pill"><div class="metric-dot"></div><span class="metric-val">3.2x</span><span class="metric-label">Velocidade do Pipeline</span></div>
+          </div>
+        </div>
+        <div class="ds-comp-box" style="align-items:stretch">
+          <span class="ds-comp-label">Signal Row</span>
+          <div class="widget-signals" style="padding-top:24px">
+            <div class="signal-row"><div class="signal-dot"></div>Brex Ltd — oportunidade de upsell</div>
+            <div class="signal-row"><div class="signal-dot hot"></div>NovaCorp — atraso na revisão</div>
+            <div class="signal-row"><div class="signal-dot warn"></div>Vertix — negócio parado há 12 dias</div>
+          </div>
+        </div>
+        <div class="ds-comp-box" style="align-items:stretch">
+          <span class="ds-comp-label">Team Row</span>
+          <div class="widget-team" style="padding-top:24px">
+            <div class="team-row"><div class="team-avatar" style="background:linear-gradient(135deg,#14B8A6,#2DD4BF)">SR</div><span class="team-name">Sara R.</span><div class="team-progress"><div class="team-progress-fill" style="width:92%"></div></div><span class="team-score">118%</span></div>
+            <div class="team-row"><div class="team-avatar" style="background:linear-gradient(135deg,#0D9488,#14B8A6)">JM</div><span class="team-name">Jaime M.</span><div class="team-progress"><div class="team-progress-fill" style="width:78%"></div></div><span class="team-score">96%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4) Layout & Spacing -->
+<section id="ds-layout" class="ds-section">
+  <div class="ds-container">
+    <h2 class="ds-title"><span>04</span> Layout & Spacing</h2>
+    
+    <div class="ds-row">
+      <h3 class="ds-row-title">Bento Grid (Feature Section Layout)</h3>
+      <div class="ds-layout-box">
+        <div class="bento-grid active" style="gap:16px; margin:0">
+          <div class="bento-card" style="opacity:1; transform:none; min-height:160px; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.3)">Col 1/2</div>
+          <div class="bento-card" style="opacity:1; transform:none; min-height:160px; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.3)">Col 2/2</div>
+          <div class="bento-card" style="opacity:1; transform:none; min-height:160px; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.3)">Col 1/3</div>
+          <div class="bento-card" style="opacity:1; transform:none; min-height:160px; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.3)">Col 2/3</div>
+          <div class="bento-card" style="opacity:1; transform:none; min-height:160px; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.3)">Col 3/3</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-row">
+      <h3 class="ds-row-title">How It Works Split Scroll</h3>
+      <div class="ds-layout-box" style="padding:0; border:none; background:transparent">
+        <div class="how-inner" style="min-height:300px; margin:0">
+          <div class="how-left" style="border:1px dashed rgba(255,255,255,0.2); padding:24px; position:relative !important; top:auto">
+            <span class="section-label" style="opacity:1; margin:0">Sticky Left Panel (Content)</span>
+          </div>
+          <div class="how-right" style="border:1px dashed rgba(255,255,255,0.2); padding:24px; min-height:300px; display:flex; align-items:center; justify-content:center">
+            <span class="section-label" style="opacity:1; margin:0">Scrolling Right Panels (Cards)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5) Motion & Interaction -->
+<section id="ds-motion" class="ds-section">
+  <div class="ds-container">
+    <h2 class="ds-title"><span>05</span> Motion & Interaction</h2>
+    
+    <div class="ds-row">
+      <h3 class="ds-row-title">Hover Behaviors</h3>
+      <div class="ds-comp-grid">
+        <div class="ds-comp-box" style="align-items:stretch">
+          <span class="ds-comp-label" style="text-align:center; position:relative; top:0; left:0; margin-bottom:16px">Card Hover (Shimmer + Border)</span>
+          <div class="bento-card" style="opacity:1; transform:none; cursor:pointer">
+            <div class="bc-grid"></div><div class="bc-shimmer"></div>
+            <div class="bc-corner bc-corner-tl"></div><div class="bc-corner bc-corner-br"></div>
+            <div class="bc-body" style="text-align:center; padding:40px 20px">Hover Me</div>
+          </div>
+        </div>
+        
+        <div class="ds-comp-box" style="align-items:stretch">
+          <span class="ds-comp-label" style="text-align:center; position:relative; top:0; left:0; margin-bottom:16px">Button Hover (Gradient Glow)</span>
+          <div style="display:flex; justify-content:center; padding: 40px 0;">
+            <button class="btn-hero-primary"><i data-lucide="play-circle"></i>Hover Me</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-row">
+      <h3 class="ds-row-title">Continuous Animation</h3>
+      <div class="ds-comp-grid">
+        <div class="ds-comp-box">
+          <span class="ds-comp-label">Live Dots</span>
+          <div style="display:flex; gap:20px; margin-top:32px;">
+            <div class="signal-dot"></div>
+            <div class="signal-dot hot"></div>
+            <div class="signal-dot warn"></div>
+          </div>
+        </div>
+        <div class="ds-comp-box">
+          <span class="ds-comp-label">Pulse Orbs</span>
+          <div class="hero-orb hero-orb-1" style="position:relative; width:80px; height:80px; top:auto; left:auto; filter:blur(20px); opacity:0.6; margin-top:32px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6) Icons -->
+<section id="ds-icons" class="ds-section">
+  <div class="ds-container">
+    <h2 class="ds-title"><span>06</span> Icons (Lucide)</h2>
+    <div class="ds-icon-grid">
+      <div class="ds-icon-box"><i data-lucide="zap"></i><span class="ds-icon-name">zap</span></div>
+      <div class="ds-icon-box"><i data-lucide="play-circle"></i><span class="ds-icon-name">play-circle</span></div>
+      <div class="ds-icon-box"><i data-lucide="monitor-play"></i><span class="ds-icon-name">monitor-play</span></div>
+      <div class="ds-icon-box"><i data-lucide="layout-dashboard"></i><span class="ds-icon-name">layout-dashboard</span></div>
+      <div class="ds-icon-box"><i data-lucide="bar-chart-2"></i><span class="ds-icon-name">bar-chart-2</span></div>
+      <div class="ds-icon-box"><i data-lucide="target"></i><span class="ds-icon-name">target</span></div>
+      <div class="ds-icon-box"><i data-lucide="users-2"></i><span class="ds-icon-name">users-2</span></div>
+      <div class="ds-icon-box"><i data-lucide="radio"></i><span class="ds-icon-name">radio</span></div>
+      <div class="ds-icon-box"><i data-lucide="settings"></i><span class="ds-icon-name">settings</span></div>
+      <div class="ds-icon-box"><i data-lucide="check"></i><span class="ds-icon-name">check</span></div>
+      <div class="ds-icon-box"><i data-lucide="star"></i><span class="ds-icon-name">star</span></div>
+      <div class="ds-icon-box"><i data-lucide="rocket"></i><span class="ds-icon-name">rocket</span></div>
+      <div class="ds-icon-box"><i data-lucide="calendar"></i><span class="ds-icon-name">calendar</span></div>
+      <div class="ds-icon-box"><i data-lucide="twitter"></i><span class="ds-icon-name">twitter</span></div>
+      <div class="ds-icon-box"><i data-lucide="linkedin"></i><span class="ds-icon-name">linkedin</span></div>
+      <div class="ds-icon-box"><i data-lucide="github"></i><span class="ds-icon-name">github</span></div>
+      <div class="ds-icon-box"><i data-lucide="youtube"></i><span class="ds-icon-name">youtube</span></div>
+      <div class="ds-icon-box"><i data-lucide="layers"></i><span class="ds-icon-name">layers</span></div>
+      <div class="ds-icon-box"><i data-lucide="code"></i><span class="ds-icon-name">code</span></div>
+      <div class="ds-icon-box"><i data-lucide="figma"></i><span class="ds-icon-name">figma</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- hidden requirements for interactions.js -->
+<div style="display:none">
+  <div id="navMobile"></div>
+  <div id="hamburger"></div>
+  <div id="billingToggle"></div>
+  <div id="price-growth-val"></div>
+  <section id="how">
+    <div id="howBigNum"></div>
+    <div id="howBigNumFill"></div>
+    <div id="howLabel"></div>
+    <div id="howTitle"></div>
+    <div id="howProgressFill"></div>
+    <div id="howOrb1"></div>
+    <div id="howOrb2"></div>
+  </section>
+</div>
+
+<footer style="position:relative; margin-top:100px;">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:0">Cadence DS</div>
+        <p>Design System and Component Library.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© <span id="year">2026</span> Cadence, Inc.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="assets/js/interactions.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>

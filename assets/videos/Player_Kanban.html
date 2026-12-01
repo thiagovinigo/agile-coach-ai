@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estúdio Híbrido de Vídeo-Aula · Método Kanban Completo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #060a14; color: #f8fafc;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      padding: 28px 22px 56px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; margin-bottom: 18px;
+    }
+    h1 { font-size: 24px; font-weight: 800; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tab-btn {
+      cursor: pointer; padding: 10px 16px; border-radius: 10px;
+      border: 1px solid #334155; background: #0f172a; color: #cbd5e1;
+      font-size: 13px; font-weight: 700; transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: #0284c7; border-color: #38bdf8; color: #ffffff;
+      box-shadow: 0 6px 20px rgba(14,165,233,0.3);
+    }
+    .card {
+      background: #0f172a; border: 1px solid #1e293b; border-radius: 16px;
+      overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .bar {
+      padding: 12px 18px; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid #1e293b; background: #0b1222;
+    }
+    .dl {
+      background: #10b981; color: #052e16; text-decoration: none;
+      padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 800;
+    }
+    video { width: 100%; aspect-ratio: 16/9; background: #000; display: block; }
+    .chaps { padding: 18px; }
+    .chaps-title { font-size: 12px; text-transform: uppercase; color: #94a3b8; font-weight: 700; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+    .cbtn {
+      text-align: left; background: #162036; border: 1px solid #293856;
+      border-radius: 10px; padding: 10px 12px; color: #f8fafc; cursor: pointer;
+    }
+    .cbtn:hover { border-color: #38bdf8; background: #1e293b; }
+    .ctime { font-family: monospace; color: #38bdf8; font-weight: 700; margin-right: 6px; }
+    .ctake { font-size: 12px; color: #94a3b8; margin-top: 4px; line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Estúdio Híbrido de Vídeo-Aula · Método Kanban Completo</h1>
+        <p style="color:#94a3b8;font-size:14px;margin-top:4px;">Arquitetura Híbrida: alterne entre o Resumo Cinematográfico 30fps (HyperFrames) e a Formação Completa (12 Slides).</p>
+      </div>
+      <div class="tabs">
+        <button id="tabHF" class="tab-btn active" onclick="setMode('hf')">🎬 Resumo Motion 30fps (HyperFrames · 0m54s)</button>
+        <button id="tabFull" class="tab-btn" onclick="setMode('full')">📚 Formação Completa (12 Slides · 4m02s)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="bar">
+        <span id="lblActive" style="font-size:13px;font-weight:700;">🎬 Modo Ativo: HeyGen HyperFrames Motion Graphics (1080p · 30fps · Voz Neural pt-BR)</span>
+        <a id="lnkDl" class="dl" href="Videoaula_Kanban_HyperFrames.mp4" download>⬇️ Baixar MP4 (2.0 MB)</a>
+      </div>
+      <video id="mainVid" controls preload="metadata" src="Videoaula_Kanban_HyperFrames.mp4"></video>
+      <div class="chaps">
+        <div class="chaps-title">📑 Índice Interativo de Capítulos (Clique para pular direto):</div>
+        <div id="chapGrid" class="grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modes = {
+      hf: {
+        src: "Videoaula_Kanban_HyperFrames.mp4",
+        label: "🎬 Modo Ativo: HeyGen HyperFrames Motion Graphics (1080p · 30fps · Voz Neural pt-BR)",
+        dlText: "⬇️ Baixar MP4 (2.0 MB)",
+        chaps: [{"slide": 1, "title": "Ato 01 · Mito dos Post-its vs. Mudança Evolutiva (Anderson)", "start": 0.0, "takeaway": "Comece com o que você faz hoje: zero ruptura de cargos e foco onde o valor trava."}, {"slide": 2, "title": "Ato 02 · Quadro Puxado Vivo: Limite de WIP 2/2 em Movimento", "start": 17.7, "takeaway": "Veja o excesso de WIP travar o quadro e o card concluído puxar o próximo da fila!"}, {"slide": 3, "title": "Ato 03 · Lei de Little (WIP ÷ Throughput) & Case Encoparts", "start": 37.15, "takeaway": "Gráfico animado real: eficiência de fluxo saltando de 34% para 67% em 2 meses."}]
+      },
+      full: {
+        src: "Videoaula_Completa_Kanban.mp4",
+        label: "📚 Modo Ativo: Formação Completa 12 Slides (1080p · Todo o Conteúdo + Barra Para Gravar)",
+        dlText: "⬇️ Baixar MP4 (2.89 MB)",
+        chaps: [{"slide": 1, "title": "S01 · O Que Realmente é o Método Kanban (Anderson, 2010)", "start": 0.0, "duration": 22.91, "takeaway": "Kanban é um método de mudança evolutiva sem choque: comece com o que você já faz hoje!"}, {"slide": 2, "title": "S02 · Os 9 Valores do Kanban (Essential Kanban Condensed)", "start": 22.91, "duration": 20.92, "takeaway": "9 Valores com Respeito ao centro: equilibrar demanda e capacidade sem microgerenciar pessoas."}, {"slide": 3, "title": "S03 · Os 6 Princípios Fundamentais (Mudança + Serviço)", "start": 43.83, "duration": 21.42, "takeaway": "Regra de ouro: gerencie o trabalho (filas e bloqueios), nunca microgerencie as pessoas!"}, {"slide": 4, "title": "S04 · As 6 Práticas Essenciais do Método Kanban", "start": 65.26, "duration": 19.34, "takeaway": "Sem Limite de WIP e Políticas Explícitas você não tem sistema puxado: tem só lista de tarefas!"}, {"slide": 5, "title": "S05 · Papéis de Fluxo: SRM, SDM e Flow Manager", "start": 84.59, "duration": 17.13, "takeaway": "SRM cuida da entrada certa (Demanda); SDM cuida da vazão rápida e limpa (Entrega)."}, {"slide": 6, "title": "S06 · As 3 Agendas Estratégicas do Kanban", "start": 101.72, "duration": 15.04, "takeaway": "3 Agendas: Sustentabilidade (Time) + Orientação a Serviços (Cliente) + Sobrevivência (Mercado)."}, {"slide": 7, "title": "S07 · Upstream, Downstream e o Commitment Point", "start": 116.76, "duration": 18.52, "takeaway": "Antes do Commitment Point existem Opções (Upstream); depois dele existe Compromisso de Entrega!"}, {"slide": 8, "title": "S08 · STATIK: Os 8 Passos para Desenhar um Sistema Kanban", "start": 135.28, "duration": 19.41, "takeaway": "STATIK: 8 passos sistêmicos para desenhar um Kanban sob medida a partir das insatisfações reais."}, {"slide": 9, "title": "S09 · Classes de Serviço e Custo do Atraso (Cost of Delay)", "start": 154.69, "duration": 18.16, "takeaway": "4 Classes de Serviço (Expedite, Data Fixa, Standard, Intangível) guiadas pelo Custo do Atraso."}, {"slide": 10, "title": "S10 · Lei de Little, Métricas de Fluxo e Simulação Monte Carlo", "start": 172.85, "duration": 20.13, "takeaway": "Lei de Little (Lead Time = WIP ÷ Throughput): menos WIP aberto = entregas muito mais rápidas!"}, {"slide": 11, "title": "S11 · Escalando Kanban: Largura, Altura e Profundidade", "start": 192.98, "duration": 16.62, "takeaway": "Escala orgânica em 3 Eixos: Largura (ponta a ponta), Altura (portfólio) e Profundidade (maturidade)."}, {"slide": 12, "title": "S12 · Casos Reais Comprovados (Encoparts & Aerosud) e Resumo", "start": 209.6, "duration": 22.7, "takeaway": "Cola Mental 9-6-6-3: 9 Valores • 6 Princípios • 6 Práticas • 3 Agendas (Eficiência Encoparts: 34%→67%!)."}]
+      }
+    };
+
+    const fmt = (s) => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(Math.floor(s%60)).padStart(2,'0');
+    const vid = document.getElementById('mainVid');
+    const grid = document.getElementById('chapGrid');
+    const lbl = document.getElementById('lblActive');
+    const dl = document.getElementById('lnkDl');
+
+    function renderChaps(list) {
+      grid.innerHTML = list.map(c => `
+        <button class="cbtn" onclick="vid.currentTime=${c.start}+0.05; vid.play();">
+          <div style="font-size:13px;font-weight:700;"><span class="ctime">${fmt(c.start)}</span>${c.title}</div>
+          <div class="ctake">${c.takeaway}</div>
+        </button>
+      `).join('');
+    }
+
+    function setMode(m) {
+      const cfg = modes[m];
+      document.getElementById('tabHF').classList.toggle('active', m === 'hf');
+      document.getElementById('tabFull').classList.toggle('active', m === 'full');
+      vid.pause();
+      vid.src = cfg.src;
+      lbl.textContent = cfg.label;
+      dl.href = cfg.src;
+      dl.textContent = cfg.dlText;
+      renderChaps(cfg.chaps);
+    }
+
+    renderChaps(modes.hf.chaps);
+  </script>
+</body>
+</html>

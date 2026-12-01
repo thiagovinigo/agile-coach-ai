@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎬 Formação Completa AIDLC (aidlc.guru)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #060a14; color: #f8fafc; font-family: 'Segoe UI', system-ui, sans-serif; padding: 28px 22px 56px; }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    h1 { font-size: 24px; font-weight: 800; }
+    .sub { color: #94a3b8; font-size: 14px; margin: 6px 0 18px; }
+    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+    .bar { padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; background: #0b1222; flex-wrap: wrap; gap: 10px; }
+    .dl { background: #6366f1; color: #fff; text-decoration: none; padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 800; }
+    video { width: 100%; aspect-ratio: 16/9; background: #000; display: block; }
+    .chaps { padding: 18px; }
+    .chaps-title { font-size: 12px; text-transform: uppercase; color: #94a3b8; font-weight: 700; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
+    .cbtn { text-align: left; background: #162036; border: 1px solid #293856; border-radius: 10px; padding: 10px 12px; color: #f8fafc; cursor: pointer; }
+    .cbtn:hover { border-color: #6366f1; background: #1e293b; }
+    .ctime { font-family: monospace; color: #38bdf8; font-weight: 700; margin-right: 6px; }
+    .ctake { font-size: 12px; color: #94a3b8; margin-top: 4px; line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🎬 Formação Completa AIDLC (aidlc.guru)</h1>
+    <p class="sub">AI Development Life Cycle: 5 Fases (A·I·D·L·C), 4 Hábitos, Scrum/Kanban com Agentes, AIDLC vs AWS AI-DLC e Plano de 5 Dias.</p>
+    <div class="card">
+      <div class="bar">
+        <span style="font-size:13px;font-weight:700;">🎬 Full HD 1080p · 6m10s · Voz Neural Bilíngue (pt-BR + Inglês)</span>
+        <a class="dl" href="Videoaula_Completa_AIDLC.mp4" download>⬇️ Baixar MP4 (4.77 MB)</a>
+      </div>
+      <video id="vid" controls preload="metadata" src="Videoaula_Completa_AIDLC.mp4"></video>
+      <div class="chaps">
+        <div class="chaps-title">📑 Índice de Capítulos (12 Slides — clique para pular direto):</div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const chaps = [{"slide": 1, "title": "S01 · O Que é o AIDLC e os 3 Modos da IA na Engenharia", "start": 0.0, "duration": 34.02, "takeaway": "AIDLC = Analyze → Ideate → Develop → Launch → Curate. Sair de Assistant para Agent exige MAIS rigor de revisão!"}, {"slide": 2, "title": "S02 · As 4 Habilidades Que Valem Mais Que Prompting", "start": 34.02, "duration": 34.24, "takeaway": "4 Hábitos AIDLC: Definir Problema • Contexto Mínimo Certo • Critérios Given/When/Then • Revisar Evidências!"}, {"slide": 3, "title": "S03 · Fase 1 (Analyze) e Fase 2 (Ideate): Pensar Antes de Codar", "start": 68.26, "duration": 33.11, "takeaway": "Analyze fecha o problema e o Ticket Contract; Ideate compara arquiteturas, gera contratos e aprova o plano!"}, {"slide": 4, "title": "S04 · Fase 3 (Develop): Agentes de Código, Testes Primeiro e Diffs", "start": 101.38, "duration": 25.05, "takeaway": "Develop disciplinado: Instruction File + Plan Approval + Testes Primeiro (falhando) + Revisão Humana do Diff!"}, {"slide": 5, "title": "S05 · Fase 4 (Launch) e Fase 5 (Curate): Release Seguro e Aprendizado", "start": 126.42, "duration": 31.12, "takeaway": "Launch valida com Mutation Score + Rollback; Curate transforma cada incidente em regra fixa no Instruction File!"}, {"slide": 6, "title": "S06 · Os 10 Termos Essenciais do Vocabulário AIDLC", "start": 157.54, "duration": 29.39, "takeaway": "AIDLC existe para substituir o 'Vibe Coding' por Ticket Contract, Plan Approval, Risk Tiers, Mutation Score e Evals!"}, {"slide": 7, "title": "S07 · 6 Mitos Comuns Que Atrasam os Times no AIDLC", "start": 186.94, "duration": 31.74, "takeaway": "AIDLC não é cascata nem ferramenta: uma mudança pequena percorre as 5 fases no mesmo dia com revisão humana!"}, {"slide": 8, "title": "S08 · AIDLC Dentro do Scrum e do Kanban (Sem Substituí-los!)", "start": 218.68, "duration": 30.88, "takeaway": "Com agentes, o gargalo é a REVISÃO (Verification Tax): estime pelo custo de verificar e limite o WIP de Review!"}, {"slide": 9, "title": "S09 · Definition of Done (DoD) para Código Gerado por Agentes", "start": 249.56, "duration": 28.38, "takeaway": "DoD AI-Native: Revisor Nomeado + Risk Tier + Mutation Score + Ticket ID + Instruction File sempre atualizado!"}, {"slide": 10, "title": "S10 · AIDLC (aidlc.guru) vs. AWS AI-DLC: Mesma Sigla, Escopos Diferentes", "start": 277.94, "duration": 34.77, "takeaway": "AIDLC = modelo mental agnóstico (A-I-D-L-C); AWS AI-DLC = workflows instaláveis em 33 estágios (podem conviver!)."}, {"slide": 11, "title": "S11 · Trilhas por Papel & Ordem Real de Adoção (Crawl, Walk, Run)", "start": 312.71, "duration": 25.5, "takeaway": "Adoção real começa em Develop (rede de segurança de testes/review) avançando em Crawl → Walk → Run!"}, {"slide": 12, "title": "S12 · Plano Prático de 5 Dias para Sua Primeira Semana com AIDLC", "start": 338.22, "duration": 32.75, "takeaway": "Plano de 5 Dias: 1 Ticket Real → Critérios Given/When/Then → Plano + Testes Primeiro → Merge → +1 Regra no Repo!"}];
+    const fmt = s => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(Math.floor(s%60)).padStart(2,'0');
+    const vid = document.getElementById('vid');
+    document.getElementById('grid').innerHTML = chaps.map(c => `
+      <button class="cbtn" onclick="vid.currentTime=${c.start}+0.05; vid.play();">
+        <div style="font-size:13px;font-weight:700;"><span class="ctime">${fmt(c.start)}</span>${c.title}</div>
+        <div class="ctake">${c.takeaway}</div>
+      </button>
+    `).join('');
+  </script>
+</body>
+</html>
