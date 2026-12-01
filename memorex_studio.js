@@ -600,10 +600,10 @@
         if (!viewEl || !viewEl.id) return;
         // Skip views that already have the integrated Memorex tab inside createStandardToolView
         if (viewEl.querySelector('.tool-tab-btn[data-filter="memorex"]')) return;
-        // Skip favorites & raw fullscreen iframe presentations where injecting bars would squeeze the slide deck
-        if (viewEl.id === 'favorites-view' || viewEl.querySelector('iframe.full-presentation-iframe')) return;
+        if (viewEl.id === 'favorites-view') return;
         if (viewEl.querySelector('.mx-universal-bar')) return;
 
+        const directIframe = viewEl.querySelector(':scope > iframe');
         const navLink = document.querySelector(`.nav-item[data-target="${viewEl.id}"]`);
         const cleanTitle = navLink ? navLink.textContent.replace(/\s+/g, ' ').trim() : viewEl.id;
         const catalogCfg = window.MEMOREX_CATALOG && window.MEMOREX_CATALOG[viewEl.id];
@@ -611,6 +611,58 @@
 
         const bar = document.createElement('div');
         bar.className = 'mx-universal-bar';
+
+        if (directIframe) {
+            // Fullscreen iframe presentation mode (Flowgrammers & Slides 3D): slim top bar that cleanly swaps iframe <-> Memorex Studio
+            bar.style.cssText = `
+                padding: 10px 20px;
+                background: linear-gradient(90deg, #070d19 0%, #0f172a 100%);
+                border-bottom: 1px solid ${accent}66;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+                position: relative;
+                z-index: 20;
+            `;
+            bar.innerHTML = `
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span style="font-size:17px;">🧠</span>
+                    <span style="font-size:13px; font-weight:800; color:#f8fafc;">${escHtml(cleanTitle)}</span>
+                    <span style="font-size:11.5px; color:#94a3b8;">· Infográfico SVG, Highlights &amp; Memorex dos Slides</span>
+                </div>
+                <button type="button" class="mx-toggle-btn" style="background:${accent}; color:#04111d; border:none; border-radius:8px; padding:7px 14px; font-size:12px; font-weight:800; cursor:pointer;">
+                    🧠 Abrir Infográfico &amp; Memorex
+                </button>
+            `;
+            directIframe.style.height = 'calc(100% - 52px)';
+
+            const panel = document.createElement('div');
+            panel.className = 'mx-universal-panel';
+            panel.style.cssText = 'display:none; height:calc(100% - 52px); overflow-y:auto; padding:22px 28px; background:#050a14;';
+
+            viewEl.insertBefore(panel, directIframe);
+            viewEl.insertBefore(bar, panel);
+
+            const btn = bar.querySelector('.mx-toggle-btn');
+            btn.addEventListener('click', () => {
+                const isOpen = panel.style.display !== 'none';
+                if (isOpen) {
+                    panel.style.display = 'none';
+                    directIframe.style.display = 'block';
+                    btn.textContent = '🧠 Abrir Infográfico & Memorex';
+                } else {
+                    const cfg = (window.MEMOREX_CATALOG && window.MEMOREX_CATALOG[viewEl.id]) || buildFallbackDomMemorex(viewEl, cleanTitle);
+                    if (cfg) window.renderMemorexStudio(panel, cfg);
+                    directIframe.style.display = 'none';
+                    panel.style.display = 'block';
+                    btn.textContent = '🎬 Voltar aos Slides';
+                }
+            });
+            return;
+        }
+
         bar.style.cssText = `
             margin: 0 0 18px 0;
             padding: 12px 18px;

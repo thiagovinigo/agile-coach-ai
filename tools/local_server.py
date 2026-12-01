@@ -56,6 +56,7 @@ class RangeRequestHandler(http.server.SimpleHTTPRequestHandler):
 class ReusableThreadingTCPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
     allow_reuse_address = True
     daemon_threads = True
+    request_queue_size = 128
 
 
 if __name__ == "__main__":

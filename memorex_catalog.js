@@ -605,6 +605,18 @@ window.MEMOREX_CATALOG = {
         "title": "Apaixone-se Pelo Problema, Não Pela Solução",
         "summary": "Primeiro diamante descobre o problema certo; segundo diamante testa múltiplas soluções baratas (protótipos/pretotypes).",
         "proof": "Validar em dias evita meses de código morto"
+      },
+      {
+        "tag": "PRETOTYPING",
+        "title": "Teste o 'Right It' Antes do MVP",
+        "summary": "Valide demanda real com testes baratos (Fake Door, Concierge, Mágico de Oz) em dias antes de alocar uma squad por 3 meses.",
+        "proof": "Alberto Savoia — The Right It"
+      },
+      {
+        "tag": "ENTREVISTAS",
+        "title": "Pergunte Sobre o Passado, Nunca o Futuro",
+        "summary": "'Você usaria isso?' gera elogio falso. Pergunte 'Me conte a última vez que esse problema aconteceu' para obter comportamento real.",
+        "proof": "The Mom Test / Teresa Torres"
       }
     ],
     "antiPatterns": [
@@ -631,6 +643,16 @@ window.MEMOREX_CATALOG = {
           "q": "Quais são os 4 Riscos de Produto que o Discovery precisa mitigar?",
           "a": "Valor (Value), Usabilidade (Usability), Viabilidade Técnica (Feasibility) e Viabilidade de Negócio (Viability).",
           "tip": "Cada risco tem um dono natural no Product Trio + negócio."
+        },
+        {
+          "q": "Por que nunca perguntar 'Você compraria/usaria essa funcionalidade?' numa entrevista de Discovery?",
+          "a": "Porque humanos são péssimos em prever o futuro e respondem por educação (viés de cortesia). Pergunte por histórias concretas do PASSADO recente.",
+          "tip": "Fatos vividos > opiniões hipotéticas."
+        },
+        {
+          "q": "Qual a diferença entre Protótipo e Pretótipo (Alberto Savoia)?",
+          "a": "Protótipo testa se conseguimos construir e usar (Usabilidade/Viabilidade); Pretótipo testa com custo mínimo se as pessoas REALMENTE querem aquilo (Valor/Demanda).",
+          "tip": "Garante que você está construindo 'o produto certo'."
         }
       ]
     }
@@ -714,6 +736,18 @@ window.MEMOREX_CATALOG = {
         "title": "Right-Sizing + Monte Carlo Vencem o Chutômetro",
         "summary": "Em vez de gastar horas debatendo pontos, garanta que cada card caiba no SLE e projete entregas usando Throughput real.",
         "proof": "Dados históricos batem intuição"
+      },
+      {
+        "tag": "MONTE CARLO",
+        "title": "Troque 'Vai Ficar Pronto Dia 10' Por Faixas de Confiança",
+        "summary": "Rode milhares de simulações usando o Throughput real do time para responder 'Quantos itens entregamos até a data X?' ou 'Quando terminamos Y itens?' com 85% de confiança.",
+        "proof": "Previsão probabilística > data mágica"
+      },
+      {
+        "tag": "#NOESTIMATES",
+        "title": "Quando Contar Itens Supera Pontuar",
+        "summary": "Se os itens já estão fatiados em tamanhos parecidos (Right-Sizing), contar Throughput puro dá praticamente a mesma previsão com ZERO horas gastas pontuando!",
+        "proof": "Menos teatro, mais entrega"
       }
     ],
     "antiPatterns": [
@@ -740,6 +774,16 @@ window.MEMOREX_CATALOG = {
           "q": "Por que Planning Poker usa sequência de Fibonacci modificada (1, 2, 3, 5, 8, 13, 20)?",
           "a": "Porque a incerteza cresce exponencialmente com o tamanho do trabalho; os saltos evitam discussões inúteis de falsa precisão e sinalizam o que precisa ser fatiado.",
           "tip": "O ouro está em ouvir a maior e a menor carta da mesa."
+        },
+        {
+          "q": "Por que converter Story Points em horas destrói a técnica?",
+          "a": "Porque Story Points medem complexidade relativa e incerteza, não tempo de relógio — converter em horas transforma estimativa colaborativa em cobrança punitiva e inflação de pontos.",
+          "tip": "Estime relativo para alinhar risco, nunca para vigiar horas."
+        },
+        {
+          "q": "Qual o pré-requisito prático para usar Throughput puro (#NoEstimates) com precisão?",
+          "a": "Aplicar Right-Sizing: fatiar histórias grandes para que a maioria dos itens tenha ordem de grandeza parecida e caiba confortavelmente dentro do SLE do time.",
+          "tip": "Combine com simulação de Monte Carlo."
         }
       ]
     }
@@ -763,6 +807,18 @@ window.MEMOREX_CATALOG = {
         "title": "Transformação Começa Pelo Exemplo Executivo",
         "summary": "Se a liderança continua cobrando escopo fixo + data fixa + comando e controle, o time volta para a cascata na primeira pressão.",
         "proof": "Segurança psicológica + métricas de resultado"
+      },
+      {
+        "tag": "LOTE PEQUENO",
+        "title": "Entregar Cedo Reduz Risco Exponencialmente",
+        "summary": "Quanto menor o lote que chega em produção, mais rápido você descobre bugs, valida valor real e evita o efeito bola de neve de integração.",
+        "proof": "Feedback rápido > plano perfeito"
+      },
+      {
+        "tag": "CULTURA",
+        "title": "Autonomia Sem Alinhamento Vira Caos",
+        "summary": "Alta autonomia exige altíssimo alinhamento de propósito (Visão, OKRs, Product Goal) — o líder define o PORQUÊ e o time decide o COMO.",
+        "proof": "Matriz Alinhamento × Autonomia (Henrik Kniberg)"
       }
     ],
     "antiPatterns": [
@@ -784,6 +840,16 @@ window.MEMOREX_CATALOG = {
           "q": "O Manifesto Ágil diz que NÃO devemos documentar nem planejar?",
           "a": "Não! Ele afirma explicitamente que, embora haja valor nos itens à direita (processos, documentação, contratos, planos), valorizamos MAIS os itens à esquerda.",
           "tip": "Documentação enxuta e viva que gera valor continua essencial."
+        },
+        {
+          "q": "Qual a diferença entre 'Fazer Ágil' (Doing Agile) e 'Ser Ágil' (Being Agile)?",
+          "a": "'Fazer Ágil' é apenas adotar ritos e ferramentas (Daily, quadro, Jira) mantendo comando-e-controle; 'Ser Ágil' é tomar decisões empíricas orientadas a valor, lotes pequenos e aprendizado contínuo.",
+          "tip": "Rito sem mudança de comportamento vira teatro ágil."
+        },
+        {
+          "q": "Na matriz de Henrik Kniberg, o que acontece quando há Alta Autonomia com Baixo Alinhamento?",
+          "a": "O time corre muito rápido, mas cada pessoa/squad puxa para uma direção diferente — gerando retrabalho e caos estratégico.",
+          "tip": "Liderança ágil maximiza ALINHAMENTO e AUTONOMIA juntos."
         }
       ]
     }
@@ -807,6 +873,18 @@ window.MEMOREX_CATALOG = {
         "title": "Rastreabilidade Automática do Card ao Deploy",
         "summary": "Vincular commits e Pull Requests aos Work Items (#ID) gera auditoria completa do pedido até a release em produção.",
         "proof": "Boards + Repos + Pipelines integrados"
+      },
+      {
+        "tag": "QUERIES & WIQL",
+        "title": "Queries Salvas Viram Radares Operacionais",
+        "summary": "Crie queries de itens bloqueados, bugs sem vínculo e cards envelhecendo (Aging) para inspecionar na Daily sem garimpar manualmente.",
+        "proof": "Dashboards nativos alimentados por Queries"
+      },
+      {
+        "tag": "POLÍTICAS DE BRANCH",
+        "title": "Branch Policies Blindam a Qualidade do Código",
+        "summary": "Exigir mínimo de revisores, build verde no Pipeline e Work Item vinculado bloqueia merges quebrados antes de chegarem na main.",
+        "proof": "Governança automática no Azure Repos"
       }
     ],
     "memorex": {
@@ -822,6 +900,16 @@ window.MEMOREX_CATALOG = {
           "q": "Por que vincular todo Commit / Pull Request a um Work Item ID no Azure DevOps/TFS?",
           "a": "Garante rastreabilidade ponta a ponta entre requisito, código alterado, build e deploy em produção, facilitando auditoria e rollback.",
           "tip": "Use #ID na mensagem do commit ou associe diretamente no PR."
+        },
+        {
+          "q": "Qual a hierarquia padrão de Work Items no Azure DevOps / TFS?",
+          "a": "Epic (iniciativa estratégica) → Feature (capacidade entregável) → User Story / PBI (valor ao usuário) → Task / Bug (execução técnica).",
+          "tip": "Manter vínculos Parent/Child permite rollup automático de progresso."
+        },
+        {
+          "q": "Como impedir merges sem revisão ou sem vínculo com card no Azure DevOps?",
+          "a": "Configurando Branch Policies na branch principal exigindo Minimum Reviewers, Build Validation (CI verde) e Check for Linked Work Items.",
+          "tip": "Transforma a Definition of Done em trava técnica real."
         }
       ]
     }
@@ -845,6 +933,18 @@ window.MEMOREX_CATALOG = {
         "title": "As 5 Disfunções de um Time",
         "summary": "Falta de Confiança → Medo de Conflito → Falta de Compromisso → Evitar Responsabilização → Desatenção aos Resultados.",
         "proof": "Tudo começa pela base da Confiança"
+      },
+      {
+        "tag": "CONFLITO SAUDÁVEL",
+        "title": "Harmonia Artificial é Inimiga da Excelência",
+        "summary": "Times que nunca discordam na reunião escondem objeções reais e saem sem compromisso genuíno — debata ideias com força e pessoas com respeito.",
+        "proof": "Radical Candor (Kim Scott)"
+      },
+      {
+        "tag": "TUCKMAN",
+        "title": "Todo Time Novo Passa Pelo Storming",
+        "summary": "Conflitos iniciais de papel e estilo não significam que o time falhou — o papel do coach é ajudar a atravessar o Storming rumo a acordos claros (Norming).",
+        "proof": "Forming → Storming → Norming → Performing"
       }
     ],
     "memorex": {
@@ -865,6 +965,16 @@ window.MEMOREX_CATALOG = {
           "q": "Qual foi a principal descoberta do Projeto Aristóteles do Google sobre times de alta performance?",
           "a": "Que 'como o time trabalha junto' importa mais que 'quem está no time', sendo a Segurança Psicológica o fator nº 1 de sucesso.",
           "tip": "Permite assumir riscos interpessoais e falar verdades cedo."
+        },
+        {
+          "q": "Na pirâmide das 5 Disfunções de Patrick Lencioni, qual é a base que derruba todo o resto se falhar?",
+          "a": "A Ausência de Confiança (medo de ser vulnerável e admitir erros). Sem confiança, o time teme conflito construtivo, finge compromisso, evita cobrar uns aos outros e perde o foco nos resultados.",
+          "tip": "O líder precisa modelar vulnerabilidade primeiro."
+        },
+        {
+          "q": "O que o estágio 'Storming' da curva de Tuckman representa na vida de um time?",
+          "a": "É a fase natural de atrito onde surgem diferenças de trabalho, opiniões e limites. Ignorá-la trava o time; facilitá-la com acordos explícitos leva ao Norming e Performing.",
+          "tip": "Working Agreements escritos ajudam a sair do Storming."
         }
       ]
     }
@@ -1108,39 +1218,371 @@ window.MEMOREX_CATALOG = {
     }
   },
   "tecnicas-facilitacao-view": {
-    "kicker": "FACILITAÇÃO ÁGIL · MEMOREX",
-    "title": "Infográfico, Highlights & Memorex: Dinâmicas de Facilitação",
-    "subtitle": "Condução estruturada de cerimônias, retros, alinhamentos e sessões remotas de alto engajamento.",
-    "accent": "#14b8a6",
-    "accentLight": "#5eead4",
-    "infographicHtml": "<svg viewBox=\"0 0 1074 230\" style=\"width:100%; max-width:1074px; height:auto; display:block; margin:0 auto;\"><defs><marker id=\"mx-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#14b8a6\" /></marker></defs><rect x=\"24\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#14b8a6\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"38\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#14b8a6\" fill-opacity=\"0.18\" /><text x=\"141.0\" y=\"51\" fill=\"#14b8a6\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">ABERTURA</text><text x=\"141.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15.5\" font-weight=\"800\" text-anchor=\"middle\">Check-in & Foco</text><text x=\"141.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Quebra-gelo rápido</text><text x=\"141.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Segurança psicológica</text><text x=\"141.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Grupo Presente</text><line x1=\"260\" y1=\"100\" x2=\"284\" y2=\"100\" stroke=\"#14b8a6\" stroke-width=\"2\" marker-end=\"url(#mx-arr)\" /><rect x=\"288\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#14b8a6\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"302\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#14b8a6\" fill-opacity=\"0.18\" /><text x=\"405.0\" y=\"51\" fill=\"#14b8a6\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">DIVERGIR</text><text x=\"405.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15.5\" font-weight=\"800\" text-anchor=\"middle\">Coleta Silenciosa</text><text x=\"405.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Escrita individual</text><text x=\"405.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Todos têm voz igual</text><text x=\"405.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Sem Efeito Âncora</text><line x1=\"524\" y1=\"100\" x2=\"548\" y2=\"100\" stroke=\"#14b8a6\" stroke-width=\"2\" marker-end=\"url(#mx-arr)\" /><rect x=\"552\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#14b8a6\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"566\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#14b8a6\" fill-opacity=\"0.18\" /><text x=\"669.0\" y=\"51\" fill=\"#14b8a6\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">CONVERGIR</text><text x=\"669.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15.5\" font-weight=\"800\" text-anchor=\"middle\">Agrupar & Votar</text><text x=\"669.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Dot Voting / Clusters</text><text x=\"669.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Priorizar 1–2 temas</text><text x=\"669.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Foco Cirúrgico</text><line x1=\"788\" y1=\"100\" x2=\"812\" y2=\"100\" stroke=\"#14b8a6\" stroke-width=\"2\" marker-end=\"url(#mx-arr)\" /><rect x=\"816\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#14b8a6\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"830\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#14b8a6\" fill-opacity=\"0.18\" /><text x=\"933.0\" y=\"51\" fill=\"#14b8a6\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">FECHAMENTO</text><text x=\"933.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15.5\" font-weight=\"800\" text-anchor=\"middle\">Ações Com Dono</text><text x=\"933.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Quem faz o quê?</text><text x=\"933.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Prazo + Check-out</text><text x=\"933.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Mudança Real</text><rect x=\"24\" y=\"192\" width=\"1026\" height=\"28\" rx=\"8\" fill=\"#0b1324\" stroke=\"#1e293b\" /><text x=\"537.0\" y=\"210\" fill=\"#e2e8f0\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\">REGRA DE OURO DO FACILITADOR:  Escreva em silêncio antes de falar (evita que os 2 mais falantes dominem a sala inteira)!</text></svg>",
+    "kicker": "APRESENTAÇÃO · TÉCNICAS DE FACILITAÇÃO",
+    "title": "Infográfico, Highlights & Memorex: Estruturas Libertadoras & Facilitação",
+    "subtitle": "1-2-4-All, Troika Consulting, TRIZ, 15% Solutions, Lean Coffee, Fishbowl, World Café e Open Space.",
+    "accent": "#8b5cf6",
+    "accentLight": "#c4b5fd",
+    "infographicHtml": "<svg viewBox=\"0 0 1040 278\" style=\"width:100%; max-width:1040px; height:auto; display:block; margin:0 auto;\"><rect x=\"24\" y=\"14\" width=\"992\" height=\"46\" rx=\"12\" fill=\"#8b5cf6\" fill-opacity=\"0.2\" stroke=\"#8b5cf6\" stroke-width=\"1.6\" /><text x=\"520.0\" y=\"42\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">ARSENAL DO FACILITADOR: INCLUIR 100% DAS VOZES E LIBERAR INTELIGÊNCIA COLETIVA</text><rect x=\"24\" y=\"76\" width=\"234\" height=\"126\" rx=\"14\" fill=\"#0f172a\" stroke=\"#8b5cf6\" stroke-opacity=\"0.55\" stroke-width=\"1.5\" /><text x=\"141.0\" y=\"102\" fill=\"#8b5cf6\" font-size=\"11\" font-weight=\"800\" text-anchor=\"middle\">ENGAJAMENTO</text><text x=\"141.0\" y=\"128\" fill=\"#f8fafc\" font-size=\"15.5\" font-weight=\"800\" text-anchor=\"middle\">1-2-4-All & Impromptu</text><text x=\"141.0\" y=\"154\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">Quebra o efeito âncora</text><text x=\"141.0\" y=\"176\" fill=\"#94a3b8\" font-size=\"11.5\" text-anchor=\"middle\">Todos falam em minutos</text><rect x=\"276\" y=\"76\" width=\"234\" height=\"126\" rx=\"14\" fill=\"#0f172a\" stroke=\"#8b5cf6\" stroke-opacity=\"0.55\" stroke-width=\"1.5\" /><text x=\"393.0\" y=\"102\" fill=\"#8b5cf6\" font-size=\"11\" font-weight=\"800\" text-anchor=\"middle\">RESOLUÇÃO</text><text x=\"393.0\" y=\"128\" fill=\"#f8fafc\" font-size=\"15.5\" font-weight=\"800\" text-anchor=\"middle\">Troika & Wise Crowds</text><text x=\"393.0\" y=\"154\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">Consultoria entre pares</text><text x=\"393.0\" y=\"176\" fill=\"#94a3b8\" font-size=\"11.5\" text-anchor=\"middle\">Ajuda real sem chefes</text><rect x=\"528\" y=\"76\" width=\"234\" height=\"126\" rx=\"14\" fill=\"#0f172a\" stroke=\"#8b5cf6\" stroke-opacity=\"0.55\" stroke-width=\"1.5\" /><text x=\"645.0\" y=\"102\" fill=\"#8b5cf6\" font-size=\"11\" font-weight=\"800\" text-anchor=\"middle\">CRIATIVIDADE</text><text x=\"645.0\" y=\"128\" fill=\"#f8fafc\" font-size=\"15.5\" font-weight=\"800\" text-anchor=\"middle\">TRIZ & 15% Solutions</text><text x=\"645.0\" y=\"154\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">Destruir p/ achar riscos</text><text x=\"645.0\" y=\"176\" fill=\"#94a3b8\" font-size=\"11.5\" text-anchor=\"middle\">Ações imediatas sem pedir</text><rect x=\"780\" y=\"76\" width=\"234\" height=\"126\" rx=\"14\" fill=\"#0f172a\" stroke=\"#8b5cf6\" stroke-opacity=\"0.55\" stroke-width=\"1.5\" /><text x=\"897.0\" y=\"102\" fill=\"#8b5cf6\" font-size=\"11\" font-weight=\"800\" text-anchor=\"middle\">CONVERGÊNCIA</text><text x=\"897.0\" y=\"128\" fill=\"#f8fafc\" font-size=\"15.5\" font-weight=\"800\" text-anchor=\"middle\">Lean Coffee & 25/10</text><text x=\"897.0\" y=\"154\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">Pauta votada na hora</text><text x=\"897.0\" y=\"176\" fill=\"#94a3b8\" font-size=\"11.5\" text-anchor=\"middle\">Priorização em massa</text><rect x=\"24\" y=\"218\" width=\"992\" height=\"46\" rx=\"12\" fill=\"#1e293b\" stroke=\"#f59e0b\" stroke-opacity=\"0.65\" stroke-width=\"1.5\" /><text x=\"520.0\" y=\"246\" fill=\"#fde68a\" font-size=\"13.5\" font-weight=\"800\" text-anchor=\"middle\">REGRA DE OURO:  Mude a microestrutura da conversa (silêncio → duplas → grupos) para acabar com reuniões onde só 2 falam!</text></svg>",
     "highlights": [
       {
-        "tag": "ESTRUTURA",
-        "title": "Silêncio Primeiro, Debate Depois",
-        "summary": "Dar 3 minutos de escrita individual antes da discussão multiplica ideias diversas e dá voz aos introvertidos.",
-        "proof": "Técnica 1-2-4-All"
+        "tag": "TRIZ",
+        "title": "Inversão Criativa Para Destravar Verdades",
+        "summary": "Pergunte 'o que precisamos fazer para GARANTIR o pior resultado possível?' — o grupo ri, solta os tabus e lista o que já faz hoje que sabota o projeto!",
+        "proof": "Poderosíssima para grupos céticos"
       },
       {
-        "tag": "FECHAMENTO",
-        "title": "Retro Sem Ação Concreta Gera Cinismo",
-        "summary": "Melhor sair com 1 experimento pequeno com dono e data de revisão do que 10 intenções vagas que ninguém faz.",
-        "proof": "Quem • O quê • Quando"
+        "tag": "15% SOLUTIONS",
+        "title": "Foco no Que Você Pode Fazer AMANHÃ Sem Permissão",
+        "summary": "Elimina a paralisia de 'só funciona se a diretoria mudar' descobrindo os 15% de autonomia imediata de cada pessoa.",
+        "proof": "Gera ação concreta no fim de Retros"
+      },
+      {
+        "tag": "TROIKA CONSULTING",
+        "title": "Consultoria Relâmpago em Trios (10 Min)",
+        "summary": "1 cliente conta o desafio e vira de costas enquanto 2 consultores debatem soluções — escuta pura sem interrupção defensiva!",
+        "proof": "Alta segurança psicológica"
+      },
+      {
+        "tag": "LEAN COFFEE",
+        "title": "Reunião Sem Pauta Prévia Que Nunca Estoura Tempo",
+        "summary": "Grupo gera tópicos, vota com pontos e discute em blocos cronometrados (5 min) com votação de polegar para continuar ou trocar.",
+        "proof": "Zero pauta morta"
+      }
+    ],
+    "antiPatterns": [
+      {
+        "bad": "Abrir uma sala com 20 pessoas perguntando 'alguém tem sugestões?' — silêncio constrangedor seguido pelo chefe monopolizando 40 min.",
+        "good": "Usar 1-2-4-All (1 min sozinho, 2 dupla, 4 quarteto, plenária) garantindo 100% de participação ativa."
       }
     ],
     "memorex": {
       "mnemonics": [
         {
           "code": "1 · 2 · 4 · ALL",
-          "title": "Estrutura Libertadora",
-          "rule": "1 min sozinho → 2 min em dupla → 4 min em quarteto → 5 min com todos."
+          "title": "Inclusão Instantânea",
+          "rule": "1m solo → 2m dupla → 4m quarteto → 5m grupo inteiro."
+        },
+        {
+          "code": "TRIZ",
+          "title": "Sabotagem Criativa",
+          "rule": "1) Como garantir o fracasso? 2) O que já fazemos disso? 3) Como parar hoje?"
+        },
+        {
+          "code": "15%",
+          "title": "Autonomia Imediata",
+          "rule": "O que EU consigo fazer já, sem orçamento extra nem aprovação superior?"
+        },
+        {
+          "code": "25/10",
+          "title": "Crowd Sourcing Rápido",
+          "rule": "5 rodadas de troca de cards dando nota 1–5 para emergir as ideias top do grupo."
         }
       ],
       "flashcards": [
         {
-          "q": "Qual o segredo da dinâmica 1-2-4-All para engajar 100% da sala?",
-          "a": "Começar com 1 minuto de reflexão individual silenciosa antes de abrir para duplas, quartetos e plenária — eliminando o viés do primeiro a falar.",
-          "tip": "Funciona com 5 ou 500 pessoas ao mesmo tempo."
+          "q": "Como funciona a dinâmica TRIZ e quando usá-la?",
+          "a": "Passo 1: listar tudo para garantir o PIOR resultado possível. Passo 2: marcar o que o time já faz de parecido hoje. Passo 3: criar ações para parar esses hábitos. Ideal para expor elefantes na sala com leveza!",
+          "tip": "Quebra bloqueios defensivos melhor que perguntas diretas."
+        },
+        {
+          "q": "O que é uma '15% Solution' nas Estruturas Libertadoras?",
+          "a": "Qualquer ação imediata sobre a qual a pessoa já tem 100% de liberdade e recursos para executar agora, sem precisar de permissão de terceiros.",
+          "tip": "Combate a cultura de impotência em retrospectivas."
+        }
+      ]
+    }
+  },
+  "workshop-view": {
+    "kicker": "APRESENTAÇÃO · WORKSHOP GESTOR DE FLUXO",
+    "title": "Infográfico, Highlights & Memorex: Workshop Gestor de Fluxo",
+    "subtitle": "Jornada prática do Agilista: do Manifesto Ágil ao Scrumban, Commitment Point, Pull Flow e Cadências.",
+    "accent": "#0078d4",
+    "accentLight": "#7dd3fc",
+    "infographicHtml": "<svg viewBox=\"0 0 1074 230\" style=\"width:100%; max-width:1074px; height:auto; display:block; margin:0 auto;\"><defs><marker id=\"mx-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0078d4\" /></marker></defs><rect x=\"24\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#0078d4\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"38\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#0078d4\" fill-opacity=\"0.18\" /><text x=\"141.0\" y=\"51\" fill=\"#0078d4\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">BLOCO 01</text><text x=\"141.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Base & Mudança</text><text x=\"141.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Papel do Agilista</text><text x=\"141.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Manifesto Ágil</text><text x=\"141.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Cultura & Valores</text><line x1=\"260\" y1=\"100\" x2=\"284\" y2=\"100\" stroke=\"#0078d4\" stroke-width=\"2\" marker-end=\"url(#mx-arr)\" /><rect x=\"288\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#0078d4\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"302\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#0078d4\" fill-opacity=\"0.18\" /><text x=\"405.0\" y=\"51\" fill=\"#0078d4\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">BLOCO 02</text><text x=\"405.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Scrum vs Kanban</text><text x=\"405.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Comparativo Prático</text><text x=\"405.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Quando usar Scrumban</text><text x=\"405.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Escolha do Modelo</text><line x1=\"524\" y1=\"100\" x2=\"548\" y2=\"100\" stroke=\"#0078d4\" stroke-width=\"2\" marker-end=\"url(#mx-arr)\" /><rect x=\"552\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#0078d4\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"566\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#0078d4\" fill-opacity=\"0.18\" /><text x=\"669.0\" y=\"51\" fill=\"#0078d4\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">BLOCO 03</text><text x=\"669.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Board & Pull Flow</text><text x=\"669.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Commitment Point</text><text x=\"669.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Limites de WIP vivos</text><text x=\"669.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Simulação Prática</text><line x1=\"788\" y1=\"100\" x2=\"812\" y2=\"100\" stroke=\"#0078d4\" stroke-width=\"2\" marker-end=\"url(#mx-arr)\" /><rect x=\"816\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#0078d4\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"830\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#0078d4\" fill-opacity=\"0.18\" /><text x=\"933.0\" y=\"51\" fill=\"#0078d4\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">BLOCO 04</text><text x=\"933.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Cadências Reais</text><text x=\"933.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Daily · Demo</text><text x=\"933.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Retrospectiva c/ Ação</text><text x=\"933.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Fluxo Sustentável</text><rect x=\"24\" y=\"192\" width=\"1026\" height=\"28\" rx=\"8\" fill=\"#0b1324\" stroke=\"#1e293b\" /><text x=\"537.0\" y=\"210\" fill=\"#e2e8f0\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\">OBJETIVO DO WORKSHOP:  Sair da teoria de quadros estáticos e operar um sistema puxado real com Limites de WIP!</text></svg>",
+    "highlights": [
+      {
+        "tag": "AGILISTA",
+        "title": "De Chefe de Projeto para Gestor de Fluxo",
+        "summary": "O foco sai de cobrar horas individuais e passa a ser desenhar políticas explícitas, destravar impedimentos e acelerar o fluxo de ponta a ponta.",
+        "proof": "Sistema > Heroísmo individual"
+      },
+      {
+        "tag": "BOARD COMPLETO",
+        "title": "Commitment Point Separa Desejo de Compromisso",
+        "summary": "Antes do ponto de comprometimento tudo é opção; depois dele o time protege o WIP até a entrega real ao cliente.",
+        "proof": "Evita começar 15 coisas e não terminar nenhuma"
+      },
+      {
+        "tag": "SIMULAÇÃO PULL",
+        "title": "Na Prática, Limitar WIP Multiplica a Vazão",
+        "summary": "A simulação de Pull Flow prova ao vivo que trabalhar em menos itens simultâneos reduz filas, bloqueios e retrabalho.",
+        "proof": "Daily da direita para a esquerda"
+      },
+      {
+        "tag": "CADÊNCIAS",
+        "title": "Daily, Demo e Retro Fecham o Ciclo Empírico",
+        "summary": "Sem ciclos curtos de inspeção de produto (Demo) e processo (Retrospectiva), o fluxo estagna ou volta à cascata.",
+        "proof": "Ritmo sustentável semana a semana"
+      }
+    ],
+    "antiPatterns": [
+      {
+        "bad": "Usar o workshop só para ensinar ferramentas (Jira/TFS) sem mudar o comportamento de empurrar trabalho.",
+        "good": "Rodar a Simulação de Pull Flow para o time SENTIR o alívio e a velocidade de trabalhar com Limite de WIP."
+      }
+    ],
+    "memorex": {
+      "mnemonics": [
+        {
+          "code": "P → C → W → R",
+          "title": "Espinha do Workshop",
+          "rule": "Papel do Agilista → Commitment Point → WIP/Pull Flow → Ritos de Cadência."
+        },
+        {
+          "code": "DIR → ESQ",
+          "title": "Leitura da Daily",
+          "rule": "Comece pelos cards mais perto de Pronto — pare de começar e comece a terminar!"
+        }
+      ],
+      "flashcards": [
+        {
+          "q": "O que a Simulação Pull Flow do Workshop prova na prática?",
+          "a": "Que travar o Limite de WIP reduz drasticamente filas e encurta o tempo de entrega (Lead Time), mesmo com exatamente a mesma equipe.",
+          "tip": "O segredo é puxar novo trabalho só quando uma vaga abre."
+        },
+        {
+          "q": "Qual o papel central do Commitment Point no Board Completo?",
+          "a": "Marcar a fronteira explícita onde uma opção refinada vira compromisso de entrega real e inicia a contagem do Lead Time.",
+          "tip": "Tudo antes dele pode ser descartado barato."
+        }
+      ]
+    }
+  },
+  "flowgrammers-claude-view": {
+    "kicker": "APRESENTAÇÃO · CLAUDE CODE COMO NÚCLEO (FLOWGRAMMERS)",
+    "title": "Infográfico, Highlights & Memorex: Claude Code Como Núcleo",
+    "subtitle": "As 4 categorias da arquitetura, como uma instrução vira ação real e o que a IA jamais substitui.",
+    "accent": "#ec4899",
+    "accentLight": "#f9a8d4",
+    "infographicHtml": "<svg viewBox=\"0 0 1074 230\" style=\"width:100%; max-width:1074px; height:auto; display:block; margin:0 auto;\"><defs><marker id=\"mx-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#ec4899\" /></marker></defs><rect x=\"24\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#ec4899\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"38\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#ec4899\" fill-opacity=\"0.18\" /><text x=\"141.0\" y=\"51\" fill=\"#ec4899\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">NÚCLEO</text><text x=\"141.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Claude Code</text><text x=\"141.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Orquestrador central</text><text x=\"141.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Lê, planeja e executa</text><text x=\"141.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Terminal + Repo</text><line x1=\"260\" y1=\"100\" x2=\"284\" y2=\"100\" stroke=\"#ec4899\" stroke-width=\"2\" marker-end=\"url(#mx-arr)\" /><rect x=\"288\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#ec4899\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"302\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#ec4899\" fill-opacity=\"0.18\" /><text x=\"405.0\" y=\"51\" fill=\"#ec4899\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">4 CATEGORIAS</text><text x=\"405.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Contexto & Tools</text><text x=\"405.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">CLAUDE.md · Skills</text><text x=\"405.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">MCP · Subagents/Hooks</text><text x=\"405.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Arquitetura Viva</text><line x1=\"524\" y1=\"100\" x2=\"548\" y2=\"100\" stroke=\"#ec4899\" stroke-width=\"2\" marker-end=\"url(#mx-arr)\" /><rect x=\"552\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#ec4899\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"566\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#ec4899\" fill-opacity=\"0.18\" /><text x=\"669.0\" y=\"51\" fill=\"#ec4899\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">EXECUÇÃO</text><text x=\"669.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Instrução → Ação</text><text x=\"669.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Objetivo → Plano</text><text x=\"669.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Ferramentas → Diff</text><text x=\"669.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Resultado Real</text><line x1=\"788\" y1=\"100\" x2=\"812\" y2=\"100\" stroke=\"#ec4899\" stroke-width=\"2\" marker-end=\"url(#mx-arr)\" /><rect x=\"816\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#ec4899\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"830\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#ec4899\" fill-opacity=\"0.18\" /><text x=\"933.0\" y=\"51\" fill=\"#ec4899\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">HUMANO</text><text x=\"933.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Insubstituível</text><text x=\"933.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Julgamento & Visão</text><text x=\"933.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Critério & Aprovação</text><text x=\"933.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Responsabilidade</text><rect x=\"24\" y=\"192\" width=\"1026\" height=\"28\" rx=\"8\" fill=\"#0b1324\" stroke=\"#1e293b\" /><text x=\"537.0\" y=\"210\" fill=\"#e2e8f0\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\">5 AULAS, 1 MISSÃO:  Sair do prompt isolado e desenhar sua própria arquitetura operacional com Claude Code no centro!</text></svg>",
+    "highlights": [
+      {
+        "tag": "NO CENTRO",
+        "title": "Por Que Claude Code Fica no Núcleo",
+        "summary": "Ele conecta diretamente arquivos reais do projeto, terminal, ferramentas externas (MCP) e fluxos reutilizáveis (Skills) num único ciclo de execução.",
+        "proof": "Ação real no workspace > copiar e colar de chat"
+      },
+      {
+        "tag": "4 CATEGORIAS",
+        "title": "Leia o Diagrama Em 4 Camadas Claras",
+        "summary": "Instruções persistentes (CLAUDE.md), Procedimentos especializados (Skills), Conexões externas (MCP) e Automação/Delegação (Hooks & Subagents).",
+        "proof": "Cada camada resolve um problema específico"
+      },
+      {
+        "tag": "INSTRUÇÃO → AÇÃO",
+        "title": "De Intenção a Mudança Verificável",
+        "summary": "Uma instrução clara aciona leitura de contexto, plano estruturado, chamadas de ferramentas e verificação real antes de encerrar.",
+        "proof": "Zero adivinhação quando o contexto está limpo"
+      },
+      {
+        "tag": "LIMITE HUMANO",
+        "title": "O Que Claude Code Não Substitui",
+        "summary": "Definição de valor de negócio, contexto político/estratégico, ética, trade-offs críticos de arquitetura e responsabilidade final pelo que vai ao ar.",
+        "proof": "IA acelera execução; humano detém direção"
+      }
+    ],
+    "memorex": {
+      "mnemonics": [
+        {
+          "code": "C · S · M · H",
+          "title": "4 Pilares ao Redor do Núcleo",
+          "rule": "CLAUDE.md (Memória) • Skills (Fluxos) • MCP (Conexões) • Hooks/Subagents (Escala)."
+        },
+        {
+          "code": "5 → 1",
+          "title": "Missão da Trilha",
+          "rule": "Cinco aulas, uma missão: desenhar a SUA própria arquitetura agêntica!"
+        }
+      ],
+      "flashcards": [
+        {
+          "q": "Por que colocar o Claude Code no núcleo muda o jogo em relação a um chat comum?",
+          "a": "Porque ele lê e edita o projeto real, executa comandos no terminal, consulta ferramentas via MCP e segue Skills/Hooks sem o humano atuar como 'copia e cola'.",
+          "tip": "Transforma IA de conselheiro em operador supervisionado."
+        },
+        {
+          "q": "O que o Claude Code NÃO substitui segundo a apresentação?",
+          "a": "Direção estratégica, clareza de problema, julgamento de risco/negócio e a responsabilidade humana pela validação final.",
+          "tip": "Autonomia técnica exige governança humana clara."
+        }
+      ]
+    }
+  },
+  "flowgrammers-jev-view": {
+    "kicker": "APRESENTAÇÃO · JEV — A IA QUE DECIDE (FLOWGRAMMERS)",
+    "title": "Infográfico, Highlights & Memorex: Jev (Sistema 1 TypeSafe)",
+    "subtitle": "Sistema 1 × Sistema 2, o modelo que NÃO gera texto (Choice, Score, Noul) e 1.000 triagens por ~US$ 0,11.",
+    "accent": "#00c9a7",
+    "accentLight": "#5eead4",
+    "infographicHtml": "<svg viewBox=\"0 0 1074 230\" style=\"width:100%; max-width:1074px; height:auto; display:block; margin:0 auto;\"><defs><marker id=\"mx-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#00c9a7\" /></marker></defs><rect x=\"24\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#00c9a7\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"38\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#00c9a7\" fill-opacity=\"0.18\" /><text x=\"141.0\" y=\"51\" fill=\"#00c9a7\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">PSICOLOGIA</text><text x=\"141.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Sistema 1 × 2</text><text x=\"141.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">S1: Rápido / Decisão</text><text x=\"141.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">S2: Lento / Criação</text><text x=\"141.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">A Pirâmide</text><line x1=\"260\" y1=\"100\" x2=\"284\" y2=\"100\" stroke=\"#00c9a7\" stroke-width=\"2\" marker-end=\"url(#mx-arr)\" /><rect x=\"288\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#00c9a7\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"302\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#00c9a7\" fill-opacity=\"0.18\" /><text x=\"405.0\" y=\"51\" fill=\"#00c9a7\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">MODELO JEV</text><text x=\"405.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Não Gera Texto!</text><text x=\"405.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Feito p/ DECIDIR</text><text x=\"405.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Saída p/ Software ler</text><text x=\"405.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Zero Alucinação</text><line x1=\"524\" y1=\"100\" x2=\"548\" y2=\"100\" stroke=\"#00c9a7\" stroke-width=\"2\" marker-end=\"url(#mx-arr)\" /><rect x=\"552\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#00c9a7\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"566\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#00c9a7\" fill-opacity=\"0.18\" /><text x=\"669.0\" y=\"51\" fill=\"#00c9a7\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">3 PRIMITIVAS</text><text x=\"669.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Choice·Score·Noul</text><text x=\"669.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Classifica / Pontua</text><text x=\"669.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Extrai estruturado</text><text x=\"669.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">1 Chamada = 4 Decisões</text><line x1=\"788\" y1=\"100\" x2=\"812\" y2=\"100\" stroke=\"#00c9a7\" stroke-width=\"2\" marker-end=\"url(#mx-arr)\" /><rect x=\"816\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#00c9a7\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"830\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#00c9a7\" fill-opacity=\"0.18\" /><text x=\"933.0\" y=\"51\" fill=\"#00c9a7\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">ECONOMIA</text><text x=\"933.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Escala Absurda</text><text x=\"933.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Caso Inbox Alunos</text><text x=\"933.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Latência mínima</text><text x=\"933.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">1.000 triagens ~US$0,11</text><rect x=\"24\" y=\"192\" width=\"1026\" height=\"28\" rx=\"8\" fill=\"#0b1324\" stroke=\"#1e293b\" /><text x=\"537.0\" y=\"210\" fill=\"#e2e8f0\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\">CONCEITO CENTRAL:  Pare de usar LLMs gigantes de criação (Sistema 2) para tarefas repetitivas de classificação/decisão (Sistema 1)!</text></svg>",
+    "highlights": [
+      {
+        "tag": "SISTEMA 1 vs 2",
+        "title": "Feito Pra Criar ≠ Feito Pra Decidir",
+        "summary": "LLMs generativos são Sistema 2 (ótimos para redigir e raciocinar aberto). Jev atua como Sistema 1: rápido, previsível, focado em decisão estruturada.",
+        "proof": "Quem lê a resposta é o SOFTWARE, não um humano"
+      },
+      {
+        "tag": "3 PRIMITIVAS",
+        "title": "Choice, Score e Noul",
+        "summary": "Em vez de parsear texto solto que quebra regex, o modelo devolve escolhas tipadas (Choice), notas numéricas (Score) e decisões binárias/estruturadas já mastigadas.",
+        "proof": "Uma chamada, quatro decisões simultâneas"
+      },
+      {
+        "tag": "CASE REAL",
+        "title": "Caixa de Entrada de Alunos (Flowgrammers)",
+        "summary": "Triagem automática de mensagens decidindo categoria, urgência, sentimento e rota de atendimento em uma única chamada tipada.",
+        "proof": "1.000 triagens por ~US$ 0,11!"
+      }
+    ],
+    "antiPatterns": [
+      {
+        "bad": "Pagar caro num LLM gigante gerando JSON em texto livre para simples roteamento de tickets (lento, caro e frágil).",
+        "good": "Usar camada de decisão Sistema 1 (Jev: Choice/Score/Noul) na base da pirâmide e acionar LLMs pesados só quando precisar criar."
+      }
+    ],
+    "memorex": {
+      "mnemonics": [
+        {
+          "code": "C · S · N",
+          "title": "As 3 Primitivas do Jev",
+          "rule": "Choice (Escolher) • Score (Pontuar) • Noul (Decisão estruturada/TypeSafe)."
+        },
+        {
+          "code": "1K ≈ $0.11",
+          "title": "Conta de Escala",
+          "rule": "1.000 triagens estruturadas por cerca de 11 centavos de dólar!"
+        },
+        {
+          "code": "S1 DECIDE",
+          "title": "Regra da Pirâmide",
+          "rule": "Sistema 1 decide/roteia barato e rápido; Sistema 2 cria e raciocina fundo."
+        }
+      ],
+      "flashcards": [
+        {
+          "q": "Qual a grande diferença do Jev em relação a um LLM tradicional?",
+          "a": "O Jev NÃO foi feito para gerar texto conversacional — foi projetado como 'Sistema 1' para DECIDIR e devolver respostas estruturadas mastigadas para o software consumir.",
+          "tip": "Trabalha com Choice, Score e Noul."
+        },
+        {
+          "q": "No caso Flowgrammers da caixa de entrada dos alunos, qual foi o impacto de custo?",
+          "a": "Resolver 4 decisões em 1 chamada estruturada custou cerca de US$ 0,11 para 1.000 triagens completas — ordens de grandeza mais barato e rápido que um LLM generativo.",
+          "tip": "A economia muda completamente a viabilidade de automações em escala."
+        }
+      ]
+    }
+  },
+  "flowgrammers-discovery-view": {
+    "kicker": "APRESENTAÇÃO · DISCOVERY QUE VIRA PROJETO (FLOW MASTERMIND)",
+    "title": "Infográfico, Highlights & Memorex: Discovery Que Vira Projeto",
+    "subtitle": "5 Etapas, 1 Planilha (10 abas), os 4 números de todo processo e o roteiro exato da entrevista de 120 minutos.",
+    "accent": "#0d9488",
+    "accentLight": "#5eead4",
+    "infographicHtml": "<svg viewBox=\"0 0 1074 230\" style=\"width:100%; max-width:1074px; height:auto; display:block; margin:0 auto;\"><defs><marker id=\"mx-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0d9488\" /></marker></defs><rect x=\"24\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#0d9488\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"38\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#0d9488\" fill-opacity=\"0.18\" /><text x=\"141.0\" y=\"51\" fill=\"#0d9488\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">PARTE 1 · MÉTODO</text><text x=\"141.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">5 Etapas, 1 Planilha</text><text x=\"141.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Levantamento ≠ Discovery</text><text x=\"141.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Todo processo = 4 números</text><text x=\"141.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Base Quantitativa</text><line x1=\"260\" y1=\"100\" x2=\"284\" y2=\"100\" stroke=\"#0d9488\" stroke-width=\"2\" marker-end=\"url(#mx-arr)\" /><rect x=\"288\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#0d9488\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"302\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#0d9488\" fill-opacity=\"0.18\" /><text x=\"405.0\" y=\"51\" fill=\"#0d9488\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">PARTE 2 · 120 MIN</text><text x=\"405.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Entrevista de 2h</text><text x=\"405.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">5 a 8 processos/área</text><text x=\"405.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">6 Perguntas + 5 Regras</text><text x=\"405.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">GRAVE INTEIRA!</text><line x1=\"524\" y1=\"100\" x2=\"548\" y2=\"100\" stroke=\"#0d9488\" stroke-width=\"2\" marker-end=\"url(#mx-arr)\" /><rect x=\"552\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#0d9488\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"566\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#0d9488\" fill-opacity=\"0.18\" /><text x=\"669.0\" y=\"51\" fill=\"#0d9488\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">FICHA TÉCNICA</text><text x=\"669.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">22 Perguntas/Ficha</text><text x=\"669.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Quem é a área & stack</text><text x=\"669.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Gargalos & Volume</text><text x=\"669.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Raio-X Completo</text><line x1=\"788\" y1=\"100\" x2=\"812\" y2=\"100\" stroke=\"#0d9488\" stroke-width=\"2\" marker-end=\"url(#mx-arr)\" /><rect x=\"816\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#0d9488\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"830\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#0d9488\" fill-opacity=\"0.18\" /><text x=\"933.0\" y=\"51\" fill=\"#0d9488\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">PARTE 3 · SAÍDA</text><text x=\"933.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">10 Abas, 1 Fluxo</text><text x=\"933.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Premissas primeiro</text><text x=\"933.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Priorização por ROI</text><text x=\"933.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Projeto Fechado</text><rect x=\"24\" y=\"192\" width=\"1026\" height=\"28\" rx=\"8\" fill=\"#0b1324\" stroke=\"#1e293b\" /><text x=\"537.0\" y=\"210\" fill=\"#e2e8f0\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\">REGRA DE OURO DA ENTREVISTA:  Nunca confie na memória — GRAVE a entrevista de 2 horas inteira e meça os 4 números de cada processo!</text></svg>",
+    "highlights": [
+      {
+        "tag": "DISCOVERY REAL",
+        "title": "Levantamento ≠ Discovery Que Vira Projeto",
+        "summary": "Levantamento anota desejos soltos; Discovery mede processos reais com 4 números objetivos que justificam investimento e viram escopo vendável.",
+        "proof": "Cinco etapas consolidadas em uma única planilha"
+      },
+      {
+        "tag": "ENTREVISTA 120M",
+        "title": "Roteiro Cirúrgico de 2 Horas (Antes, Durante, Depois)",
+        "summary": "Mapeia de 5 a 8 processos por entrevista criando uma ficha de 22 perguntas para cada um, guiado por 6 perguntas-chave e 5 regras para não perder o controle.",
+        "proof": "Regra inegociável: GRAVE a entrevista inteira!"
+      },
+      {
+        "tag": "PLANILHA 10 ABAS",
+        "title": "Premissas Primeiro, Depois Ficha e ROI",
+        "summary": "As 10 abas formam um fluxo único onde premissas de custo/hora alimentam automaticamente a prioridade dos projetos de automação e IA.",
+        "proof": "Sai com business case pronto para aprovar"
+      }
+    ],
+    "antiPatterns": [
+      {
+        "bad": "Entrar numa reunião de discovery sem roteiro nem gravação, saindo com 3 páginas de anotações vagas sem números de volume/tempo.",
+        "good": "Seguir o roteiro de 120 min gravado, preencher a ficha de 22 perguntas e coletar os 4 números obrigatórios de cada processo."
+      }
+    ],
+    "memorex": {
+      "mnemonics": [
+        {
+          "code": "5 → 1 → 10",
+          "title": "Estrutura do Método",
+          "rule": "5 Etapas • 1 Planilha Mestre • 10 Abas em fluxo único (Premissas primeiro!)."
+        },
+        {
+          "code": "120m · 5-8 · 22",
+          "title": "Números da Entrevista",
+          "rule": "120 minutos • 5 a 8 processos mapeados • 1 ficha de 22 perguntas por processo."
+        },
+        {
+          "code": "4 NÚMEROS",
+          "title": "Regra do Processo",
+          "rule": "Sem os 4 números objetivos do processo, você tem opinião — não business case!"
+        }
+      ],
+      "flashcards": [
+        {
+          "q": "Quantos processos normalmente emergem em uma entrevista de 2 horas e quantas perguntas tem cada ficha?",
+          "a": "Entre 5 e 8 processos por área, cada um documentado em uma ficha estruturada de 22 perguntas dentro da planilha de 10 abas.",
+          "tip": "Sempre comece definindo as premissas e grave a entrevista inteira."
+        },
+        {
+          "q": "Qual a diferença entre um simples levantamento e o Discovery que vira projeto?",
+          "a": "O Discovery quantifica cada processo com 4 números reais e transforma dores operacionais em prioridade econômica clara, pronta para virar proposta e projeto.",
+          "tip": "Use as 6 perguntas-chave e as 5 regras para não perder o foco nos 120 min."
+        }
+      ]
+    }
+  },
+  "slides-3d-demo-view": {
+    "kicker": "APRESENTAÇÃO · SLIDES 3D INTERATIVOS (ATLAS GALÁCTICO)",
+    "title": "Infográfico, Highlights & Memorex: Apresentações 3D WebGL (Three.js)",
+    "subtitle": "Como transformar slides planos em experiências espaciais com câmera orbital, 5 cenários 3D e narrativa interativa.",
+    "accent": "#e11d48",
+    "accentLight": "#fda4af",
+    "infographicHtml": "<svg viewBox=\"0 0 1074 230\" style=\"width:100%; max-width:1074px; height:auto; display:block; margin:0 auto;\"><defs><marker id=\"mx-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#e11d48\" /></marker></defs><rect x=\"24\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#e11d48\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"38\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#e11d48\" fill-opacity=\"0.18\" /><text x=\"141.0\" y=\"51\" fill=\"#e11d48\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">PALCO 3D</text><text x=\"141.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Cena WebGL/Three</text><text x=\"141.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">5 Mundos 3D vivos</text><text x=\"141.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Iluminação & Partículas</text><text x=\"141.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Canvas 60fps</text><line x1=\"260\" y1=\"100\" x2=\"284\" y2=\"100\" stroke=\"#e11d48\" stroke-width=\"2\" marker-end=\"url(#mx-arr)\" /><rect x=\"288\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#e11d48\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"302\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#e11d48\" fill-opacity=\"0.18\" /><text x=\"405.0\" y=\"51\" fill=\"#e11d48\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">COREOGRAFIA</text><text x=\"405.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Camera Rig</text><text x=\"405.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Keyframes espaciais</text><text x=\"405.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Transições suaves</text><text x=\"405.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Voo entre Tópicos</text><line x1=\"524\" y1=\"100\" x2=\"548\" y2=\"100\" stroke=\"#e11d48\" stroke-width=\"2\" marker-end=\"url(#mx-arr)\" /><rect x=\"552\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#e11d48\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"566\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#e11d48\" fill-opacity=\"0.18\" /><text x=\"669.0\" y=\"51\" fill=\"#e11d48\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">CAMADA HUD</text><text x=\"669.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Overlay Editorial</text><text x=\"669.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Tipografia limpa</text><text x=\"669.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Controles teclado/clique</text><text x=\"669.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Storytelling Claro</text><line x1=\"788\" y1=\"100\" x2=\"812\" y2=\"100\" stroke=\"#e11d48\" stroke-width=\"2\" marker-end=\"url(#mx-arr)\" /><rect x=\"816\" y=\"22\" width=\"234\" height=\"156\" rx=\"14\" fill=\"#0f172a\" stroke=\"#e11d48\" stroke-opacity=\"0.65\" stroke-width=\"1.6\" /><rect x=\"830\" y=\"36\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#e11d48\" fill-opacity=\"0.18\" /><text x=\"933.0\" y=\"51\" fill=\"#e11d48\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">IMPACTO</text><text x=\"933.0\" y=\"84\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Retenção Visual</text><text x=\"933.0\" y=\"110\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Memória espacial</text><text x=\"933.0\" y=\"130\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Navegação livre</text><text x=\"933.0\" y=\"158\" fill=\"#94a3b8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Efeito Keynote</text><rect x=\"24\" y=\"192\" width=\"1026\" height=\"28\" rx=\"8\" fill=\"#0b1324\" stroke=\"#1e293b\" /><text x=\"537.0\" y=\"210\" fill=\"#e2e8f0\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\">DEMO VIVA ATLAS GALÁCTICO:  Use as setas ou controles na tela para viajar entre os 5 mundos 3D em tempo real no navegador!</text></svg>",
+    "highlights": [
+      {
+        "tag": "MEMÓRIA ESPACIAL",
+        "title": "Por Que Slides 3D Fixam Muito Mais?",
+        "summary": "Em vez de cortes secos entre retângulos, o movimento contínuo de câmera cria um 'palácio da memória' onde cada conceito ocupa um lugar no espaço.",
+        "proof": "Inspirado no Atlas Galáctico (5 mundos)"
+      },
+      {
+        "tag": "CAMADA HUD",
+        "title": "Separe Sempre o Canvas 3D do Texto (HUD)",
+        "summary": "O cenário WebGL entrega atmosfera e profundidade enquanto o HTML/CSS sobreposto garante leitura nítida, acessibilidade e zero serrilhado.",
+        "proof": "Trabalhe junto com a skill Preparação de Slides 3D"
+      }
+    ],
+    "memorex": {
+      "mnemonics": [
+        {
+          "code": "CENA + CAM + HUD",
+          "title": "Tríade do Slide 3D",
+          "rule": "Cena WebGL (atmosfera) + Câmera interpolada (transição) + HUD HTML (texto nítido)."
+        }
+      ],
+      "flashcards": [
+        {
+          "q": "Por que manter os textos em um HUD HTML/CSS separado do Canvas WebGL 3D?",
+          "a": "Para garantir tipografia ultra nítida em qualquer resolução, contraste legível e responsividade, deixando o WebGL dedicado apenas aos objetos 3D, luzes e movimento de câmera.",
+          "tip": "Veja o guia completo no menu 'Preparação de Slides 3D'."
         }
       ]
     }
