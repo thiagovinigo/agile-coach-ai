@@ -437,19 +437,14 @@ async function loadAndMigrateContent() {
             }
         };
 
-        // Popula as views
-        extractSection('ng-scrumban', 'kb-scrumban');
-        extractSection('ng-elite', 'kb-elite');
+        // Modern Tool-View Architecture for Base de Conhecimento (Kanban, Scrumban, PO, Métricas, Ágil, TFS, Elite)
+        if (typeof window.initModernKbViews === 'function') {
+            window.initModernKbViews(doc);
+        }
+
+        // Popula as views legadas restantes (Arquitetura IA e Apresentação interna)
         extractSection('kb-arquitetura-ia', 'kb-arquitetura-ia');
-        extractSection('kb-agil', 'kb-agil');
-        extractSection('kb-kanban', 'kb-kanban');
-        extractSection('kb-scrum', 'kb-scrum');
-        extractSection('kb-po', 'kb-po');
         extractSection('kb-apresentacao', 'kb-apresentacao');
-        extractSection('kb-metricas', 'kb-metricas');
-
-
-        extractSection('kb-tfs', 'kb-tfs');
 
     } catch (error) {
         console.error('Erro ao carregar o conteúdo HTML:', error);

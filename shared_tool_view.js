@@ -368,6 +368,11 @@ window.createStandardToolView = function(config) {
             </div>
         `;
 
+        if (typeof skill.rawHtml === 'string') {
+            renderInlineCard(skill, category, skill.rawHtml);
+            return;
+        }
+
         if (!skill.path) {
             // Render card without external file
             renderInlineCard(skill, category, '');
@@ -400,7 +405,21 @@ window.createStandardToolView = function(config) {
     function renderInlineCard(skill, category, htmlContent) {
         let howToUseCommand = config.commandPrefix ? `${config.commandPrefix} ${skill.id}` : (skill.triggers && skill.triggers[0] ? skill.triggers[0] : `Aja seguindo as instruções de ${skill.title}`);
 
-        const headerCard = `
+        const headerCard = config.cleanKbHeader ? `
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px 22px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                <div>
+                    <span style="font-size:11px; font-weight:800; color:${themeColor}; text-transform:uppercase; letter-spacing:0.6px; display:block; margin-bottom:4px;">${category}</span>
+                    <h3 style="margin:0; color:#0f172a; font-size:1.35rem; display:flex; align-items:center; gap:8px;">
+                        <span>${skill.icon || config.icon || '📌'}</span>
+                        <span>${skill.title}</span>
+                    </h3>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    ${skill.videoUrl ? `<a href="${skill.videoUrl}" download="${skill.videoUrl.split('/').pop()}" style="background:#e11d48; color:#fff; padding:8px 14px; border-radius:7px; text-decoration:none; font-weight:700; font-size:0.85rem;">🎬 Baixar MP4</a>` : ''}
+                    ${window.favoritesManager ? window.favoritesManager.renderButton(skill.id || skill.title, skill.title, config.itemType || config.title, skill.path || '') : ''}
+                </div>
+            </div>
+        ` : `
             <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:24px; margin-bottom:28px; box-shadow:0 2px 5px rgba(0,0,0,0.03);">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:16px;">
                     <div>
@@ -510,6 +529,12 @@ window.createStandardToolView = function(config) {
                 ${htmlContent ? `<div class="tool-doc-content" style="max-width:980px; margin:0 auto; line-height:1.75; font-size:1.05rem;">${htmlContent}</div>` : ''}
             </div>
         `;
+        if (config.enablePerItemInfographic && !skill.videoUrl && window.mountSubtopicMemorex) {
+            const docBody = contentArea.querySelector('.tool-doc-content');
+            if (docBody) {
+                window.mountSubtopicMemorex(docBody, skill.title, skill.subtopicId || skill.id, config.kbColorKey || config.containerId);
+            }
+        }
         if (container.classList.contains('active') && window.scrollPortalToTop) {
             window.scrollPortalToTop(true);
         }

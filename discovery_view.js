@@ -1,172 +1,99 @@
+function initDiscoveryView() {
+    if (typeof discoveryData === 'undefined' || !window.createStandardToolView) return;
+
+    const fwChaps = [
+        { slide: 1, title: "00:00 · Início da Aula — Discovery de IA & Viabilidade", start: 0.0, takeaway: "Abertura completa: análise de viabilidade de IA, Pattern 5D e handoffs." },
+        { slide: 40, title: "Framework 1 · Dual Track Agile (Discovery & Delivery)", start: 812.42, takeaway: "Dual Track Agile: um único time rodando Upstream (validar futuro) e Downstream (codar presente) juntos!" },
+        { slide: 41, title: "Framework 2 · Continuous Discovery & OST (Teresa Torres)", start: 840.23, takeaway: "Árvore OST (Teresa Torres): Outcome (Meta) → Oportunidades (Dores) → Soluções → Experimentos rápidos!" },
+        { slide: 42, title: "Framework 3 · Lean Inception (Paulo Caroli)", start: 869.6, takeaway: "Lean Inception (5 dias): corta gorduras no 'É/Não Faz', trava esforço no Sequenciador e entrega o Canvas MVP." },
+        { slide: 43, title: "Framework 4 · Design Sprint (Google Ventures)", start: 899.69, takeaway: "Design Sprint: Seg Alvo → Ter Crazy 8's → Qua Super Voto → Qui Fachada Figma → Sex Teste c/ 5 usuários!" },
+        { slide: 44, title: "Framework 5 · Product Backlog Building — PBB (Fábio Aguiar)", start: 927.38, takeaway: "PBB fecha o ciclo completo: Canvas MVP → Passos → PBIs pequenos → User Stories + BDD (Dado/Quando/Então)!" }
+    ];
+
+    const mergedData = {
+        "0. Vídeo-Aula Completa (44 Slides · 15m56s)": [
+            {
+                id: "disc-videoaula-completa",
+                title: "🎬 Vídeo-Aula Completa: Discovery Ágil & IA (44 Slides · 15m56s)",
+                icon: "🎬",
+                videoUrl: "discovery-ia/videos/Videoaula_Completa_Discovery.mp4",
+                chapters: fwChaps,
+                description: "Vídeo-aula narrada Full HD cobrindo todo o Discovery de IA mais os 5 Frameworks de Product Discovery (Dual Track, OST, Lean Inception, Design Sprint e PBB).",
+                rawHtml: '<p style="color:#334155;">Clique em qualquer capítulo acima do player para pular diretamente para <strong>Dual Track Agile, OST, Lean Inception, Design Sprint ou PBB</strong>!</p>'
+            }
+        ]
+    };
+
+    const dynamicTabs = [
+        { id: 'memorex', label: '🧠 Infográfico, Highlights & Memorex' },
+        { id: 'all', label: '🌟 Guia Completo' },
+        { id: '0. Vídeo-Aula', label: '🎬 Vídeo-Aula (1)' }
+    ];
+
+    Object.keys(discoveryData).forEach(cat => {
+        const list = discoveryData[cat] || [];
+        if (!list.length) return;
+        mergedData[cat] = list.map((it, idx) => ({
+            ...it,
+            id: it.id || ('disc-' + idx),
+            icon: it.icon || '🔍'
+        }));
+        const shortCat = cat.length > 26 ? cat.slice(0, 24) + '…' : cat;
+        dynamicTabs.push({ id: cat, label: `📘 ${shortCat} (${list.length})` });
+    });
+
+    dynamicTabs.push({ id: 'cheatsheet', label: '⚡ Cheatsheet 4 Riscos' });
+
+    window.createStandardToolView({
+        containerId: 'discovery-view',
+        kbColorKey: 'discovery-view',
+        cleanKbHeader: false,
+        enablePerItemInfographic: true,
+        title: 'Product Discovery — Validação Antes do Delivery',
+        badge: '4 Riscos (Cagan) · Duplo Diamante · OST · Lean Inception · PBB',
+        icon: '🔍',
+        tagline: 'Reduza o risco de construir o produto errado validando Valor, Usabilidade, Viabilidade Técnica e Negócio antes de codar',
+        description: 'Acervo estruturado de <strong>Product Discovery</strong> no padrão moderno das ferramentas: <strong>Infográfico dos 4 Riscos + Duplo Diamante</strong>, <strong>Vídeo-Aula completa (15m56s)</strong> com salto direto para os 5 frameworks e <strong>Infográfico SVG individual em cada guia</strong>.',
+        themeColor: '#0284c7',
+        themeGradient: 'linear-gradient(135deg, #082f49 0%, #0f172a 58%, #075985 100%)',
+        itemType: 'Product Discovery',
+        pills: [
+            { text: '🧠 Infográfico 4 Riscos + Duplo Diamante' },
+            { text: '🎬 Vídeo-Aula Completa (15m56s)' },
+            { text: '🌳 Continuous Discovery (OST)' },
+            { text: '⚡ Design Sprint & Lean Inception' }
+        ],
+        tabs: dynamicTabs,
+        data: mergedData,
+        cheatsheetHtml: `
+            <div style="padding:10px 20px 40px; background:#fff; min-height:100%; border-radius:12px;">
+                <div style="margin-bottom:24px; border-bottom:2px solid #e2e8f0; padding-bottom:16px;">
+                    <h2 style="color:#0f172a; margin:0 0 6px 0;">🔍 Product Discovery — Cheatsheet dos 4 Riscos &amp; Frameworks</h2>
+                    <p style="color:#64748b; margin:0; font-size:15px;">Apaixone-se pelo problema, valide barato e só escale código após evidência real.</p>
+                </div>
+                <div class="ruflo-cheatsheet-card" style="border-left: 4px solid #0284c7;">
+                    <div class="ruflo-cheatsheet-title">🛡️ Os 4 Riscos de Marty Cagan (Inspired)</div>
+                    <pre class="tool-code-block"><code>1. Valor (PM)           : O cliente realmente quer ou paga por isso?
+2. Usabilidade (UX)     : O usuário consegue completar a tarefa sem travar?
+3. Viab. Técnica (Eng)  : Conseguimos construir com o tempo, stack e dados disponíveis?
+4. Viab. Negócio (Biz)  : Faz sentido jurídico, financeiro, comercial e de marca?</code></pre>
+                </div>
+                <div class="ruflo-cheatsheet-card" style="border-left: 4px solid #0d9488;">
+                    <div class="ruflo-cheatsheet-title">⚡ Os 5 Frameworks Chave</div>
+                    <pre class="tool-code-block"><code>• Dual Track Agile     : 1 time rodando Discovery (futuro) + Delivery (presente) em paralelo.
+• OST (Teresa Torres)  : Outcome → Oportunidades → Soluções → Experimentos semanais.
+• Lean Inception (5d)  : Alinha o menor MVP em 1 semana (É/Não Faz + Sequenciador + Canvas MVP).
+• Design Sprint (5d)   : Mapa → Esboço → Decisão → Protótipo → Teste real c/ 5 usuários.
+• PBB (Fábio Aguiar)   : Transforma Canvas MVP em Features, PBIs finos e Stories + BDD.</code></pre>
+                </div>
+            </div>
+        `
+    });
+}
+
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initDiscoveryView);
 } else {
     initDiscoveryView();
-}
-
-function initDiscoveryView() {
-    const container = document.getElementById('discovery-view');
-    if(!container || typeof discoveryData === 'undefined') return;
-
-    container.innerHTML = '';
-
-    const fwChaps = [{"slide": 40, "title": "Framework 1 · Dual Track Agile (Discovery & Delivery)", "start": 812.42, "duration": 27.81, "takeaway": "Dual Track Agile: um único time rodando Upstream (validar futuro) e Downstream (codar presente) juntos!"}, {"slide": 41, "title": "Framework 2 · Continuous Discovery & OST (Teresa Torres)", "start": 840.23, "duration": 29.37, "takeaway": "Árvore OST (Teresa Torres): Outcome (Meta) → Oportunidades (Dores) → Soluções → Experimentos rápidos!"}, {"slide": 42, "title": "Framework 3 · Lean Inception (Paulo Caroli)", "start": 869.6, "duration": 30.09, "takeaway": "Lean Inception (5 dias): corta gorduras no 'É/Não Faz', trava esforço no Sequenciador e entrega o Canvas MVP."}, {"slide": 43, "title": "Framework 4 · Design Sprint (Google Ventures)", "start": 899.69, "duration": 27.69, "takeaway": "Design Sprint: Seg Alvo → Ter Crazy 8's → Qua Super Voto → Qui Fachada Figma → Sex Teste c/ 5 usuários!"}, {"slide": 44, "title": "Framework 5 · Product Backlog Building — PBB (Fábio Aguiar)", "start": 927.38, "duration": 27.57, "takeaway": "PBB fecha o ciclo completo: Canvas MVP → Passos → PBIs pequenos → User Stories + BDD (Dado/Quando/Então)!"}];
-    const fmtSec = (sec) => String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(Math.floor(sec % 60)).padStart(2, '0');
-
-    const introHeader = document.createElement('div');
-    introHeader.style.padding = '20px 30px';
-    introHeader.style.backgroundColor = '#fff';
-    introHeader.style.borderBottom = '1px solid #edebe9';
-    introHeader.style.marginBottom = '20px';
-    introHeader.innerHTML = `
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
-            <div>
-                <h2 style="margin-top:0; color:#0f172a; margin-bottom:6px;">🔍 Product Discovery & Vídeo-Aula Narrada</h2>
-                <p style="font-size:1rem; line-height:1.5; color:#475569; margin:0;">
-                    Metodologias ágeis de Descoberta de Produto explicadas em texto e em vídeo-aula narrada Full HD.
-                </p>
-            </div>
-            <button id="toggle-disc-vid-btn" style="background:#0d9488; color:#fff; border:none; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.9rem;">
-                🎬 Mostrar / Ocultar Vídeo-Aula Completa
-            </button>
-        </div>
-        <div id="disc-prod-video-box" style="margin-top:16px; background:#090e1c; border:1px solid #1e293b; border-radius:12px; overflow:hidden;">
-            <video id="prod-disc-video" src="discovery-ia/videos/Videoaula_Completa_Discovery.mp4" controls preload="metadata" style="width:100%; max-height:460px; display:block; background:#000;"></video>
-            <div style="padding:12px 16px; background:#0f172a; border-top:1px solid #1e293b;">
-                <div style="font-size:11.5px; font-weight:700; color:#94a3b8; text-transform:uppercase; margin-bottom:8px;">
-                    ⚡ Pular Direto para os 5 Frameworks Ágeis na Vídeo-Aula (ou assista do 00:00 para o Discovery de IA completo):
-                </div>
-                <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                    <button type="button" onclick="(function(){var v=document.getElementById('prod-disc-video'); v.currentTime=0; v.play();})()" style="background:#1e293b; color:#38bdf8; border:1px solid #334155; border-radius:6px; padding:6px 10px; font-size:12px; font-weight:700; cursor:pointer;">00:00 · Início (Discovery IA)</button>
-                    ${fwChaps.map(c => `<button type="button" onclick="(function(){var v=document.getElementById('prod-disc-video'); v.currentTime=${c.start}+0.05; v.play();})()" style="background:#134e4a; color:#f8fafc; border:1px solid #0d9488; border-radius:6px; padding:6px 10px; font-size:12px; font-weight:600; cursor:pointer;">${fmtSec(c.start)} · ${c.title}</button>`).join('')}
-                </div>
-            </div>
-        </div>
-    `;
-    container.appendChild(introHeader);
-
-    const toggleBtn = introHeader.querySelector('#toggle-disc-vid-btn');
-    const vidBox = introHeader.querySelector('#disc-prod-video-box');
-    toggleBtn.onclick = () => {
-        vidBox.style.display = vidBox.style.display === 'none' ? 'block' : 'none';
-    };
-
-    const layout = document.createElement('div');
-    layout.className = 'kb-layout';
-
-    const sidebar = document.createElement('div');
-    sidebar.className = 'kb-sidebar';
-    sidebar.style.overflowY = 'auto';
-
-    const contentArea = document.createElement('div');
-    contentArea.className = 'kb-page-content';
-    contentArea.style.overflowY = 'auto';
-
-    layout.appendChild(sidebar);
-    layout.appendChild(contentArea);
-    container.appendChild(layout);
-
-    let firstBtn = null;
-
-    if (discoveryData["Product Discovery"]) {
-        const catHeader = document.createElement('div');
-        catHeader.className = 'kb-category-header';
-        catHeader.style.padding = '12px 15px';
-        catHeader.style.fontWeight = 'bold';
-        catHeader.style.color = '#323130';
-        catHeader.style.backgroundColor = '#f3f2f1';
-        catHeader.style.borderLeft = '4px solid #14b8a6';
-        catHeader.style.cursor = 'pointer';
-        catHeader.style.marginTop = '10px';
-        catHeader.style.marginBottom = '2px';
-        catHeader.style.borderRadius = '0 6px 6px 0';
-        catHeader.innerText = 'Tópicos de Discovery';
-        sidebar.appendChild(catHeader);
-
-        const skillsContainer = document.createElement('div');
-        skillsContainer.className = 'kb-skills-list';
-        skillsContainer.style.display = 'block';
-        sidebar.appendChild(skillsContainer);
-
-        discoveryData["Product Discovery"].forEach(item => {
-            const btn = document.createElement('div');
-            btn.className = 'kb-nav-btn';
-            btn.innerText = "📄 " + item.title;
-
-            btn.onclick = async () => {
-                document.querySelectorAll('#discovery-view .kb-nav-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                contentArea.innerHTML = '<div style="text-align:center; padding:40px; color:#64748b;">⏳ Carregando ' + item.title + '...</div>';
-
-                try {
-                    let text;
-                    if (typeof item.content === 'string') {
-                        text = item.content;
-                    } else {
-                        const response = await fetch(item.path + '?v=' + new Date().getTime());
-                        if(!response.ok) throw new Error('Falha ao carregar');
-                        text = await response.text();
-                    }
-
-                    let parsed = text
-                        .replace(/^### (.*$)/gim, '<h3 style="margin-top:20px; color:#0f172a;">$1</h3>')
-                        .replace(/^## (.*$)/gim, '<h2 style="margin-top:25px; color:#0f172a; border-bottom:1px solid #e2e8f0; padding-bottom:5px;">$1</h2>')
-                        .replace(/^# (.*$)/gim, '<h1 style="color:#0f172a;">$1</h1>')
-                        .replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>')
-                        .replace(/\*(.*?)\*/gim, '<em>$1</em>')
-                        .replace(/`(.*?)`/gim, '<code style="background:#e2e8f0; padding:2px 4px; border-radius:3px; font-family:monospace; color:#ef4444;">$1</code>')
-                        .replace(/\n\n/gim, '<br><br>');
-
-                    const headerCard = `
-<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin-bottom: 30px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-    <h3 style="margin-top:0; color:#0f172a; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size: 1.1rem; margin-bottom: 15px;">
-        <span><span>📚</span> Resumo Rápido</span>
-        ${window.favoritesManager ? window.favoritesManager.renderButton(item.id || item.title, item.title, 'Product Discovery', item.path) : ''}
-    </h3>
-    <div style="background:#f1f5f9; border:1px solid #cbd5e1; padding:8px 12px; border-radius:4px; font-family:monospace; font-size:0.85rem; color:#475569; word-break:break-all; margin-bottom: 20px;">
-        📂 <strong>Repositório:</strong> ${item.path}
-    </div>
-    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
-        <a href="${item.path}" download="${item.title}.md" style="display:inline-block; background-color:#14b8a6; color:#fff; padding:10px 20px; border-radius:6px; text-decoration:none; font-weight:bold; font-size:0.95rem; box-shadow:0 2px 4px rgba(0,0,0,0.1);">
-            ⬇️ Baixar Arquivo da Skill
-        </a>
-        <a href="${item.path}" target="_blank" style="display:inline-block; background-color:#f8fafc; color:#334155; padding:10px 20px; border-radius:6px; text-decoration:none; font-weight:bold; border: 1px solid #cbd5e1; font-size:0.95rem;">
-            👀 Ver Arquivo
-        </a>
-    </div>
-    <h3 style="margin-top:0; color:#0f172a; display:flex; align-items:center; gap:8px; font-size: 1.1rem;">
-        <span>🧠</span> O que é?
-    </h3>
-    <p style="margin-top:5px; color:#475569; font-size: 0.95rem;">
-        O módulo <strong>${item.title}</strong> é um guia conceitual e prático focado em Product Discovery, pesquisa com usuários e validação de ideias.
-    </p>
-    <h3 style="margin-top:20px; color:#0f172a; display:flex; align-items:center; gap:8px; font-size: 1.1rem;">
-        <span>⏱️</span> Quando usar?
-    </h3>
-    <p style="margin-top:5px; color:#475569; font-size: 0.95rem; font-weight: 500;">
-        ${item.description}
-    </p>
-</div>
-`;
-                    contentArea.innerHTML = `<div style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#333; line-height:1.6;">` + headerCard + parsed + `</div>`;
-                    if (window.mountSubtopicMemorex) {
-                        window.mountSubtopicMemorex(contentArea, item.title, item.id, 'discovery-view');
-                    }
-                } catch(e) {
-                    contentArea.innerHTML = '<div style="color:#ef4444; padding:20px;">Erro ao carregar o documento: ' + e.message + '</div>';
-                }
-            };
-
-            skillsContainer.appendChild(btn);
-            if(!firstBtn) firstBtn = btn;
-        });
-
-        if(firstBtn) {
-            setTimeout(() => {
-                firstBtn.click();
-            }, 100);
-        }
-    }
 }
 window.renderDiscoveryView = initDiscoveryView;
