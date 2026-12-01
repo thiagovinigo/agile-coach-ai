@@ -93,9 +93,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             </div>
 
-            <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div id="estimativas-tech-list" style="display: flex; flex-direction: column; gap: 20px;">
                 ${techniques.map((t, i) => `
-                    <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 25px; background: ${i % 2 === 0 ? '#f8fafc' : '#ffffff'}; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                    <div class="est-tech-card" data-est-title="${t.title.replace(/"/g, '&quot;')}" style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 25px; background: ${i % 2 === 0 ? '#f8fafc' : '#ffffff'}; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
                         <div style="display:flex; align-items:center; gap: 10px; margin-bottom: 15px;">
                             <div style="background:#0078d4; color:white; width:30px; height:30px; display:flex; align-items:center; justify-content:center; border-radius:50%; font-weight:bold; font-size:1rem;">${i+1}</div>
                             <h4 style="margin: 0; color: #2d3748; font-size: 1.4rem;">${t.title}</h4>
@@ -134,4 +134,11 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         </div>
     `;
+
+    if (window.mountSubtopicMemorex) {
+        container.querySelectorAll('.est-tech-card').forEach((cardEl, idx) => {
+            const title = cardEl.getAttribute('data-est-title') || ('Técnica ' + (idx + 1));
+            window.mountSubtopicMemorex(cardEl, title, 'est-' + idx, 'estimativas-view');
+        });
+    }
 });

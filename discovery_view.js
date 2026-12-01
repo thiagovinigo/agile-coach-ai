@@ -150,6 +150,9 @@ function initDiscoveryView() {
 </div>
 `;
                     contentArea.innerHTML = `<div style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#333; line-height:1.6;">` + headerCard + parsed + `</div>`;
+                    if (window.mountSubtopicMemorex) {
+                        window.mountSubtopicMemorex(contentArea, item.title, item.id, 'discovery-view');
+                    }
                 } catch(e) {
                     contentArea.innerHTML = '<div style="color:#ef4444; padding:20px;">Erro ao carregar o documento: ' + e.message + '</div>';
                 }

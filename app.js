@@ -406,6 +406,9 @@ async function loadAndMigrateContent() {
                 });
 
                 if(hasContent) {
+                    if (window.mountSubtopicMemorex) {
+                        window.mountSubtopicMemorex(wrapper, item.title, item.parts[0] && item.parts[0].id, viewId);
+                    }
                     contentArea.appendChild(wrapper);
 
                     // Create nav button
