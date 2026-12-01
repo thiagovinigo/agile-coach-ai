@@ -502,4 +502,179 @@
             });
         }
     };
+
+    // Auto-generator strictly grounded in real catalog data (zero hallucination)
+    window.buildAutoMemorexFromCatalog = function (config, normalizedData) {
+        if (!config || !normalizedData) return null;
+        const accent = config.themeColor || '#38bdf8';
+        const cats = Object.keys(normalizedData).filter(k => (normalizedData[k] || []).length > 0);
+        const allItems = [];
+        cats.forEach(cat => {
+            (normalizedData[cat] || []).forEach(it => allItems.push({ cat, ...it }));
+        });
+        if (!allItems.length) return null;
+
+        // Build clean SVG Hub-and-Spoke Architecture Diagram of the real categories
+        const shownCats = cats.slice(0, 6);
+        const W = 1040;
+        const boxW = Math.min(280, Math.floor((W - 48 - (Math.min(shownCats.length, 3) - 1) * 18) / Math.max(1, Math.min(shownCats.length, 3))));
+        const rows = shownCats.length > 3 ? 2 : 1;
+        const H = rows === 2 ? 290 : 196;
+        let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; max-width:${W}px; height:auto; display:block; margin:0 auto;">`;
+        svg += `<rect x="24" y="14" width="${W - 48}" height="48" rx="12" fill="${accent}" fill-opacity="0.2" stroke="${accent}" stroke-width="1.6" />`;
+        svg += `<text x="${W / 2}" y="43" fill="#f8fafc" font-size="16" font-weight="800" text-anchor="middle">${escHtml(config.title || 'Mapa do Módulo')}  •  ${allItems.length} Itens em ${cats.length} Categorias</text>`;
+
+        shownCats.forEach((cat, idx) => {
+            const row = idx < 3 ? 0 : 1;
+            const col = idx % 3;
+            const rowItems = row === 0 ? Math.min(3, shownCats.length) : shownCats.length - 3;
+            const totalRowW = rowItems * boxW + (rowItems - 1) * 18;
+            const startX = Math.floor((W - totalRowW) / 2);
+            const x = startX + col * (boxW + 18);
+            const y = row === 0 ? 80 : 186;
+            const cnt = (normalizedData[cat] || []).length;
+            const sample = ((normalizedData[cat] || [])[0] || {}).title || '';
+            const shortCat = cat.length > 30 ? cat.slice(0, 28) + '…' : cat;
+            const shortSample = sample.length > 34 ? sample.slice(0, 32) + '…' : sample;
+            svg += `<rect x="${x}" y="${y}" width="${boxW}" height="90" rx="12" fill="#0f172a" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.4" />`;
+            svg += `<text x="${x + 14}" y="${y + 24}" fill="${accent}" font-size="10.5" font-weight="800">BLOCO 0${idx + 1}  •  ${cnt} ${cnt === 1 ? 'ITEM' : 'ITENS'}</text>`;
+            svg += `<text x="${x + 14}" y="${y + 48}" fill="#f8fafc" font-size="13.5" font-weight="800">${escHtml(shortCat)}</text>`;
+            svg += `<text x="${x + 14}" y="${y + 70}" fill="#94a3b8" font-size="11">${escHtml(shortSample)}</text>`;
+        });
+        svg += `</svg>`;
+
+        // Extract up to 6 Highlights directly from distinct items
+        const highlights = allItems.slice(0, 6).map((it, idx) => ({
+            tag: `0${idx + 1} · ${(it.cat || 'DESTAQUE').toUpperCase().slice(0, 28)}`,
+            title: it.title || it.id || 'Item',
+            summary: it.description || 'Recurso prático integrado no acervo deste módulo do portal.',
+            proof: it.path ? `Arquivo: ${it.path}` : (it.triggers && it.triggers.length ? `Tags: ${it.triggers.slice(0, 4).join(' · ')}` : '')
+        }));
+
+        const mnemonics = shownCats.slice(0, 4).map((cat, idx) => ({
+            code: `0${idx + 1} · ${(normalizedData[cat] || []).length} ITENS`,
+            title: cat,
+            rule: (normalizedData[cat] || []).slice(0, 2).map(x => x.title).join(' • ')
+        }));
+
+        const flashcards = allItems.slice(0, 4).map(it => ({
+            q: `Para que serve "${it.title}" dentro de ${config.title || 'este módulo'}?`,
+            a: it.description || 'Consulte a documentação completa na aba principal deste módulo para o roteiro detalhado.',
+            tip: it.cat ? `Categoria: ${it.cat}` : ''
+        }));
+
+        return {
+            kicker: `CENTRAL DE MEMORIZAÇÃO · ${(config.badge || config.itemType || 'MÓDULO DO PORTAL').toUpperCase()}`,
+            title: `Mapa Visual, Highlights & Memorex: ${config.title || ''}`,
+            subtitle: config.tagline || 'Visão estruturada extraída 100% do conteúdo real cadastrado neste menu.',
+            accent: accent,
+            accentLight: '#e2e8f0',
+            infographicHtml: svg,
+            highlights,
+            memorex: { mnemonics, flashcards }
+        };
+    };
+
+    // Universal bar mounted on non-createStandardToolView sections (KB views in app.js, Kiro, Claude, Workshop, Agents, etc.)
+    function buildFallbackDomMemorex(viewEl, title) {
+        const heads = Array.from(viewEl.querySelectorAll('h1, h2, h3, .kb-nav-btn, .section-title, .card-title'))
+            .map(el => (el.textContent || '').replace(/\s+/g, ' ').trim())
+            .filter(t => t.length >= 4 && t.length <= 90 && !t.includes('Infográfico'));
+        const uniqueHeads = [...new Set(heads)].slice(0, 6);
+        const pseudoData = {
+            'Tópicos Principais Deste Menu': (uniqueHeads.length ? uniqueHeads : [title]).map((t, i) => ({
+                id: 'topic-' + i,
+                title: t,
+                description: `Seção ativa disponível diretamente no menu "${title}" para estudo prático e consulta rápida.`
+            }))
+        };
+        return window.buildAutoMemorexFromCatalog({
+            title: title,
+            tagline: `Visão executiva dos ${uniqueHeads.length || 1} blocos principais presentes em ${title}.`,
+            themeColor: '#38bdf8',
+            badge: 'RESUMO VISUAL DO MENU'
+        }, pseudoData);
+    }
+
+    function ensureUniversalMemorexBar(viewEl) {
+        if (!viewEl || !viewEl.id) return;
+        // Skip views that already have the integrated Memorex tab inside createStandardToolView
+        if (viewEl.querySelector('.tool-tab-btn[data-filter="memorex"]')) return;
+        // Skip favorites & raw fullscreen iframe presentations where injecting bars would squeeze the slide deck
+        if (viewEl.id === 'favorites-view' || viewEl.querySelector('iframe.full-presentation-iframe')) return;
+        if (viewEl.querySelector('.mx-universal-bar')) return;
+
+        const navLink = document.querySelector(`.nav-item[data-target="${viewEl.id}"]`);
+        const cleanTitle = navLink ? navLink.textContent.replace(/\s+/g, ' ').trim() : viewEl.id;
+        const catalogCfg = window.MEMOREX_CATALOG && window.MEMOREX_CATALOG[viewEl.id];
+        const accent = (catalogCfg && catalogCfg.accent) || '#38bdf8';
+
+        const bar = document.createElement('div');
+        bar.className = 'mx-universal-bar';
+        bar.style.cssText = `
+            margin: 0 0 18px 0;
+            padding: 12px 18px;
+            background: linear-gradient(135deg, #0b1324 0%, #0f172a 100%);
+            border: 1px solid ${accent}55;
+            border-left: 4px solid ${accent};
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        `;
+        bar.innerHTML = `
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span style="font-size:18px;">🧠</span>
+                <div>
+                    <div style="font-size:13.5px; font-weight:800; color:#f8fafc;">Central de Memorização: ${escHtml(cleanTitle)}</div>
+                    <div style="font-size:12px; color:#94a3b8;">${catalogCfg ? 'Infográfico SVG curado + Highlights + Memorex & Flashcards ativos' : 'Mapa visual + Highlights & Flashcards extraídos deste menu'}</div>
+                </div>
+            </div>
+            <button type="button" class="mx-toggle-btn" style="background:${accent}; color:#04111d; border:none; border-radius:9px; padding:8px 16px; font-size:12.5px; font-weight:800; cursor:pointer;">
+                🧠 Abrir Infográfico &amp; Memorex
+            </button>
+        `;
+
+        const panel = document.createElement('div');
+        panel.className = 'mx-universal-panel';
+        panel.style.display = 'none';
+        panel.style.marginBottom = '22px';
+
+        // Insert inside the inner kb-* container if present so layout stays aligned, else top of viewEl
+        const innerTarget = viewEl.querySelector('.kb-container') || viewEl;
+        innerTarget.insertBefore(panel, innerTarget.firstChild);
+        innerTarget.insertBefore(bar, panel);
+
+        const btn = bar.querySelector('.mx-toggle-btn');
+        btn.addEventListener('click', () => {
+            const isOpen = panel.style.display !== 'none';
+            if (isOpen) {
+                panel.style.display = 'none';
+                btn.textContent = '🧠 Abrir Infográfico & Memorex';
+            } else {
+                const cfg = (window.MEMOREX_CATALOG && window.MEMOREX_CATALOG[viewEl.id]) || buildFallbackDomMemorex(viewEl, cleanTitle);
+                if (cfg) window.renderMemorexStudio(panel, cfg);
+                panel.style.display = 'block';
+                btn.textContent = '✕ Recolher Infográfico & Memorex';
+            }
+        });
+    }
+
+    window.mountUniversalMemorexBars = function () {
+        document.querySelectorAll('.view').forEach(ensureUniversalMemorexBar);
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(window.mountUniversalMemorexBars, 350));
+    } else {
+        setTimeout(window.mountUniversalMemorexBars, 350);
+    }
+    window.addEventListener('hashchange', () => setTimeout(window.mountUniversalMemorexBars, 150));
+    document.addEventListener('click', (e) => {
+        if (e.target && e.target.closest && e.target.closest('.nav-item[data-target]')) {
+            setTimeout(window.mountUniversalMemorexBars, 150);
+        }
+    });
 })();

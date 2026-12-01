@@ -164,6 +164,22 @@ window.createStandardToolView = function(config) {
     const themeColor = config.themeColor || '#0284c7';
     const themeGradient = config.themeGradient || 'linear-gradient(135deg, #092c4c 0%, #0f172a 60%, #1e1b4b 100%)';
 
+    // Resolve Memorex config automatically: explicit -> curated catalog -> zero-hallucination auto-builder
+    const resolvedMemorex = config.memorex
+        || (window.MEMOREX_CATALOG && window.MEMOREX_CATALOG[config.containerId])
+        || (window.buildAutoMemorexFromCatalog && window.buildAutoMemorexFromCatalog(config, normalizedData))
+        || null;
+
+    const effectiveTabs = Array.isArray(config.tabs) ? [...config.tabs] : [];
+    if (resolvedMemorex && !effectiveTabs.some(t => t.id === 'memorex')) {
+        const memTab = { id: 'memorex', label: '🧠 Infográfico & Memorex' };
+        if (effectiveTabs.length > 0) {
+            effectiveTabs.splice(1, 0, memTab);
+        } else {
+            effectiveTabs.push({ id: 'all', label: '🌟 Catálogo Completo' }, memTab);
+        }
+    }
+
     // Hero Header Component
     const hero = document.createElement('div');
     hero.className = 'tool-hero';
@@ -184,8 +200,8 @@ window.createStandardToolView = function(config) {
     }
 
     let tabsHtml = '';
-    if (config.tabs && Array.isArray(config.tabs)) {
-        config.tabs.forEach((t, idx) => {
+    if (effectiveTabs.length > 0) {
+        effectiveTabs.forEach((t, idx) => {
             const activeClass = idx === 0 ? 'active' : '';
             const activeStyle = idx === 0 ? `background:${themeColor}; border-color:${themeColor}; color:#fff;` : '';
             tabsHtml += `<button class="tool-tab-btn ${activeClass}" data-filter="${t.id}" style="${activeStyle}">${t.label}</button>`;
@@ -243,7 +259,7 @@ window.createStandardToolView = function(config) {
     categoriesContainer.id = `${config.containerId}-categories-list`;
     sidebar.appendChild(categoriesContainer);
 
-    let activeFilter = config.tabs && config.tabs[0] ? config.tabs[0].id : 'all';
+    let activeFilter = effectiveTabs[0] ? effectiveTabs[0].id : 'all';
     let searchQuery = '';
     let firstSelectableBtn = null;
 
@@ -515,10 +531,10 @@ window.createStandardToolView = function(config) {
             btn.style.color = '#fff';
             activeFilter = btn.getAttribute('data-filter');
 
-            if (activeFilter === 'memorex' && config.memorex && window.renderMemorexStudio) {
+            if (activeFilter === 'memorex' && resolvedMemorex && window.renderMemorexStudio) {
                 sidebar.style.display = 'none';
                 document.querySelectorAll(`#${config.containerId} .kb-nav-btn`).forEach(b => b.classList.remove('active'));
-                window.renderMemorexStudio(contentArea, config.memorex);
+                window.renderMemorexStudio(contentArea, resolvedMemorex);
             } else if (activeFilter === 'cheatsheet' && config.cheatsheetHtml) {
                 sidebar.style.display = '';
                 document.querySelectorAll(`#${config.containerId} .kb-nav-btn`).forEach(b => b.classList.remove('active'));
@@ -542,9 +558,9 @@ window.createStandardToolView = function(config) {
 
     renderSidebar();
 
-    if (activeFilter === 'memorex' && config.memorex && window.renderMemorexStudio) {
+    if (activeFilter === 'memorex' && resolvedMemorex && window.renderMemorexStudio) {
         sidebar.style.display = 'none';
-        window.renderMemorexStudio(contentArea, config.memorex);
+        window.renderMemorexStudio(contentArea, resolvedMemorex);
     } else if (firstSelectableBtn) {
         firstSelectableBtn.btn.click();
     }
