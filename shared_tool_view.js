@@ -255,7 +255,7 @@ window.createStandardToolView = function(config) {
         const categories = Object.keys(normalizedData);
 
         categories.forEach(category => {
-            if (activeFilter !== 'all' && activeFilter !== 'cheatsheet') {
+            if (activeFilter !== 'all' && activeFilter !== 'cheatsheet' && activeFilter !== 'memorex') {
                 if (category.toLowerCase() !== activeFilter.toLowerCase() && !category.toLowerCase().includes(activeFilter.toLowerCase())) {
                     return;
                 }
@@ -515,10 +515,16 @@ window.createStandardToolView = function(config) {
             btn.style.color = '#fff';
             activeFilter = btn.getAttribute('data-filter');
 
-            if (activeFilter === 'cheatsheet' && config.cheatsheetHtml) {
+            if (activeFilter === 'memorex' && config.memorex && window.renderMemorexStudio) {
+                sidebar.style.display = 'none';
+                document.querySelectorAll(`#${config.containerId} .kb-nav-btn`).forEach(b => b.classList.remove('active'));
+                window.renderMemorexStudio(contentArea, config.memorex);
+            } else if (activeFilter === 'cheatsheet' && config.cheatsheetHtml) {
+                sidebar.style.display = '';
                 document.querySelectorAll(`#${config.containerId} .kb-nav-btn`).forEach(b => b.classList.remove('active'));
                 contentArea.innerHTML = config.cheatsheetHtml;
             } else {
+                sidebar.style.display = '';
                 renderSidebar();
                 if (firstSelectableBtn) {
                     firstSelectableBtn.btn.click();
@@ -536,7 +542,10 @@ window.createStandardToolView = function(config) {
 
     renderSidebar();
 
-    if (firstSelectableBtn) {
+    if (activeFilter === 'memorex' && config.memorex && window.renderMemorexStudio) {
+        sidebar.style.display = 'none';
+        window.renderMemorexStudio(contentArea, config.memorex);
+    } else if (firstSelectableBtn) {
         firstSelectableBtn.btn.click();
     }
 };
