@@ -1672,5 +1672,91 @@ window.MEMOREX_CATALOG = {
         }
       ]
     }
+  },
+  "oraculo-specialist-view": {
+    "kicker": "ORÁCULO SPECIALIST (BOARD MIRO · 677 FRAMES) · MEMOREX",
+    "title": "Oráculo Specialist — Da Descoberta de Produto à Escala & Métricas",
+    "subtitle": "Os 4 macro-blocos extraídos dos 677 frames (13.648 registros) do board Miro: Discovery/DT, Lean Inception/PBB, WSJF/OKRs/SAFe e North Star/DORA.",
+    "accent": "#0d9488",
+    "accentLight": "#5eead4",
+    "infographicHtml": "<svg viewBox=\"0 0 1074 236\" style=\"width:100%; max-width:1074px; height:auto; display:block; margin:0 auto;\"><defs><marker id=\"mx-arr-spec\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0d9488\" /></marker></defs><rect x=\"24\" y=\"20\" width=\"234\" height=\"160\" rx=\"14\" fill=\"#0f172a\" stroke=\"#0d9488\" stroke-opacity=\"0.7\" stroke-width=\"1.6\" /><rect x=\"38\" y=\"34\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#0d9488\" fill-opacity=\"0.22\" /><text x=\"141\" y=\"49\" fill=\"#5eead4\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">BLOCO 1 · DISCOVERY</text><text x=\"141\" y=\"82\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Problema &amp; Empatia</text><text x=\"141\" y=\"108\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Discovery + JTBD + Mom Test</text><text x=\"141\" y=\"128\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Design Thinking &amp; Sprint 5d</text><text x=\"141\" y=\"158\" fill=\"#2dd4bf\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Projetos do Zero &amp; Riscos</text><line x1=\"260\" y1=\"100\" x2=\"284\" y2=\"100\" stroke=\"#0d9488\" stroke-width=\"2\" marker-end=\"url(#mx-arr-spec)\" /><rect x=\"288\" y=\"20\" width=\"234\" height=\"160\" rx=\"14\" fill=\"#0f172a\" stroke=\"#3b82f6\" stroke-opacity=\"0.7\" stroke-width=\"1.6\" /><rect x=\"302\" y=\"34\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#3b82f6\" fill-opacity=\"0.2\" /><text x=\"405\" y=\"49\" fill=\"#93c5fd\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">BLOCO 2 · MVP &amp; BACKLOG</text><text x=\"405\" y=\"82\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Lean Inception &amp; PBB</text><text x=\"405\" y=\"108\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Visão, É/Não É, MVP Canvas</text><text x=\"405\" y=\"128\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Story Map, INVEST &amp; BDD</text><text x=\"405\" y=\"158\" fill=\"#60a5fa\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">DoR/DoD · Jira &amp; Azure</text><line x1=\"524\" y1=\"100\" x2=\"548\" y2=\"100\" stroke=\"#0d9488\" stroke-width=\"2\" marker-end=\"url(#mx-arr-spec)\" /><rect x=\"552\" y=\"20\" width=\"234\" height=\"160\" rx=\"14\" fill=\"#0f172a\" stroke=\"#8b5cf6\" stroke-opacity=\"0.7\" stroke-width=\"1.6\" /><rect x=\"566\" y=\"34\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#8b5cf6\" fill-opacity=\"0.2\" /><text x=\"669\" y=\"49\" fill=\"#c4b5fd\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">BLOCO 3 · ESCALA</text><text x=\"669\" y=\"82\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">WSJF, OKRs &amp; SAFe</text><text x=\"669\" y=\"108\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">WSJF + Diagrama de Stacey</text><text x=\"669\" y=\"128\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">PI Planning &amp; SAFe + Kanban</text><text x=\"669\" y=\"158\" fill=\"#a78bfa\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Planning p/ Executivos</text><line x1=\"788\" y1=\"100\" x2=\"812\" y2=\"100\" stroke=\"#0d9488\" stroke-width=\"2\" marker-end=\"url(#mx-arr-spec)\" /><rect x=\"816\" y=\"20\" width=\"234\" height=\"160\" rx=\"14\" fill=\"#0f172a\" stroke=\"#f59e0b\" stroke-opacity=\"0.7\" stroke-width=\"1.6\" /><rect x=\"830\" y=\"34\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#f59e0b\" fill-opacity=\"0.2\" /><text x=\"933\" y=\"49\" fill=\"#fcd34d\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">BLOCO 4 · MÉTRICAS</text><text x=\"933\" y=\"82\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Valor, North Star &amp; DORA</text><text x=\"933\" y=\"108\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Árvore de Métricas + NSM</text><text x=\"933\" y=\"128\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Amplitude, MRR &amp; DORA</text><text x=\"933\" y=\"158\" fill=\"#fbbf24\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">10 Livros &amp; 63 Links</text><rect x=\"24\" y=\"194\" width=\"1026\" height=\"28\" rx=\"8\" fill=\"#0b1324\" stroke=\"#1e293b\" /><text x=\"537\" y=\"212\" fill=\"#e2e8f0\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\">TRÍADE DE OURO DO SPECIALIST:  1. Design Thinking (Problema) → 2. Lean Inception (MVP) → 3. PBB + Story Map (Backlog)!</text></svg>",
+    "highlights": [
+      {
+        "tag": "TRÍADE DE PRODUTO",
+        "title": "Design Thinking → Lean Inception → PBB",
+        "summary": "Sequência prática documentada no board: 1) Design Thinking para entender o problema, 2) Lean Inception para alinhar o MVP, 3) PBB + User Story Mapping para refinar o backlog.",
+        "proof": "Trilhas 03, 04 & 05"
+      },
+      {
+        "tag": "DISCOVERY REAL",
+        "title": "Discovery NÃO É um Monte de Buzzwords",
+        "summary": "Combina Jobs to be Done (JTBD), Teste da Mãe (entrevistas sem viés) e 3 Etapas do Discovery antes de escrever 1 linha de código.",
+        "proof": "Trilha 02 · Discovery & JTBD"
+      },
+      {
+        "tag": "PRIORIZAÇÃO ECONÔMICA",
+        "title": "WSJF + OKRs + Diagrama de Stacey",
+        "summary": "Priorize épicos e projetos por Custo do Atraso ÷ Duração (WSJF) e conecte entregas a OKRs reais em vez de listas de funcionalidades.",
+        "proof": "Trilha 07 · Priorização & OKRs"
+      },
+      {
+        "tag": "AGILIDADE EM ESCALA",
+        "title": "SAFe + Kanban + Cadências de Estratégia e Entrega",
+        "summary": "Combina o alinhamento estruturado do SAFe (especialmente PI Planning) com a adaptabilidade de fluxo puxado do Kanban e Planning Poker para executivos.",
+        "proof": "Trilha 08 · Escala & Cadências"
+      },
+      {
+        "tag": "MÉTRICAS DE VALOR",
+        "title": "Árvore de Métricas, North Star Metric & DORA",
+        "summary": "Une métricas de produto (North Star, Amplitude, MRR/SaaS) com métricas de engenharia (DORA) e saúde organizacional.",
+        "proof": "Trilha 09 · Métricas & DORA"
+      }
+    ],
+    "memorex": {
+      "mnemonics": [
+        {
+          "code": "DT → LI → PBB",
+          "title": "Sequência de Ouro de Produto",
+          "rule": "1) Design Thinking (Entender Problema) → 2) Lean Inception (Alinhar MVP) → 3) PBB + Story Map (Fatiar Backlog)."
+        },
+        {
+          "code": "WSJF = CoD ÷ JOB",
+          "title": "Priorização Econômica",
+          "rule": "Weighted Shortest Job First = (Valor de Negócio + Criticidade de Tempo + Redução de Risco) ÷ Tamanho/Duração."
+        },
+        {
+          "code": "JTBD + MOM TEST",
+          "title": "Entrevista sem Alucinação",
+          "rule": "Foque no trabalho que o usuário tenta realizar e em fatos passados — nunca pergunte 'você usaria essa ideia?'."
+        },
+        {
+          "code": "NSM + DORA",
+          "title": "Valor × Engenharia",
+          "rule": "North Star Metric mede valor entregue ao cliente; DORA mede velocidade e estabilidade da entrega técnica."
+        }
+      ],
+      "flashcards": [
+        {
+          "q": "Qual a sequência exata recomendada no Oráculo Specialist para combinar Design Thinking, Lean Inception e PBB?",
+          "a": "1º Design Thinking (entender o problema/necessidade real), 2º Lean Inception (alinhar pessoas e definir o MVP no MVP Canvas), 3º PBB / User Story Mapping (refinar e fatiar o MVP em backlog acionável).",
+          "tip": "Ver Trilhas 03, 04 e 05."
+        },
+        {
+          "q": "Por que o board alerta sobre o que NÃO é Product Discovery?",
+          "a": "Discovery não é um festival de frameworks ou buzzwords; seu objetivo real é reduzir risco de construir o produto errado validando problemas e hipóteses com usuários (JTBD + Teste da Mãe).",
+          "tip": "Ver Trilha 02."
+        },
+        {
+          "q": "Como funciona a combinação SAFe + Kanban destacada na Trilha 08?",
+          "a": "Usa a estrutura de alinhamento e PI Planning do SAFe nas cadências de estratégia e combina com fluxo puxado, limites de WIP e entregas curtas do Kanban no nível dos times.",
+          "tip": "Ver Trilha 08 (Cadências de Estratégia e Entrega)."
+        },
+        {
+          "q": "O que reúne a Trilha 09 de Métricas do Oráculo Specialist?",
+          "a": "Valor para o Cliente & Árvore de Métricas, North Star Metric, dashboards de produto (Amplitude, MRR/Baremetrics), Métricas DORA de engenharia e métricas de cultura organizacional.",
+          "tip": "Ver Trilhas 09 e 10."
+        }
+      ]
+    }
   }
 };

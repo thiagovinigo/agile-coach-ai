@@ -564,7 +564,7 @@
             'mcp-plugins-view': '#0284c7', 'templates-view': '#0078d4',
             'referencias-view': '#3b82f6', 'workshop-view': '#0078d4',
             'facilitador-dinamicas-view': '#f97316', 'tecnicas-facilitacao-view': '#8b5cf6',
-            'oraculo-practitioner-view': '#7c3aed'
+            'oraculo-practitioner-view': '#7c3aed', 'oraculo-specialist-view': '#0d9488'
         };
         const defaultAccent = viewColors[viewId] || '#0ea5e9';
         const cfg = (partId && window.MEMOREX_SUBTOPICS[partId]) || buildAutoSubtopicFromDom(targetEl, title, defaultAccent);
