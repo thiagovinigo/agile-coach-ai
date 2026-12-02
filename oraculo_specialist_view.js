@@ -55,6 +55,7 @@ function initOraculoSpecialistView() {
         ],
         tabs: [
             { id: 'all', label: '🧩 Quadros Miro (10)' },
+            { id: 'recortes', label: '🖼️ Recortes Miro (14)' },
             { id: 'anexos', label: '📎 Anexos Locais (6)' },
             { id: 'memorex', label: '🧠 Infográfico & Memorex' },
             { id: '1. Projetos', label: '⚡ Lean Inception & Discovery (4)' },
@@ -64,6 +65,12 @@ function initOraculoSpecialistView() {
             { id: 'cheatsheet', label: '⚡ Mapa & Downloads' }
         ],
         customTabs: {
+            recortes: {
+                fullWidth: true,
+                render: (area) => {
+                    area.innerHTML = window.renderOraculoRecortesTab ? window.renderOraculoRecortesTab('specialist', '#0d9488') : '';
+                }
+            },
             anexos: {
                 fullWidth: true,
                 render: (area) => {

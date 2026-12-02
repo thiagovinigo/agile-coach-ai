@@ -56,6 +56,7 @@ function initOraculoPractitionerView() {
         ],
         tabs: [
             { id: 'all', label: '🧩 Quadros Miro (12)' },
+            { id: 'recortes', label: '🖼️ Recortes Miro (14)' },
             { id: 'anexos', label: '📎 Anexos Locais (54)' },
             { id: 'memorex', label: '🧠 Infográfico & Memorex' },
             { id: '1. Acordos', label: '🤝 Acordos & Base (3)' },
@@ -65,6 +66,12 @@ function initOraculoPractitionerView() {
             { id: 'cheatsheet', label: '⚡ Mapa & Downloads' }
         ],
         customTabs: {
+            recortes: {
+                fullWidth: true,
+                render: (area) => {
+                    area.innerHTML = window.renderOraculoRecortesTab ? window.renderOraculoRecortesTab('practitioner', '#7c3aed') : '';
+                }
+            },
             anexos: {
                 fullWidth: true,
                 render: (area) => {

@@ -147,6 +147,152 @@
                 border-radius: 10px; padding: 20px; max-height: 560px; overflow-y: auto;
                 font-size: 0.9rem; line-height: 1.65; color: #334155;
             }
+            .mc-gallery-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+                gap: 18px;
+            }
+            .mc-crop-card {
+                background: #fff;
+                border: 1.5px solid #cbd5e1;
+                border-radius: 14px;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+                transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+            }
+            .mc-crop-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 12px 26px rgba(15,23,42,0.12);
+                border-color: #94a3b8;
+            }
+            .mc-crop-thumb-wrap {
+                position: relative;
+                aspect-ratio: 16 / 10;
+                background: #0f172a;
+                overflow: hidden;
+                cursor: zoom-in;
+            }
+            .mc-crop-thumb {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                transition: transform 0.25s ease;
+            }
+            .mc-crop-card:hover .mc-crop-thumb { transform: scale(1.04); }
+            .mc-crop-badge {
+                position: absolute;
+                top: 10px;
+                left: 10px;
+                background: rgba(15,23,42,0.82);
+                color: #f8fafc;
+                font-size: 0.72rem;
+                font-weight: 800;
+                padding: 3px 9px;
+                border-radius: 999px;
+                backdrop-filter: blur(4px);
+            }
+            .mc-crop-num {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                background: rgba(255,255,255,0.92);
+                color: #0f172a;
+                font-size: 0.72rem;
+                font-weight: 800;
+                padding: 3px 8px;
+                border-radius: 999px;
+            }
+            .mc-crop-body {
+                padding: 14px 16px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                flex: 1;
+                gap: 12px;
+            }
+            .mc-lightbox-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 99999;
+                background: rgba(2, 6, 23, 0.92);
+                backdrop-filter: blur(6px);
+                display: flex;
+                flex-direction: column;
+                padding: 18px 22px;
+                box-sizing: border-box;
+                color: #f8fafc;
+                font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            }
+            .mc-lightbox-topbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                flex-wrap: wrap;
+                padding-bottom: 12px;
+                border-bottom: 1px solid rgba(148,163,184,0.22);
+            }
+            .mc-lightbox-stage {
+                flex: 1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: auto;
+                padding: 16px 0;
+                position: relative;
+            }
+            .mc-lightbox-img {
+                max-width: 96%;
+                max-height: 76vh;
+                border-radius: 10px;
+                box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+                background: #fff;
+                cursor: zoom-in;
+                transition: transform 0.2s ease;
+            }
+            .mc-lightbox-img.zoomed {
+                max-width: none;
+                max-height: none;
+                cursor: zoom-out;
+            }
+            .mc-lightbox-btn {
+                background: #1e293b;
+                color: #f8fafc;
+                border: 1px solid #475569;
+                padding: 7px 13px;
+                border-radius: 8px;
+                font-size: 0.82rem;
+                font-weight: 700;
+                cursor: pointer;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+            }
+            .mc-lightbox-btn:hover { background: #334155; }
+            .mc-filter-bar {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-bottom: 18px;
+            }
+            .mc-filter-pill {
+                background: #f1f5f9;
+                color: #334155;
+                border: 1px solid #cbd5e1;
+                padding: 6px 13px;
+                border-radius: 999px;
+                font-size: 0.8rem;
+                font-weight: 700;
+                cursor: pointer;
+            }
+            .mc-filter-pill.active {
+                color: #fff;
+                border-color: transparent;
+            }
         `;
         document.head.appendChild(st);
     }
@@ -322,5 +468,165 @@
 
         html += '</div>';
         return html;
+    };
+
+    let _lbState = { key: null, index: 0, zoomed: false };
+
+    function _renderLightboxContent() {
+        const list = (window.ORACULO_RECORTES && window.ORACULO_RECORTES[_lbState.key]) || [];
+        const item = list[_lbState.index];
+        const modal = document.getElementById('mc-miro-lightbox');
+        if (!modal || !item) return;
+
+        const safeUrl = encodeURI(item.path);
+        const fileName = item.path.split('/').pop();
+        const counter = `${_lbState.index + 1} / ${list.length}`;
+
+        modal.innerHTML = `
+            <div class="mc-lightbox-topbar">
+                <div>
+                    <div style="font-size:1.05rem; font-weight:800; color:#f8fafc;">🖼️ ${item.title} <span style="font-weight:600; color:#94a3b8; font-size:0.86rem;">(${counter})</span></div>
+                    <div style="font-size:0.84rem; color:#cbd5e1; margin-top:2px;">${item.category} — ${item.desc}</div>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                    <button type="button" class="mc-lightbox-btn" onclick="stepMiroLightbox(-1)">◀ Anterior</button>
+                    <button type="button" class="mc-lightbox-btn" onclick="stepMiroLightbox(1)">Próximo ▶</button>
+                    <button type="button" class="mc-lightbox-btn" onclick="toggleMiroLightboxZoom()">${_lbState.zoomed ? '🔎 Ajustar à Tela' : '🔍 Zoom 1:1'}</button>
+                    <a href="${safeUrl}" target="_blank" class="mc-lightbox-btn" style="background:#0284c7; border-color:#0284c7;">↗ Nova Aba</a>
+                    <a href="${safeUrl}" download="${fileName}" class="mc-lightbox-btn" style="background:#10b981; border-color:#10b981;">⬇️ Baixar PNG</a>
+                    <button type="button" class="mc-lightbox-btn" onclick="closeMiroLightbox()" style="background:#ef4444; border-color:#ef4444;">✖ Fechar</button>
+                </div>
+            </div>
+            <div class="mc-lightbox-stage" onclick="if(event.target===this) closeMiroLightbox()">
+                <img src="${safeUrl}" alt="${item.title.replace(/"/g, '&quot;')}" class="mc-lightbox-img ${_lbState.zoomed ? 'zoomed' : ''}" onclick="toggleMiroLightboxZoom()" />
+            </div>
+            <div style="text-align:center; font-size:0.78rem; color:#94a3b8; padding-top:4px;">
+                Dica: clique na imagem para alternar Zoom 1:1 · use as setas ⬅️ ➡️ para navegar · pressione ESC para fechar
+            </div>
+        `;
+    }
+
+    function _handleLightboxKey(e) {
+        if (!document.getElementById('mc-miro-lightbox')) return;
+        if (e.key === 'Escape') window.closeMiroLightbox();
+        else if (e.key === 'ArrowLeft') window.stepMiroLightbox(-1);
+        else if (e.key === 'ArrowRight') window.stepMiroLightbox(1);
+    }
+
+    window.openMiroLightbox = function (key, index) {
+        injectMiroStyles();
+        const list = (window.ORACULO_RECORTES && window.ORACULO_RECORTES[key]) || [];
+        if (!list.length) return;
+        _lbState = { key, index: Math.max(0, Math.min(index, list.length - 1)), zoomed: false };
+        let modal = document.getElementById('mc-miro-lightbox');
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = 'mc-miro-lightbox';
+            modal.className = 'mc-lightbox-overlay';
+            document.body.appendChild(modal);
+            document.addEventListener('keydown', _handleLightboxKey);
+        }
+        _renderLightboxContent();
+    };
+
+    window.stepMiroLightbox = function (delta) {
+        const list = (window.ORACULO_RECORTES && window.ORACULO_RECORTES[_lbState.key]) || [];
+        if (!list.length) return;
+        _lbState.index = (_lbState.index + delta + list.length) % list.length;
+        _lbState.zoomed = false;
+        _renderLightboxContent();
+    };
+
+    window.toggleMiroLightboxZoom = function () {
+        _lbState.zoomed = !_lbState.zoomed;
+        _renderLightboxContent();
+    };
+
+    window.closeMiroLightbox = function () {
+        const modal = document.getElementById('mc-miro-lightbox');
+        if (modal) modal.remove();
+        document.removeEventListener('keydown', _handleLightboxKey);
+    };
+
+    window.filterOraculoRecortes = function (gridId, cat, btn, accent) {
+        const grid = document.getElementById(gridId);
+        if (!grid) return;
+        const bar = btn && btn.parentElement;
+        if (bar) {
+            bar.querySelectorAll('.mc-filter-pill').forEach(p => {
+                p.classList.remove('active');
+                p.style.background = '#f1f5f9';
+                p.style.color = '#334155';
+            });
+            btn.classList.add('active');
+            btn.style.background = accent || '#7c3aed';
+            btn.style.color = '#fff';
+        }
+        grid.querySelectorAll('.mc-crop-card').forEach(card => {
+            const c = card.getAttribute('data-cat');
+            card.style.display = (cat === 'ALL' || c === cat) ? 'flex' : 'none';
+        });
+    };
+
+    window.renderOraculoRecortesTab = function (key, accent) {
+        injectMiroStyles();
+        const items = (window.ORACULO_RECORTES && window.ORACULO_RECORTES[key]) || [];
+        if (!items.length) return '<div style="padding:30px; color:#64748b;">Nenhum recorte visual disponível.</div>';
+
+        const color = accent || '#7c3aed';
+        const gridId = 'mc-recortes-grid-' + key;
+        const cats = Array.from(new Set(items.map(i => i.category)));
+
+        const filterPills = `
+            <div class="mc-filter-bar">
+                <button type="button" class="mc-filter-pill active" style="background:${color}; color:#fff;" onclick="filterOraculoRecortes('${gridId}', 'ALL', this, '${color}')">Todos (${items.length})</button>
+                ${cats.map(cat => {
+                    const count = items.filter(i => i.category === cat).length;
+                    const safeCat = cat.replace(/'/g, "\\'");
+                    return `<button type="button" class="mc-filter-pill" onclick="filterOraculoRecortes('${gridId}', '${safeCat}', this, '${color}')">${cat} (${count})</button>`;
+                }).join('')}
+            </div>
+        `;
+
+        const cards = items.map((item, idx) => {
+            const safeUrl = encodeURI(item.path);
+            const fileName = item.path.split('/').pop();
+            const num = String(idx + 1).padStart(2, '0');
+            return `
+                <div class="mc-crop-card" data-cat="${item.category.replace(/"/g, '&quot;')}">
+                    <div class="mc-crop-thumb-wrap" onclick="openMiroLightbox('${key}', ${idx})" title="Clique para ampliar em tela cheia">
+                        <img class="mc-crop-thumb" src="${safeUrl}" alt="${item.title.replace(/"/g, '&quot;')}" loading="lazy" />
+                        <span class="mc-crop-badge">${item.category}</span>
+                        <span class="mc-crop-num">#${num}</span>
+                    </div>
+                    <div class="mc-crop-body">
+                        <div>
+                            <div style="font-weight:800; color:#0f172a; font-size:0.96rem; line-height:1.35; margin-bottom:6px;">${item.title}</div>
+                            <div style="font-size:0.83rem; color:#475569; line-height:1.45;">${item.desc}</div>
+                        </div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button type="button" onclick="openMiroLightbox('${key}', ${idx})" style="flex:1; background:${color}; color:#fff; border:none; padding:8px 11px; border-radius:7px; font-size:0.8rem; font-weight:700; cursor:pointer;">🔍 Ampliar</button>
+                            <a href="${safeUrl}" download="${fileName}" style="flex:1; text-align:center; background:#0f172a; color:#fff; padding:8px 11px; border-radius:7px; text-decoration:none; font-size:0.8rem; font-weight:700;">⬇️ Baixar PNG</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        return `
+            <div style="padding:16px 24px 40px; background:#fff; border-radius:12px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; border-bottom:2px solid #e2e8f0; padding-bottom:14px; margin-bottom:18px;">
+                    <div>
+                        <h2 style="margin:0 0 4px; color:#0f172a;">🖼️ Galeria de Recortes Originais do Miro (${items.length} capturas em alta resolução)</h2>
+                        <p style="margin:0; color:#64748b; font-size:0.94rem;">Capturas fiéis dos quadros diretamente do board original — clique em qualquer imagem para abrir o Lightbox com Zoom 1:1 e navegação por teclado.</p>
+                    </div>
+                    <span style="background:${color}18; color:${color}; border:1px solid ${color}55; padding:6px 14px; border-radius:999px; font-size:0.82rem; font-weight:800;">📸 PNG Original · Hospedado Localmente</span>
+                </div>
+                ${filterPills}
+                <div id="${gridId}" class="mc-gallery-grid">
+                    ${cards}
+                </div>
+            </div>
+        `;
     };
 })();
