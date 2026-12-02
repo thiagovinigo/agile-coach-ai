@@ -233,6 +233,9 @@ window.onerror = function(msg, url, line, col, error) {
 
                 <div class="nav-group">
                     <div class="nav-group-title">Base de Conhecimento</div>
+                    <a href="#oraculo-practitioner" class="nav-item" data-target="oraculo-practitioner-view" style="color: #a855f7; font-weight: bold;">
+                        <span class="icon">🔮</span> Oráculo Practitioner (Miro)
+                    </a>
                     <a href="#discovery" class="nav-item" data-target="discovery-view">
                         <span class="icon">🔍</span> Product Discovery
                     </a>
@@ -348,6 +351,7 @@ window.onerror = function(msg, url, line, col, error) {
                 <div id="metricas-view" class="view kb-view"></div>
 
                 <div id="elite-view" class="view kb-view"></div>
+                <div id="oraculo-practitioner-view" class="view kb-view"></div>
 
             </div>
         </main>
@@ -376,33 +380,33 @@ window.onerror = function(msg, url, line, col, error) {
     <script src="discovery-data.js?v=20261030"></script>
     <script src="tfs-data.js?v=20261030"></script>
     <script src="tfs_expert.js?v=20261030"></script>
-    <script src="memorex_catalog.js?v=20261201v2"></script>
+    <script src="memorex_catalog.js?v=20261202v1"></script>
     <script src="memorex_studio.js?v=20261201v4"></script>
-    <script src="memorex_subtopics.js?v=20261201v1"></script>
-    <script src="shared_tool_view.js?v=20261201v3"></script>
-    <script src="kb_modern_views.js?v=20261201v1"></script>
+    <script src="memorex_subtopics.js?v=20261202v1"></script>
+    <script src="shared_tool_view.js?v=20261201v5"></script>
+    <script src="kb_modern_views.js?v=20261201v5"></script>
     <script src="fluxo_ia.js?v=20261030"></script>
-    <script src="kiro_doc.js?v=20261030"></script>
-    <script src="claude_code_doc.js?v=20261030"></script>
+    <script src="kiro_doc.js?v=20261201v5"></script>
+    <script src="claude_code_doc.js?v=20261201v5"></script>
     <script src="labs_doc.js?v=20261030"></script>
     <script src="live_simulator.js?v=20261030"></script>
-    <script src="app.js?v=20261201v2"></script>
+    <script src="app.js?v=20261201v5"></script>
     <script src="superpowers_view.js?v=20261030"></script>
     <script src="gsd_view.js?v=20261030"></script>
     <script src="discovery_view.js?v=20261201v2"></script>
     <script src="agents.js?v=20261109v5"></script>
-    <script src="ecc.js?v=20261030"></script>
-    <script src="templates_view.js?v=20261109v5"></script>
+    <script src="ecc.js?v=20261201v5"></script>
+    <script src="templates_view.js?v=20261201v5"></script>
     <script src="n8n_templates_data.js?v=20261104v5"></script>
     <script src="n8n_templates_view.js?v=20261109v5"></script>
-    <script src="referencias_view.js?v=20261030"></script>
+    <script src="referencias_view.js?v=20261201v5"></script>
     <script src="facilitador_dinamicas_data.js?v=20261030"></script>
-    <script src="facilitador_dinamicas_view.js?v=20261030"></script>
+    <script src="facilitador_dinamicas_view.js?v=20261201v5"></script>
     <script src="tecnicas_facilitacao_data.js?v=20261030"></script>
-    <script src="tecnicas_facilitacao_view.js?v=20261030"></script>
-    <script src="workshop_view.js?v=20261030"></script>
+    <script src="tecnicas_facilitacao_view.js?v=20261201v5"></script>
+    <script src="workshop_view.js?v=20261201v5"></script>
     <script src="estimativas_view.js?v=20261201v2"></script>
-    <script src="mcp_plugins_view.js?v=20261030"></script>
+    <script src="mcp_plugins_view.js?v=20261201v5"></script>
     <script src="favorites_view.js?v=20261030"></script>
     <script src="openwiki-data.js?v=20261030"></script>
     <script src="openwiki_view.js?v=20261030"></script>
@@ -417,15 +421,15 @@ window.onerror = function(msg, url, line, col, error) {
     <script src="agent_skills_data.js?v=20261104v3"></script>
     <script src="agent_skills_view.js?v=20261104v3"></script>
     <script src="ruflo-data.js?v=20261030"></script>
-    <script src="ruflo_view.js?v=20261030"></script>
+    <script src="ruflo_view.js?v=20261201v5"></script>
     <script src="flow-reels-data.js?v=20261030"></script>
-    <script src="flow_reels_view.js?v=20261030"></script>
+    <script src="flow_reels_view.js?v=20261201v5"></script>
     <script src="demos-rag-data.js?v=20261030"></script>
-    <script src="demos_rag_view.js?v=20261030"></script>
+    <script src="demos_rag_view.js?v=20261201v5"></script>
     <script src="demos-cicd-data.js?v=20261030"></script>
-    <script src="demos_cicd_view.js?v=20261030"></script>
+    <script src="demos_cicd_view.js?v=20261201v5"></script>
     <script src="demos-scraping-data.js?v=20261030"></script>
-    <script src="demos_scraping_view.js?v=20261030"></script>
+    <script src="demos_scraping_view.js?v=20261201v5"></script>
     <script src="project-nomad-data.js?v=20261104v2"></script>
     <script src="project_nomad_view.js?v=20261104v2"></script>
     <script src="context7-data.js?v=20261104v3"></script>
@@ -452,6 +456,8 @@ window.onerror = function(msg, url, line, col, error) {
     <script src="slides_3d_view.js?v=20261109v2"></script>
     <script src="claude-trading-skills-data.js?v=20261109v1"></script>
     <script src="claude_trading_skills_view.js?v=20261109v1"></script>
+    <script src="oraculo-practitioner-data.js?v=20261202v1"></script>
+    <script src="oraculo_practitioner_view.js?v=20261202v1"></script>
     <script>
         if (window.initAgentsView) window.initAgentsView();
         if (window.renderEccSkillsView) window.renderEccSkillsView('ecc-skills-view');

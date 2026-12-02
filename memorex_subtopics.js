@@ -556,7 +556,15 @@
             'kb-kanban': '#0ea5e9', 'kb-scrum': '#3b82f6', 'kb-scrumban': '#8b5cf6',
             'kb-po': '#2563eb', 'kb-metricas': '#10b981', 'kb-agil': '#06b6d4',
             'kb-tfs': '#0078d4', 'kb-elite': '#eab308', 'discovery-view': '#0d9488',
-            'estimativas-view': '#f59e0b'
+            'estimativas-view': '#f59e0b', 'kb-arquitetura-ia': '#6366f1',
+            'kiro-doc-view': '#6366f1', 'claude-code-view': '#10b981',
+            'demos-scraping-view': '#f59e0b', 'demos-cicd-view': '#2563eb',
+            'demos-rag-view': '#10b981', 'flow-reels-view': '#ec4899',
+            'ecc-agents-view': '#8b5cf6', 'ruflo-view': '#0284c7',
+            'mcp-plugins-view': '#0284c7', 'templates-view': '#0078d4',
+            'referencias-view': '#3b82f6', 'workshop-view': '#0078d4',
+            'facilitador-dinamicas-view': '#f97316', 'tecnicas-facilitacao-view': '#8b5cf6',
+            'oraculo-practitioner-view': '#7c3aed'
         };
         const defaultAccent = viewColors[viewId] || '#0ea5e9';
         const cfg = (partId && window.MEMOREX_SUBTOPICS[partId]) || buildAutoSubtopicFromDom(targetEl, title, defaultAccent);

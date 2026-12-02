@@ -462,5 +462,49 @@
                 { heading: '🏆 Os 3 Pilares de Um Time de Elite', code: '• Cultura     : Segurança Psicológica (Aristóteles) + Confiança (Lencioni) + Curva de Tuckman\n• Fluxo       : Ataque o Wait Time (75%+ do prazo!), SLA por Classe de Serviço e Right-Sizing\n• Engenharia  : GitFlow limpo (TST→HML→PROD) + DORA Metrics + Health Check periódico' }
             ])
         });
+
+        // 8. ARQUITETURA DE AGENTES (Ecossistema Kiro & IA)
+        window.createStandardToolView({
+            containerId: 'arquitetura-ia-view',
+            kbColorKey: 'kb-arquitetura-ia',
+            cleanKbHeader: true,
+            enablePerItemInfographic: true,
+            title: 'Arquitetura de Agentes — Harness, Specs & Orquestração',
+            badge: 'AI Engineering · PRD · SDD · TDD · Kiro',
+            icon: '🏗️',
+            tagline: 'Harness e ambientes da IA, Engenharia no PRD, Árvore de Documentos (PRD/SDD/TDD), Orquestrador e Kiro Hands-on',
+            description: 'Arquitetura completa de engenharia agêntica no padrão das ferramentas: <strong>Infográfico &amp; Memorex</strong> no topo + <strong>5 módulos aprofundados com simuladores interativos e infográfico SVG individual por item</strong>.',
+            themeColor: '#6366f1',
+            themeGradient: 'linear-gradient(135deg, #1e1b4b 0%, #0f172a 58%, #312e81 100%)',
+            itemType: 'Arquitetura de Agentes',
+            pills: [
+                { text: '🧠 Infográfico & Memorex' },
+                { text: '🛡️ Harness & Sandboxes' },
+                { text: '📄 PRD → SDD → TDD' },
+                { text: '🎮 Simulador do Orquestrador' },
+                { text: '⚡ Kiro Hands-on' }
+            ],
+            tabs: [
+                { id: 'memorex', label: '🧠 Infográfico, Highlights & Memorex' },
+                { id: 'all', label: '🌟 Todos os Módulos (5)' },
+                { id: '1. Engenharia', label: '📐 Harness & Specs (3)' },
+                { id: '2. Simuladores', label: '🎮 Simuladores Interativos (2)' },
+                { id: 'cheatsheet', label: '⚡ Cheatsheet Arquitetura IA' }
+            ],
+            data: buildCategorizedData(doc, {
+                '1. Engenharia, Harness & Documentação': [
+                    { title: 'Harness & Ambientes da IA', icon: '🛡️', parts: [{ id: 's-elite-harness', context: 'Engenharia / AI' }] },
+                    { title: 'Engenharia e IA no PRD', icon: '📝', parts: [{ id: 's-po-ia-dev', context: 'Engenharia / PO' }] },
+                    { title: 'Documentos (PRD, SDD, TDD...)', icon: '📄', parts: [{ id: 's-elite-docs', context: 'Engenharia / Arquitetura' }] }
+                ],
+                '2. Simuladores Interativos (Orquestrador & Kiro)': [
+                    { title: '🎮 Simulador do Orquestrador', icon: '🎮', parts: [{ id: 's-elite-orchestrator', context: 'Engenharia / Arquitetura' }] },
+                    { title: 'Kiro: Simulador Hands-on', icon: '⚡', parts: [{ id: 's-kiro-hub', context: 'Engenharia / PO' }] }
+                ]
+            }),
+            cheatsheetHtml: cheatsheetCard('🏗️ Arquitetura de Agentes — Cheatsheet', 'Separação de responsabilidades entre Harness, Documentos de Verdade e Orquestração.', '#6366f1', [
+                { heading: '🧩 Pilares da Arquitetura Agêntica', code: '• Harness        : Controla ferramentas, permissões, sandboxes e context window.\n• Specs (SSOT)   : PRD (O quê/Por quê) → SDD (Como/Contratos) → TDD (Provas/Testes).\n• Orquestração   : Supervisor divide tarefas → Workers executam isolados → Auditor valida build & testes.\n• Guardrails     : Cost Guards, Human-in-the-Loop em produção e Audit Trails imutáveis.' }
+            ])
+        });
     };
 })();

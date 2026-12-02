@@ -1586,5 +1586,91 @@ window.MEMOREX_CATALOG = {
         }
       ]
     }
+  },
+  "oraculo-practitioner-view": {
+    "kicker": "ORÁCULO PRACTITIONER (BOARD MIRO · 529 FRAMES) · MEMOREX",
+    "title": "Oráculo Practitioner — Os 4 Pilares do Agilista em Campo",
+    "subtitle": "Acervo completo extraído dos 529 frames (15.804 registros) do board Miro: Fundamentos, Backlog/Kanban, Métricas/Assessment e Pessoas/M3.0.",
+    "accent": "#7c3aed",
+    "accentLight": "#c4b5fd",
+    "infographicHtml": "<svg viewBox=\"0 0 1074 236\" style=\"width:100%; max-width:1074px; height:auto; display:block; margin:0 auto;\"><defs><marker id=\"mx-arr-orac\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#7c3aed\" /></marker></defs><rect x=\"24\" y=\"20\" width=\"234\" height=\"160\" rx=\"14\" fill=\"#0f172a\" stroke=\"#7c3aed\" stroke-opacity=\"0.7\" stroke-width=\"1.6\" /><rect x=\"38\" y=\"34\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#7c3aed\" fill-opacity=\"0.22\" /><text x=\"141\" y=\"49\" fill=\"#c4b5fd\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">PILAR 1 · BASE &amp; TIME</text><text x=\"141\" y=\"82\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Ágil, Acordos &amp; Time</text><text x=\"141\" y=\"108\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Manifesto, Lean &amp; Scrum</text><text x=\"141\" y=\"128\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Acordos Modelos 01/02/03</text><text x=\"141\" y=\"158\" fill=\"#a78bfa\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Teambuilding &amp; Papéis</text><line x1=\"260\" y1=\"100\" x2=\"284\" y2=\"100\" stroke=\"#7c3aed\" stroke-width=\"2\" marker-end=\"url(#mx-arr-orac)\" /><rect x=\"288\" y=\"20\" width=\"234\" height=\"160\" rx=\"14\" fill=\"#0f172a\" stroke=\"#0ea5e9\" stroke-opacity=\"0.7\" stroke-width=\"1.6\" /><rect x=\"302\" y=\"34\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#0ea5e9\" fill-opacity=\"0.2\" /><text x=\"405\" y=\"49\" fill=\"#7dd3fc\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">PILAR 2 · FLUXO &amp; BACKLOG</text><text x=\"405\" y=\"82\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Histórias &amp; Kanban</text><text x=\"405\" y=\"108\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">3C's, INVEST, BDD, DoR/DoD</text><text x=\"405\" y=\"128\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">STATIK A3 &amp; VSM As-Is/To-Be</text><text x=\"405\" y=\"158\" fill=\"#38bdf8\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Pizza &amp; Board Game</text><line x1=\"524\" y1=\"100\" x2=\"548\" y2=\"100\" stroke=\"#7c3aed\" stroke-width=\"2\" marker-end=\"url(#mx-arr-orac)\" /><rect x=\"552\" y=\"20\" width=\"234\" height=\"160\" rx=\"14\" fill=\"#0f172a\" stroke=\"#10b981\" stroke-opacity=\"0.7\" stroke-width=\"1.6\" /><rect x=\"566\" y=\"34\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#10b981\" fill-opacity=\"0.2\" /><text x=\"669\" y=\"49\" fill=\"#6ee7b7\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">PILAR 3 · DADOS &amp; SAÚDE</text><text x=\"669\" y=\"82\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">Métricas &amp; Assessment</text><text x=\"669\" y=\"108\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Lead/Cycle, CFD, Report 3N</text><text x=\"669\" y=\"128\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Radar, Mapa Calor &amp; PDCA</text><text x=\"669\" y=\"158\" fill=\"#34d399\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">Health Check &amp; Retros</text><line x1=\"788\" y1=\"100\" x2=\"812\" y2=\"100\" stroke=\"#7c3aed\" stroke-width=\"2\" marker-end=\"url(#mx-arr-orac)\" /><rect x=\"816\" y=\"20\" width=\"234\" height=\"160\" rx=\"14\" fill=\"#0f172a\" stroke=\"#f59e0b\" stroke-opacity=\"0.7\" stroke-width=\"1.6\" /><rect x=\"830\" y=\"34\" width=\"206\" height=\"22\" rx=\"6\" fill=\"#f59e0b\" fill-opacity=\"0.2\" /><text x=\"933\" y=\"49\" fill=\"#fcd34d\" font-size=\"10.5\" font-weight=\"800\" text-anchor=\"middle\">PILAR 4 · PESSOAS &amp; M3.0</text><text x=\"933\" y=\"82\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">CNV, Feedback &amp; M3.0</text><text x=\"933\" y=\"108\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">CNV + Casos, Feedback Wrap</text><text x=\"933\" y=\"128\" fill=\"#cbd5e1\" font-size=\"11.5\" text-anchor=\"middle\">Q12, Delegation Poker, GROW</text><text x=\"933\" y=\"158\" fill=\"#fbbf24\" font-size=\"10.5\" font-family=\"monospace\" text-anchor=\"middle\">9 Drives &amp; 81 Links</text><rect x=\"24\" y=\"194\" width=\"1026\" height=\"28\" rx=\"8\" fill=\"#0b1324\" stroke=\"#1e293b\" /><text x=\"537\" y=\"212\" fill=\"#e2e8f0\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\">ORÁCULO PRACTITIONER:  529 Frames do Miro → 10 Playbooks Markdown (~495 KB) + 22+ Aulas + 9 Google Drives + Backup CSV!</text></svg>",
+    "highlights": [
+      {
+        "tag": "ACORDOS DE TIME",
+        "title": "3 Modelos Prontos de Dinâmica de Acordos",
+        "summary": "Modelo 01 (Categorias específicas: horários, qualidade, prazos, conflitos), Modelo 02 (Processo/Ferramentas/Pessoas com regras TFS/ELK) e Modelo 03 (Fluxo ponta a ponta).",
+        "proof": "Trilha 02 · Acordos de Time & Teambuilding"
+      },
+      {
+        "tag": "ENGENHARIA DE BACKLOG",
+        "title": "149 KB de Guia Definitivo de Histórias, BDD & DoR/DoD",
+        "summary": "Diferencia com exemplos práticos User Story, Job Story, Technical Story, Improvement Story, Use Case e Bugs — com 3C's, INVEST, Gherkin, Protótipo e hierarquia Azure.",
+        "proof": "Trilha 03 · Refinamento & Histórias"
+      },
+      {
+        "tag": "FLUXO & WORKSHOPS",
+        "title": "STATIK A3 + VSM + Kanban Pizza & Board Game",
+        "summary": "Passo a passo real de STATIK e Value Stream Mapping (As-Is → To-Be) combinado aos roteiros práticos dos jogos de simulação e pastas de slides KSD/KSI.",
+        "proof": "Trilhas 04 & 05 · Kanban & Simulações"
+      },
+      {
+        "tag": "DIAGNÓSTICO SISTÊMICO",
+        "title": "Assessment 4 Quadrantes, Mapa de Calor, Radar & PDCA",
+        "summary": "Protocolo completo para entrar em um time novo: Leitura de Ambiente → Consolidado 4Q → Mapa de Calor → Radar da Satisfação → Health Check → Plano PDCA.",
+        "proof": "Trilha 07 · Assessment & Health Check"
+      },
+      {
+        "tag": "PESSOAS & LIDERANÇA",
+        "title": "CNV com Casos Reais, Feedback Wrap & Management 3.0",
+        "summary": "Abandona o Feedback Sanduíche pelo Feedback Wrap (M3.0), traz casos reais de facilitação de conflitos (CNV), Q12 Gallup, Delegation Poker, Personal Mapping e GROW/PDI.",
+        "proof": "Trilha 09 · CNV, Feedback & M3.0"
+      }
+    ],
+    "memorex": {
+      "mnemonics": [
+        {
+          "code": "DIAGNÓSTICO → ACORDOS → FLUXO",
+          "title": "Rota de Entrada em Novo Time",
+          "rule": "Primeiro Leia o Ambiente (Radar/Mapa de Calor), depois feche Acordos (Modelos 01-03), só então otimize Fluxo (STATIK/VSM/DoR/DoD)."
+        },
+        {
+          "code": "3C's + INVEST + BDD",
+          "title": "Qualidade de Backlog",
+          "rule": "Card + Conversation + Confirmation • Independent, Negotiable, Valuable, Estimable, Small, Testable • Given/When/Then."
+        },
+        {
+          "code": "O · T · E",
+          "title": "Status Report em 3 Níveis",
+          "rule": "Operacional (time/impedimentos), Tático (fluxo/Lead Time/dependências) e Estratégico (valor/OKRs/Stakeholders)."
+        },
+        {
+          "code": "WRAP > SANDUÍCHE",
+          "title": "Feedback que Funciona (M3.0)",
+          "rule": "Contexto → Observações → Emoções → Valor → Sugestões (em vez de elogio falso embrulhando crítica)."
+        }
+      ],
+      "flashcards": [
+        {
+          "q": "Quais são os 3 modelos de Dinâmica de Acordos de Time documentados no Oráculo Practitioner?",
+          "a": "Modelo 01 (Categorias específicas: horários, qualidade, prazos, comunicação, conflitos), Modelo 02 (Processo/Fluxo, Ferramentas, Pessoas, DoR/DoD) e Modelo 03 (Acordos ancorados no fluxo de trabalho: entrada, planning, daily, review).",
+          "tip": "Ver Trilha 02 completa."
+        },
+        {
+          "q": "Como aplicar o protocolo de Assessment ao assumir um time novo segundo o Oráculo?",
+          "a": "1) Leitura de Ambiente & Processos · 2) Consolidado em 4 Quadrantes (pior, ideal, falta, por onde começar) · 3) Mapa de Calor & Radar da Satisfação · 4) Health Check & eNPS · 5) Plano de Ação em PDCA.",
+          "tip": "Ver Trilha 07 completa."
+        },
+        {
+          "q": "Por que o Oráculo recomenda Feedback Wrap (M3.0) em vez de Feedback Sanduíche?",
+          "a": "Porque o sanduíche gera desconfiança (o elogio vira prenúncio de crítica), enquanto o Feedback Wrap descreve contexto, observações concretas, impacto emocional, valor e sugestões práticas sem atacar a pessoa.",
+          "tip": "Combine com os 4 passos da CNV na Trilha 09."
+        },
+        {
+          "q": "Onde estão os materiais de slides KSD, KSI, Kanban Pizza Game e PACC/Health Check?",
+          "a": "Todos os 9 links de Google Drive, formulários, 22+ aulas e 72 artigos/livros oficiais estão indexados e clicáveis na Trilha 10 (Mapa das 24 Aulas, Google Drives & Referências).",
+          "tip": "Acesse a Trilha 10 ou baixe o CSV bruto na aba Mapa Rápido."
+        }
+      ]
+    }
   }
 };

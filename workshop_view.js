@@ -1,50 +1,51 @@
+// Modern Tool-View for Workshop: Gestor de Fluxo (Scrumban)
 document.addEventListener('DOMContentLoaded', () => {
     initWorkshopView();
 });
 
 function initWorkshopView() {
     const container = document.getElementById('workshop-view');
-    if (!container) return;
+    if (!container || typeof window.createStandardToolView !== 'function') return;
 
-    // Estrutura de dados do Workshop
-    const workshopData = {
-        "1. Introdução": [
-            { 
-                id: 'intro', 
-                title: 'O Papel do Agilista', 
+    const workshopSpec = {
+        '1. Introdução': [
+            {
+                id: 'ws-intro',
+                title: 'O Papel do Agilista no Scrumban',
                 icon: '🎯',
-                content: `
-                    <div style="text-align: center; padding: 20px;">
-                        <h1 style="font-size: 2.5rem; color: #0f172a; margin-bottom: 20px;">O Papel do Agilista no Scrumban</h1>
-                        <p style="font-size: 1.3rem; color: #475569; max-width: 800px; margin: 0 auto 40px; line-height: 1.6;">
-                            No Scrumban, o Agilista (ou Flow Manager) não é apenas um facilitador de reuniões. 
+                description: 'O Agilista como Flow Manager: Visibilidade, Fluxo Contínuo e Previsibilidade estatística.',
+                rawHtml: `
+                    <div style="text-align:center; padding:10px 6px 20px;">
+                        <h2 style="font-size:2rem; color:#0f172a; margin:0 0 14px 0;">O Papel do Agilista no Scrumban</h2>
+                        <p style="font-size:1.12rem; color:#475569; max-width:780px; margin:0 auto 28px; line-height:1.65;">
+                            No Scrumban, o Agilista (ou Flow Manager) não é apenas um facilitador de reuniões.
                             Sua responsabilidade principal é a <strong>Otimização Sistêmica</strong> e a <strong>Gestão Visível do Fluxo de Valor</strong>.
                         </p>
-                        <div style="display: flex; gap: 20px; justify-content: center; text-align: left; flex-wrap: wrap;">
-                            <div style="background: #f8fafc; border-left: 4px solid #3b82f6; padding: 20px; border-radius: 8px; flex: 1; min-width: 250px; max-width: 300px;">
-                                <h3 style="margin-top: 0; color: #1d4ed8;">1. Visibilidade</h3>
-                                <p style="color: #334155; margin-bottom:0;">Tirar o trabalho oculto e expor as políticas do time no Board, garantindo que o sistema seja transparente para todos.</p>
+                        <div style="display:flex; gap:18px; justify-content:center; text-align:left; flex-wrap:wrap;">
+                            <div style="background:#f8fafc; border-left:4px solid #3b82f6; padding:18px; border-radius:8px; flex:1; min-width:230px;">
+                                <h3 style="margin-top:0; color:#1d4ed8;">1. Visibilidade</h3>
+                                <p style="color:#334155; margin-bottom:0;">Tirar o trabalho oculto e expor as políticas do time no Board, garantindo que o sistema seja transparente para todos.</p>
                             </div>
-                            <div style="background: #f8fafc; border-left: 4px solid #10b981; padding: 20px; border-radius: 8px; flex: 1; min-width: 250px; max-width: 300px;">
-                                <h3 style="margin-top: 0; color: #047857;">2. Fluxo Contínuo</h3>
-                                <p style="color: #334155; margin-bottom:0;">Focar em itens que estão parados (Wait Time), resolver dependências e gerenciar os limites de WIP.</p>
+                            <div style="background:#f8fafc; border-left:4px solid #10b981; padding:18px; border-radius:8px; flex:1; min-width:230px;">
+                                <h3 style="margin-top:0; color:#047857;">2. Fluxo Contínuo</h3>
+                                <p style="color:#334155; margin-bottom:0;">Focar em itens que estão parados (Wait Time), resolver dependências e gerenciar os limites de WIP.</p>
                             </div>
-                            <div style="background: #f8fafc; border-left: 4px solid #f59e0b; padding: 20px; border-radius: 8px; flex: 1; min-width: 250px; max-width: 300px;">
-                                <h3 style="margin-top: 0; color: #b45309;">3. Previsibilidade</h3>
-                                <p style="color: #334155; margin-bottom:0;">Usar métricas de Lead Time e Throughput para estabelecer Acordos de Nível de Serviço (SLA) confiáveis com o cliente.</p>
+                            <div style="background:#f8fafc; border-left:4px solid #f59e0b; padding:18px; border-radius:8px; flex:1; min-width:230px;">
+                                <h3 style="margin-top:0; color:#b45309;">3. Previsibilidade</h3>
+                                <p style="color:#334155; margin-bottom:0;">Usar métricas de Lead Time e Throughput para estabelecer Acordos de Nível de Serviço (SLA) confiáveis com o cliente.</p>
                             </div>
                         </div>
                     </div>
                 `
             }
         ],
-        "2. Fundamentos": [
+        '2. Fundamentos': [
             { id: 's-agil', title: 'Manifesto Ágil e Valores', icon: '📜' },
             { id: 's-passo-agil', title: 'Passo a Passo da Mudança', icon: '👣' },
             { id: 's-scrum', title: 'Entendendo o Scrum', icon: '🏈' },
             { id: 's-kanban', title: 'O Método Kanban', icon: '🚦' }
         ],
-        "3. Tópicos Scrumban": [
+        '3. Tópicos Scrumban': [
             { id: 's-oque', title: 'O que é Scrumban', icon: '📖' },
             { id: 's-vs', title: 'Scrum vs Kanban vs Scrumban', icon: '⚖️' },
             { id: 's-board', title: 'Board Completo', icon: '📋' },
@@ -67,7 +68,7 @@ function initWorkshopView() {
             { id: 's-scrumban-transicao', title: 'Guia de Transição', icon: '🔄' },
             { id: 's-scrumban-maturidade', title: 'Maturidade do Time', icon: '📈' }
         ],
-        "4. Práticas do Time de Elite": [
+        '4. Práticas do Time de Elite': [
             { id: 's-elite-politicas', title: 'Regras do Board', icon: '📜' },
             { id: 's-elite-flow', title: 'Touch Time vs Wait Time', icon: '⏱️' },
             { id: 's-elite-sla', title: 'SLA por Classe de Serviço', icon: '🎯' },
@@ -79,20 +80,21 @@ function initWorkshopView() {
             { id: 's-elite-sim-tec', title: 'Sim. Ref. Técnico', icon: '⚙️' },
             { id: 's-elite-tamanho', title: 'Tamanho & Previsibilidade', icon: '📐' }
         ],
-        "5. Conclusão": [
+        '5. Conclusão': [
             {
-                id: 'conclusao',
+                id: 'ws-conclusao',
                 title: 'Atuando na Trincheira',
                 icon: '🏁',
-                content: `
-                    <div style="text-align: center; padding: 20px;">
-                        <h1 style="font-size: 2.5rem; color: #0f172a; margin-bottom: 20px;">Sua Jornada Começa Agora</h1>
-                        <p style="font-size: 1.3rem; color: #475569; max-width: 700px; margin: 0 auto 30px; line-height: 1.6;">
+                description: 'Checklist prático do Agilista de Elite para transformar o fluxo de valor na segunda-feira.',
+                rawHtml: `
+                    <div style="text-align:center; padding:10px 6px 20px;">
+                        <h2 style="font-size:2rem; color:#0f172a; margin:0 0 14px 0;">Sua Jornada Começa Agora</h2>
+                        <p style="font-size:1.12rem; color:#475569; max-width:720px; margin:0 auto 26px; line-height:1.65;">
                             Gerir o fluxo é como ser um controlador de tráfego aéreo. Se você só olhar para um único avião (item), o aeroporto inteiro (sistema) para.
                         </p>
-                        <div style="background: #fff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 30px; max-width: 600px; margin: 0 auto; text-align: left; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
-                            <h3 style="color: #334155; margin-top: 0; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">Checklist do Agilista de Elite:</h3>
-                            <ul style="color: #4a5568; line-height: 1.8; font-size: 1.1rem; padding-left: 20px; margin-bottom:0;">
+                        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #0284c7; border-radius:10px; padding:24px 28px; max-width:660px; margin:0 auto; text-align:left;">
+                            <h3 style="color:#0f172a; margin-top:0; border-bottom:1px solid #e2e8f0; padding-bottom:10px;">✅ Checklist do Agilista de Elite:</h3>
+                            <ul style="color:#334155; line-height:1.85; font-size:1.02rem; padding-left:20px; margin-bottom:0;">
                                 <li>O Board reflete exatamente como o time trabalha hoje?</li>
                                 <li>Os Limites de WIP estão sendo respeitados?</li>
                                 <li>A idade dos itens (Aging) é discutida ativamente na Daily?</li>
@@ -106,154 +108,80 @@ function initWorkshopView() {
         ]
     };
 
-    container.innerHTML = `
-        <div style="height: 100vh; display: flex; align-items: center; justify-content: center; background: #0f172a;">
-            <div style="text-align: center; color: #cbd5e1; font-size: 1.2rem;">⏳ Preparando Workshop...</div>
-        </div>
-    `;
-
     fetch('contexto/scrumban_guia.html')
-        .then(response => response.text())
+        .then(r => r.text())
         .then(htmlStr => {
             const parser = new DOMParser();
             const doc = parser.parseFromString(htmlStr, 'text/html');
-            
-            let extractedSections = {};
+            const data = {};
 
-            Object.values(workshopData).forEach(group => {
-                group.forEach(slide => {
-                    if(!slide.content && slide.id) {
-                        const el = doc.getElementById(slide.id);
-                        if(el) {
-                            extractedSections[slide.id] = el.innerHTML;
-                        } else {
-                            extractedSections[slide.id] = `<div style="padding: 20px; color: red; background: #fee2e2; border-radius: 8px;">⚠️ Conteúdo não encontrado para a seção: ${slide.id}</div>`;
-                        }
+            Object.keys(workshopSpec).forEach(cat => {
+                data[cat] = workshopSpec[cat].map(slide => {
+                    if (slide.rawHtml) {
+                        return slide;
                     }
+                    const el = doc.getElementById(slide.id);
+                    const firstP = el ? el.querySelector('p') : null;
+                    const desc = firstP ? firstP.textContent.replace(/\s+/g, ' ').trim().slice(0, 140) : `Slide prático sobre ${slide.title}.`;
+                    return {
+                        id: 'ws-' + slide.id,
+                        subtopicId: slide.id,
+                        title: slide.title,
+                        icon: slide.icon || '📌',
+                        description: desc,
+                        rawHtml: el
+                            ? `<div class="extracted-content">${el.innerHTML}</div>`
+                            : `<div style="padding:20px; color:#b91c1c; background:#fee2e2; border-radius:8px;">⚠️ Conteúdo não encontrado: ${slide.id}</div>`,
+                        onRender: slide.id === 's-elite-board'
+                            ? () => {
+                                setTimeout(() => {
+                                    if (typeof window.showPolicy === 'function') window.showPolicy('new');
+                                    else {
+                                        const col = document.querySelector('#workshop-view [data-col="new"]');
+                                        if (col) col.click();
+                                    }
+                                }, 120);
+                            }
+                            : undefined
+                    };
                 });
             });
 
-            renderLayout(workshopData, extractedSections);
+            window.createStandardToolView({
+                containerId: 'workshop-view',
+                kbColorKey: 'workshop-view',
+                cleanKbHeader: true,
+                enablePerItemInfographic: true,
+                title: 'Workshop: Gestor de Fluxo — Do Ágil ao Time de Elite',
+                badge: '37 Slides Interativos · Scrumban & Flow Manager',
+                icon: '🎓',
+                tagline: 'Formação prática completa para Agilistas e Flow Managers dominarem Pull Flow, WIP, SLA e Políticas de Elite',
+                description: 'Trilha estruturada de <strong>37 módulos de workshop</strong> cobrindo Introdução, Fundamentos Ágeis, 21 Tópicos de Scrumban, 10 Práticas do Time de Elite e Checklist Final — com <strong>Infográfico &amp; Memorex</strong> e <strong>mapa SVG por slide</strong>.',
+                themeColor: '#0078d4',
+                themeGradient: 'linear-gradient(135deg, #082f49 0%, #0f172a 58%, #1e3a8a 100%)',
+                itemType: 'Workshop Gestor de Fluxo',
+                pills: [
+                    { text: '🧠 Infográfico & Memorex' },
+                    { text: '🎯 Papel do Flow Manager' },
+                    { text: '🔀 21 Tópicos Scrumban' },
+                    { text: '🏆 10 Práticas Time de Elite' },
+                    { text: '✅ Checklist de Trincheira' }
+                ],
+                tabs: [
+                    { id: 'memorex', label: '🧠 Infográfico, Highlights & Memorex' },
+                    { id: 'all', label: '🌟 Workshop Completo (37)' },
+                    { id: '1. Introdução', label: '🎯 Introdução (1)' },
+                    { id: '2. Fundamentos', label: '📜 Fundamentos (4)' },
+                    { id: '3. Tópicos Scrumban', label: '🔀 Scrumban (21)' },
+                    { id: '4. Práticas', label: '🏆 Time de Elite (10)' },
+                    { id: '5. Conclusão', label: '🏁 Conclusão (1)' }
+                ],
+                data
+            });
         })
         .catch(err => {
-            container.innerHTML = `<div style="color:red; padding:40px;">Erro ao carregar o conteúdo do banco de dados de contexto: ${err}</div>`;
+            container.innerHTML = `<div style="color:#b91c1c; padding:40px;">Erro ao carregar o Workshop: ${err}</div>`;
         });
-
-    function renderLayout(data, extractedSections) {
-        container.innerHTML = '';
-
-        const layout = document.createElement('div');
-        layout.className = 'kb-layout';
-
-        // Sidebar
-        const sidebar = document.createElement('div');
-        sidebar.className = 'kb-sidebar';
-        sidebar.style.overflowY = 'auto';
-
-        const sidebarHeader = document.createElement('div');
-        sidebarHeader.style.padding = '20px';
-        sidebarHeader.style.borderBottom = '1px solid #edebe9';
-        sidebarHeader.innerHTML = `
-            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
-                <span style="font-size: 24px; color: #0078d4; cursor: pointer;" onclick="document.querySelector('a[href=\\'#agents\\']').click()">⬅️</span>
-                <h2 style="margin: 0; color: #0f172a; font-size: 1.2rem;">Workshop: Gestor de Fluxo</h2>
-            </div>
-            <p style="font-size: 0.9rem; color: #64748b; margin: 0;">Domine o fluxo de valor e ferramentas do Scrumban.</p>
-        `;
-        sidebar.appendChild(sidebarHeader);
-
-        // Content Area (Immersive Background mas rolando naturalmente)
-        const contentArea = document.createElement('div');
-        contentArea.className = 'kb-page-content';
-        contentArea.style.overflowY = 'auto';
-        contentArea.style.backgroundColor = '#0f172a';
-        contentArea.style.padding = '40px 20px';
-
-        layout.appendChild(sidebar);
-        layout.appendChild(contentArea);
-        container.appendChild(layout);
-
-        const categories = Object.keys(data);
-        let firstBtn = null;
-        
-        categories.forEach(category => {
-            const catHeader = document.createElement('div');
-            catHeader.className = 'kb-category-header';
-            catHeader.innerText = category;
-            catHeader.style.padding = '12px 15px';
-            catHeader.style.fontWeight = 'bold';
-            catHeader.style.color = '#323130';
-            catHeader.style.backgroundColor = '#f3f2f1';
-            catHeader.style.borderLeft = '4px solid #0078d4';
-            catHeader.style.marginTop = '10px';
-            sidebar.appendChild(catHeader);
-
-            const linkList = document.createElement('div');
-            linkList.className = 'kb-link-list';
-            linkList.style.display = 'block';
-            sidebar.appendChild(linkList);
-
-            data[category].forEach((slide) => {
-                const btn = document.createElement('div');
-                btn.className = 'kb-nav-btn';
-                btn.innerHTML = `
-                    <div style="display:flex; align-items:center; gap:8px;">
-                        <span style="font-size:1.1rem;">${slide.icon || '📌'}</span>
-                        <span style="font-weight:600; color:#323130; font-size:0.95rem;">${slide.title}</span>
-                    </div>
-                `;
-                linkList.appendChild(btn);
-
-                if (!firstBtn) firstBtn = btn;
-
-                btn.onclick = () => {
-                    document.querySelectorAll('#workshop-view .kb-nav-btn').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-
-                    let contentHtml = slide.content ? slide.content : extractedSections[slide.id];
-
-                    let fullHtml = `
-                        <div style="background: #fff; width: 100%; max-width: 900px; margin: 0 auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); overflow: hidden;">
-                            <div style="padding: 40px 50px;">
-                                ${!slide.content ? `
-                                    <h2 style="margin-top: 0; padding-bottom: 15px; border-bottom: 2px solid #e2e8f0; color: #0f172a; margin-bottom: 30px; font-size: 2rem;">
-                                        ${slide.icon} ${slide.title}
-                                    </h2>
-                                ` : ''}
-                                
-                                <div class="extracted-content" style="font-size: 1.05rem;">
-                                    ${contentHtml}
-                                </div>
-                            </div>
-                        </div>
-                    `;
-
-                    contentArea.style.opacity = '0';
-                    contentArea.style.transform = 'translateY(10px)';
-                    
-                    setTimeout(() => {
-                        contentArea.innerHTML = fullHtml;
-                        contentArea.scrollTop = 0;
-                        contentArea.style.transition = 'all 0.3s ease';
-                        contentArea.style.opacity = '1';
-                        contentArea.style.transform = 'translateY(0)';
-
-                        if(slide.id === 's-elite-board') {
-                            setTimeout(() => {
-                                if (typeof window.showPolicy === 'function') {
-                                    window.showPolicy('new');
-                                } else if (document.querySelector('[data-col="new"]')) {
-                                    document.querySelector('[data-col="new"]').click();
-                                }
-                            }, 200);
-                        }
-                    }, 100);
-                };
-            });
-        });
-
-        if (firstBtn) {
-            firstBtn.click();
-        }
-    }
 }
+
+window.initWorkshopView = initWorkshopView;

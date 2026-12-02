@@ -53,7 +53,7 @@ function renderToolMarkdownTable(rows) {
 
 function parseToolMarkdown(text, docPath, themeColor) {
     text = (text || '').replace(/\r\n/g, '\n');
-    if (docPath && /\.(sh|yaml|yml|ts|js|py|sql|json)$/i.test(docPath)) {
+    if (docPath && /\.(sh|yaml|yml|ts|js|py|sql|json|txt|csv|env)$/i.test(docPath)) {
         const ext = docPath.split('.').pop().toLowerCase();
         const escapedCode = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         return `
@@ -271,8 +271,10 @@ window.createStandardToolView = function(config) {
         const categories = Object.keys(normalizedData);
 
         categories.forEach(category => {
-            if (activeFilter !== 'all' && activeFilter !== 'cheatsheet' && activeFilter !== 'memorex') {
-                if (category.toLowerCase() !== activeFilter.toLowerCase() && !category.toLowerCase().includes(activeFilter.toLowerCase())) {
+            if (activeFilter !== 'all' && activeFilter !== 'cheatsheet' && activeFilter !== 'memorex' && !(config.customTabs && config.customTabs[activeFilter])) {
+                if (typeof config.tabFilterMatch === 'function') {
+                    if (!config.tabFilterMatch(category, activeFilter)) return;
+                } else if (category.toLowerCase() !== activeFilter.toLowerCase() && !category.toLowerCase().includes(activeFilter.toLowerCase())) {
                     return;
                 }
             }
@@ -320,6 +322,7 @@ window.createStandardToolView = function(config) {
             items.forEach(skill => {
                 const btn = document.createElement('div');
                 btn.className = 'kb-nav-btn';
+                if (skill.id) btn.setAttribute('data-doc-id', skill.id);
                 btn.style.padding = '9px 12px';
                 btn.style.marginBottom = '4px';
                 btn.innerHTML = `
@@ -368,6 +371,11 @@ window.createStandardToolView = function(config) {
             </div>
         `;
 
+        if (typeof skill.renderHtml === 'function') {
+            renderInlineCard(skill, category, skill.renderHtml(skill, category));
+            return;
+        }
+
         if (typeof skill.rawHtml === 'string') {
             renderInlineCard(skill, category, skill.rawHtml);
             return;
@@ -415,8 +423,9 @@ window.createStandardToolView = function(config) {
                     </h3>
                 </div>
                 <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    ${skill.externalUrl ? `<a href="${skill.externalUrl}" target="_blank" rel="noopener" style="background:${themeColor}; color:#fff; padding:8px 14px; border-radius:7px; text-decoration:none; font-weight:700; font-size:0.85rem;">↗ Abrir Link</a>` : ''}
                     ${skill.videoUrl ? `<a href="${skill.videoUrl}" download="${skill.videoUrl.split('/').pop()}" style="background:#e11d48; color:#fff; padding:8px 14px; border-radius:7px; text-decoration:none; font-weight:700; font-size:0.85rem;">🎬 Baixar MP4</a>` : ''}
-                    ${window.favoritesManager ? window.favoritesManager.renderButton(skill.id || skill.title, skill.title, config.itemType || config.title, skill.path || '') : ''}
+                    ${window.favoritesManager ? window.favoritesManager.renderButton(skill.id || skill.title, skill.title, config.itemType || config.title, skill.path || skill.externalUrl || '') : ''}
                 </div>
             </div>
         ` : `
@@ -529,15 +538,47 @@ window.createStandardToolView = function(config) {
                 ${htmlContent ? `<div class="tool-doc-content" style="max-width:980px; margin:0 auto; line-height:1.75; font-size:1.05rem;">${htmlContent}</div>` : ''}
             </div>
         `;
-        if (config.enablePerItemInfographic && !skill.videoUrl && window.mountSubtopicMemorex) {
+        if (config.enablePerItemInfographic && !skill.videoUrl && !skill.skipInfographic && window.mountSubtopicMemorex) {
             const docBody = contentArea.querySelector('.tool-doc-content');
             if (docBody) {
                 window.mountSubtopicMemorex(docBody, skill.title, skill.subtopicId || skill.id, config.kbColorKey || config.containerId);
             }
         }
+        if (typeof skill.onRender === 'function') {
+            try { skill.onRender(contentArea, skill, category); } catch (e) { console.error(e); }
+        }
         if (container.classList.contains('active') && window.scrollPortalToTop) {
             window.scrollPortalToTop(true);
         }
+    }
+
+    function openItemById(docId) {
+        const allTab = hero.querySelector('.tool-tab-btn[data-filter="all"]');
+        if (allTab && activeFilter !== 'all') {
+            allTab.click();
+        } else {
+            sidebar.style.display = '';
+        }
+        const target = categoriesContainer.querySelector(`.kb-nav-btn[data-doc-id="${docId}"]`);
+        if (target) {
+            target.click();
+            if (window.scrollPortalToTop) window.scrollPortalToTop(true);
+            return true;
+        }
+        return false;
+    }
+
+    function activateCustomTab(tabId) {
+        const spec = config.customTabs && config.customTabs[tabId];
+        if (!spec) return false;
+        sidebar.style.display = spec.fullWidth ? 'none' : '';
+        document.querySelectorAll(`#${config.containerId} .kb-nav-btn`).forEach(b => b.classList.remove('active'));
+        if (typeof spec.render === 'function') {
+            spec.render(contentArea, { openItemById });
+        } else {
+            contentArea.innerHTML = spec.html || '';
+        }
+        return true;
     }
 
     // Tabs Event
@@ -560,8 +601,10 @@ window.createStandardToolView = function(config) {
                 sidebar.style.display = 'none';
                 document.querySelectorAll(`#${config.containerId} .kb-nav-btn`).forEach(b => b.classList.remove('active'));
                 window.renderMemorexStudio(contentArea, resolvedMemorex);
+            } else if (config.customTabs && config.customTabs[activeFilter]) {
+                activateCustomTab(activeFilter);
             } else if (activeFilter === 'cheatsheet' && config.cheatsheetHtml) {
-                sidebar.style.display = '';
+                sidebar.style.display = 'none';
                 document.querySelectorAll(`#${config.containerId} .kb-nav-btn`).forEach(b => b.classList.remove('active'));
                 contentArea.innerHTML = config.cheatsheetHtml;
             } else {
@@ -586,7 +629,11 @@ window.createStandardToolView = function(config) {
     if (activeFilter === 'memorex' && resolvedMemorex && window.renderMemorexStudio) {
         sidebar.style.display = 'none';
         window.renderMemorexStudio(contentArea, resolvedMemorex);
+    } else if (config.customTabs && config.customTabs[activeFilter]) {
+        activateCustomTab(activeFilter);
     } else if (firstSelectableBtn) {
         firstSelectableBtn.btn.click();
     }
+
+    return { openItemById };
 };

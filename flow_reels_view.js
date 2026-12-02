@@ -1,16 +1,15 @@
+// Modern Unified Tool-View for flow_reels_view.js
 document.addEventListener('DOMContentLoaded', () => {
     initFlowReelsView();
 });
 
 function initFlowReelsView() {
-    const container = document.getElementById('flow-reels-view');
-    if (!container || typeof flowReelsData === 'undefined') return;
+    if (typeof flowReelsData === 'undefined' || typeof window.createStandardToolView !== 'function') return;
 
-    container.innerHTML = '';
-
-    // Inject scoped styles for Flow Reels View
-    const styleEl = document.createElement('style');
-    styleEl.textContent = `
+    if (!document.getElementById('fr-scoped-styles')) {
+        const styleEl = document.createElement('style');
+        styleEl.id = 'fr-scoped-styles';
+        styleEl.textContent = `
         .fr-hero {
             background: linear-gradient(135deg, #090d16 0%, #1e1b4b 55%, #3b0764 100%);
             color: #fff;
@@ -195,51 +194,10 @@ function initFlowReelsView() {
             overflow-x: auto;
         }
     `;
-    container.appendChild(styleEl);
+        document.head.appendChild(styleEl);
+    }
 
-    // Hero Header
-    const hero = document.createElement('div');
-    hero.className = 'fr-hero';
-    hero.innerHTML = `
-        <div class="fr-badge">🎬 PLUGIN CLAUDE CODE + MOTOR 2.0 + STUDIO WEB</div>
-        <h2>🎬 Flow Reels 3.0 <span style="font-size:1rem; font-weight:600; color:#f472b6; background:rgba(255,255,255,0.1); padding:4px 10px; border-radius:6px;">Fábrica de Cortes & Reels Narrados</span></h2>
-        <p>
-            Ecossistema completo que transforma vídeos longos (ou tendências do zero) em Reels verticais 1080×1920 prontos para Instagram, TikTok e Shorts. 
-            Lê a transcrição inteira, filtra ganchos com <strong>6 eliminadores + subagente Leitor Frio</strong>, compõe cenas com <strong>Liquid Glass, Visão 3D (Depth Anything + BiRefNet) e Modo Mundo</strong>, audita o vídeo com <strong>13 Gates Automáticos</strong> e publica com funil de DM.
-        </p>
-        <div class="fr-mode-bar">
-            <button class="fr-mode-btn active" id="fr-btn-guide">✨ Guia Visual & Arquitetura</button>
-            <button class="fr-mode-btn" id="fr-btn-docs">📚 Explorador de Skills & Documentos (34 arquivos)</button>
-        </div>
-    `;
-    container.appendChild(hero);
-
-    // Mode 1: Visual Guide Container
-    const guideWrapper = document.createElement('div');
-    guideWrapper.className = 'fr-guide-container';
-    guideWrapper.id = 'fr-guide-wrapper';
-
-    // Mode 2: KB Docs Explorer Container
-    const docsWrapper = document.createElement('div');
-    docsWrapper.className = 'kb-layout';
-    docsWrapper.id = 'fr-docs-wrapper';
-    docsWrapper.style.display = 'none';
-
-    container.appendChild(guideWrapper);
-    container.appendChild(docsWrapper);
-
-    // Helper to jump to a specific doc in Explorer
-    window.openFlowReelsDoc = function(docId) {
-        document.getElementById('fr-btn-docs').click();
-        const targetBtn = document.querySelector(`#fr-docs-wrapper .kb-nav-btn[data-doc-id="${docId}"]`);
-        if (targetBtn) {
-            targetBtn.click();
-            if (window.scrollPortalToTop) window.scrollPortalToTop(true);
-        }
-    };
-
-    // Populate Visual Guide
-    guideWrapper.innerHTML = `
+    const guideHtml = `
         <!-- 1. AS 3 ENTRADAS E O FLUXO COM 3 PARADAS HUMANAS -->
         <div class="fr-section-card">
             <h3 class="fr-section-title">🛣️ Arquitetura de Orquestração & As 3 Paradas de Decisão Humana</h3>
@@ -424,163 +382,42 @@ function initFlowReelsView() {
         </div>
     `;
 
-    // Populate KB Docs Explorer (Mode 2)
-    const sidebar = document.createElement('div');
-    sidebar.className = 'kb-sidebar';
-    sidebar.style.overflowY = 'auto';
-
-    const contentArea = document.createElement('div');
-    contentArea.className = 'kb-page-content';
-    contentArea.style.overflowY = 'auto';
-
-    docsWrapper.appendChild(sidebar);
-    docsWrapper.appendChild(contentArea);
-
-    const categories = Object.keys(flowReelsData);
-    let firstDocItem = null;
-
-    categories.forEach(category => {
-        const catHeader = document.createElement('div');
-        catHeader.className = 'kb-category-header';
-        catHeader.innerText = category;
-        catHeader.style.padding = '12px 15px';
-        catHeader.style.fontWeight = 'bold';
-        catHeader.style.color = '#323130';
-        catHeader.style.backgroundColor = '#f3f2f1';
-        catHeader.style.borderLeft = '4px solid #ec4899';
-        catHeader.style.cursor = 'pointer';
-        catHeader.style.marginTop = '10px';
-        sidebar.appendChild(catHeader);
-
-        const linkList = document.createElement('div');
-        linkList.style.display = 'block';
-        sidebar.appendChild(linkList);
-
-        catHeader.onclick = () => {
-            linkList.style.display = linkList.style.display === 'none' ? 'block' : 'none';
-        };
-
-        const docsList = flowReelsData[category];
-        docsList.forEach(docItem => {
-            const btn = document.createElement('div');
-            btn.className = 'kb-nav-btn';
-            btn.setAttribute('data-doc-id', docItem.id);
-            btn.innerHTML = `
-                <div style="display:flex; align-items:center; gap:8px;">
-                    <span style="font-size:1.1rem;">${docItem.icon || '📄'}</span>
-                    <span style="font-weight:600; color:#323130; font-size:0.93rem;">${docItem.title}</span>
-                </div>
-                <div style="font-size:0.78rem; color:#605e5c; margin-top:4px; line-height:1.35; white-space:normal;">
-                    ${docItem.description}
-                </div>
-            `;
-
-            if (!firstDocItem) firstDocItem = { btn, docItem, category };
-
-            btn.onclick = () => {
-                document.querySelectorAll('#fr-docs-wrapper .kb-nav-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                contentArea.innerHTML = '<div style="padding:40px; text-align:center; color:#64748b;">⏳ Carregando documento...</div>';
-
-                const loadPromise = (typeof docItem.content === 'string')
-                    ? Promise.resolve(docItem.content)
-                    : fetch(docItem.path + '?v=' + new Date().getTime()).then(r => {
-                        if (!r.ok) throw new Error('Documento não encontrado: ' + docItem.path);
-                        return r.text();
-                    });
-
-                loadPromise
-                    .then(text => {
-                        const isJsonOrPy = docItem.path.endsWith('.json') || docItem.path.endsWith('.py');
-                        let renderedBody = '';
-
-                        if (isJsonOrPy) {
-                            const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-                            renderedBody = `<pre style="background:#0f172a; color:#f8fafc; padding:20px; border-radius:8px; overflow-x:auto; font-family:monospace; font-size:0.88rem; line-height:1.55;"><code>${escaped}</code></pre>`;
-                        } else {
-                            // Strip YAML frontmatter if present
-                            let cleanText = text.replace(/^---[\s\S]*?---\n/, '');
-                            const preBlocks = [];
-                            let processedText = cleanText.replace(/```[a-zA-Z0-9_-]*\n([\s\S]*?)```/g, (match, p1) => {
-                                const esc = p1.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-                                preBlocks.push(esc);
-                                return `__PRE_BLOCK_${preBlocks.length - 1}__`;
-                            });
-
-                            let html = processedText
-                                .replace(/^### (.*$)/gim, '<h3 style="margin-top:28px; margin-bottom:12px; color:#1e293b; font-size:1.3rem;">$1</h3>')
-                                .replace(/^## (.*$)/gim, '<h2 style="margin-top:36px; margin-bottom:16px; color:#0f172a; border-bottom:1px solid #e2e8f0; padding-bottom:8px; font-size:1.6rem;">$1</h2>')
-                                .replace(/^# (.*$)/gim, '<h1 style="margin-top:10px; margin-bottom:20px; color:#0f172a; font-size:2rem; font-weight:800;">$1</h1>')
-                                .replace(/\*\*(.*?)\*\*/gim, '<strong style="color:#0f172a;">$1</strong>')
-                                .replace(/\*(.*?)\*/gim, '<em>$1</em>')
-                                .replace(/`([^`]+)`/gim, '<code style="background:#f1f5f9; padding:2px 6px; border-radius:4px; font-family:monospace; color:#db2777; font-size:0.88em;">$1</code>')
-                                .replace(/^\> (.*$)/gim, '<blockquote style="border-left:4px solid #ec4899; background:#fdf2f8; padding:12px 16px; margin:14px 0; color:#831843; border-radius:0 6px 6px 0;">$1</blockquote>')
-                                .replace(/^\- (.*$)/gim, '<li style="margin-left:20px; margin-bottom:6px; line-height:1.6; color:#334155;">$1</li>')
-                                .replace(/\n\n/gim, '<br><br>');
-
-                            html = html.replace(/__PRE_BLOCK_(\d+)__/g, (match, idx) => {
-                                return `<pre style="background:#0f172a; color:#f8fafc; padding:16px; border-radius:8px; overflow-x:auto; margin:18px 0; font-family:monospace; font-size:0.88rem; line-height:1.5;"><code>${preBlocks[idx]}</code></pre>`;
-                            });
-                            renderedBody = html;
-                        }
-
-                        const headerCard = `
-                            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-bottom: 28px;">
-                                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-                                    <div>
-                                        <span style="font-size:0.75rem; font-weight:800; color:#db2777; text-transform:uppercase;">${category}</span>
-                                        <h3 style="margin:4px 0 0 0; color:#0f172a; font-size:1.25rem;">${docItem.icon || '📄'} ${docItem.title}</h3>
-                                    </div>
-                                    <div style="display:flex; gap:10px; align-items:center;">
-                                        ${window.favoritesManager ? window.favoritesManager.renderButton(docItem.id, docItem.title, 'Flow Reels 3.0', docItem.path) : ''}
-                                        <a href="${docItem.path}" download style="background:#ec4899; color:#fff; padding:8px 16px; border-radius:6px; text-decoration:none; font-weight:700; font-size:0.85rem;">⬇️ Baixar Arquivo</a>
-                                        <a href="${docItem.path}" target="_blank" style="background:#fff; color:#334155; border:1px solid #cbd5e1; padding:8px 16px; border-radius:6px; text-decoration:none; font-weight:700; font-size:0.85rem;">👀 Abrir Original</a>
-                                    </div>
-                                </div>
-                                <p style="margin:0 0 12px 0; color:#475569; font-size:0.92rem;">${docItem.description}</p>
-                                <div style="background:#f1f5f9; border:1px solid #cbd5e1; padding:6px 10px; border-radius:4px; font-family:monospace; font-size:0.8rem; color:#475569;">
-                                    📂 <strong>Caminho no Portal:</strong> ${docItem.path}
-                                </div>
-                            </div>
-                        `;
-
-                        contentArea.innerHTML = `
-                            <div style="max-width: 920px; margin: 0 auto; padding: 24px 32px;">
-                                ${headerCard}
-                                <div style="color:#1e293b; line-height:1.7; font-size:1rem;">
-                                    ${renderedBody}
-                                </div>
-                            </div>
-                        `;
-                    })
-                    .catch(err => {
-                        contentArea.innerHTML = `<div style="padding:40px; color:#ef4444;">Erro ao carregar documento: ${err.message}</div>`;
-                    });
-            };
-
-            linkList.appendChild(btn);
-        });
+    const api = window.createStandardToolView({
+        containerId: 'flow-reels-view',
+        kbColorKey: 'flow-reels-view',
+        enablePerItemInfographic: true,
+        title: 'Flow Reels 3.0 — Fábrica de Cortes & Reels Narrados',
+        badge: 'Plugin Claude Code · Motor 2.0 · 13 Gates',
+        icon: '🎬',
+        tagline: '8 Skills orquestradas com 3 Paradas Humanas, Visão 3D (Depth Anything + BiRefNet), Liquid Glass e Funil DM',
+        description: 'Ecossistema completo que transforma vídeos longos ou tendências em <strong>Reels verticais 1080×1920</strong>: 6 eliminadores + Leitor Frio, Motor 2.0 com Visão 3D e Liquid Glass, <strong>13 Gates Automáticos</strong> e Studio Web de aprovação.',
+        themeColor: '#ec4899',
+        themeGradient: 'linear-gradient(135deg, #090d16 0%, #1e1b4b 55%, #3b0764 100%)',
+        commandPrefix: '/flow-reels:',
+        itemType: 'Flow Reels 3.0',
+        pills: [
+            { text: '🧰 8 Skills Orquestradas' },
+            { text: '🛑 3 Paradas Humanas' },
+            { text: '🎥 Motor 2.0 + Visão 3D' },
+            { text: '🛡️ 13 Gates Automáticos' },
+            { text: '📚 34 Arquivos & Referências' }
+        ],
+        tabs: [
+            { id: 'guide', label: '✨ Guia Visual & Arquitetura' },
+            { id: 'memorex', label: '🧠 Infográfico & Memorex' },
+            { id: 'all', label: '📚 Explorador de Skills & Docs (34)' }
+        ],
+        customTabs: {
+            guide: { fullWidth: true, html: '<div class="fr-guide-container">' + guideHtml + '</div>' }
+        },
+        data: flowReelsData
     });
 
-    // Mode toggle buttons
-    const btnGuide = hero.querySelector('#fr-btn-guide');
-    const btnDocs = hero.querySelector('#fr-btn-docs');
-
-    btnGuide.onclick = () => {
-        btnGuide.classList.add('active');
-        btnDocs.classList.remove('active');
-        guideWrapper.style.display = 'block';
-        docsWrapper.style.display = 'none';
-    };
-
-    btnDocs.onclick = () => {
-        btnDocs.classList.add('active');
-        btnGuide.classList.remove('active');
-        guideWrapper.style.display = 'none';
-        docsWrapper.style.display = 'flex';
-        if (firstDocItem && !docsWrapper.querySelector('.kb-nav-btn.active')) {
-            firstDocItem.btn.click();
+    window.openFlowReelsDoc = function(docId) {
+        if (api && typeof api.openItemById === 'function') {
+            api.openItemById(docId);
         }
     };
 }
+
+window.initFlowReelsView = initFlowReelsView;

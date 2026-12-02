@@ -1,16 +1,15 @@
+// Modern Unified Tool-View for demos_scraping_view.js
 document.addEventListener('DOMContentLoaded', () => {
     initDemosScrapingView();
 });
 
 function initDemosScrapingView() {
-    const container = document.getElementById('demos-scraping-view');
-    if (!container || typeof demosScrapingData === 'undefined') return;
+    if (typeof demosScrapingData === 'undefined' || typeof window.createStandardToolView !== 'function') return;
 
-    container.innerHTML = '';
-
-    // Scoped styles for Demos Scraping View
-    const styleEl = document.createElement('style');
-    styleEl.textContent = `
+    if (!document.getElementById('ds-scoped-styles')) {
+        const styleEl = document.createElement('style');
+        styleEl.id = 'ds-scoped-styles';
+        styleEl.textContent = `
         .ds-hero {
             background: linear-gradient(135deg, #431407 0%, #7c2d12 50%, #0f172a 100%);
             color: #fff;
@@ -174,48 +173,10 @@ function initDemosScrapingView() {
             display: inline-block;
         }
     `;
-    container.appendChild(styleEl);
+        document.head.appendChild(styleEl);
+    }
 
-    // Hero Header
-    const hero = document.createElement('div');
-    hero.className = 'ds-hero';
-    hero.innerHTML = `
-        <div class="ds-badge">🕷️ PLAYWRIGHT · WEB SCRAPING · CLAUDE CODE ENGINEERING</div>
-        <h2>🕷️ Demos Browser Automation & Web Scraping <span style="font-size:0.95rem; font-weight:600; color:#fbbf24; background:rgba(255,255,255,0.1); padding:4px 10px; border-radius:6px;">Playwright + Câmara dos Deputados + Claude Haiku</span></h2>
-        <p>
-            Laboratório prático de automação de navegador e coleta inteligente de dados públicos. Demonstra os dois músculos combinados: <strong>Playwright</strong> para renderizar SPAs modernas com locators resilientes (e fallback automático para API oficial) + <strong>Claude Haiku 4.5</strong> para classificar relevância, extrair entidades e resumir Projetos de Lei da Câmara dos Deputados em CSV estruturado.
-        </p>
-        <div class="ds-mode-bar">
-            <button class="ds-mode-btn active" id="ds-btn-guide">✨ Guia de Arquitetura, Seletores & Amostra Real</button>
-            <button class="ds-mode-btn" id="ds-btn-docs">💻 Explorador de Código & Datasets (7 arquivos)</button>
-        </div>
-    `;
-    container.appendChild(hero);
-
-    // Mode 1: Visual Guide
-    const guideWrapper = document.createElement('div');
-    guideWrapper.className = 'ds-guide-container';
-    guideWrapper.id = 'ds-guide-wrapper';
-
-    // Mode 2: Code Explorer
-    const docsWrapper = document.createElement('div');
-    docsWrapper.className = 'kb-layout';
-    docsWrapper.id = 'ds-docs-wrapper';
-    docsWrapper.style.display = 'none';
-
-    container.appendChild(guideWrapper);
-    container.appendChild(docsWrapper);
-
-    window.openDemosScrapingDoc = function(docId) {
-        document.getElementById('ds-btn-docs').click();
-        const targetBtn = document.querySelector(`#ds-docs-wrapper .kb-nav-btn[data-doc-id="${docId}"]`);
-        if (targetBtn) {
-            targetBtn.click();
-            if (window.scrollPortalToTop) window.scrollPortalToTop(true);
-        }
-    };
-
-    guideWrapper.innerHTML = `
+    const guideHtml = `
         <!-- 1. ARQUITETURA DO MONITOR LEGISLATIVO -->
         <div class="ds-card">
             <h3 class="ds-title">🏛️ Arquitetura do Bot Monitor da Câmara (Playwright SPA + Plano B + Claude)</h3>
@@ -402,162 +363,41 @@ function initDemosScrapingView() {
         </div>
     `;
 
-    // Populate Mode 2: Code & Datasets Explorer
-    const sidebar = document.createElement('div');
-    sidebar.className = 'kb-sidebar';
-    sidebar.style.overflowY = 'auto';
-
-    const contentArea = document.createElement('div');
-    contentArea.className = 'kb-page-content';
-    contentArea.style.overflowY = 'auto';
-
-    docsWrapper.appendChild(sidebar);
-    docsWrapper.appendChild(contentArea);
-
-    const categories = Object.keys(demosScrapingData);
-    let firstDocItem = null;
-
-    categories.forEach(category => {
-        const catHeader = document.createElement('div');
-        catHeader.className = 'kb-category-header';
-        catHeader.innerText = category;
-        catHeader.style.padding = '12px 15px';
-        catHeader.style.fontWeight = 'bold';
-        catHeader.style.color = '#323130';
-        catHeader.style.backgroundColor = '#f3f2f1';
-        catHeader.style.borderLeft = '4px solid #f59e0b';
-        catHeader.style.cursor = 'pointer';
-        catHeader.style.marginTop = '10px';
-        sidebar.appendChild(catHeader);
-
-        const linkList = document.createElement('div');
-        linkList.style.display = 'block';
-        sidebar.appendChild(linkList);
-
-        catHeader.onclick = () => {
-            linkList.style.display = linkList.style.display === 'none' ? 'block' : 'none';
-        };
-
-        const docsList = demosScrapingData[category];
-        docsList.forEach(docItem => {
-            const btn = document.createElement('div');
-            btn.className = 'kb-nav-btn';
-            btn.setAttribute('data-doc-id', docItem.id);
-            btn.innerHTML = `
-                <div style="display:flex; align-items:center; gap:8px;">
-                    <span style="font-size:1.1rem;">${docItem.icon || '📄'}</span>
-                    <span style="font-weight:600; color:#323130; font-size:0.93rem;">${docItem.title}</span>
-                </div>
-                <div style="font-size:0.78rem; color:#605e5c; margin-top:4px; line-height:1.35; white-space:normal;">
-                    ${docItem.description}
-                </div>
-            `;
-
-            if (!firstDocItem) firstDocItem = { btn, docItem, category };
-
-            btn.onclick = () => {
-                document.querySelectorAll('#ds-docs-wrapper .kb-nav-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                contentArea.innerHTML = '<div style="padding:40px; text-align:center; color:#64748b;">⏳ Carregando arquivo...</div>';
-
-                const loadPromise = (typeof docItem.content === 'string')
-                    ? Promise.resolve(docItem.content)
-                    : fetch(docItem.path + '?v=' + new Date().getTime()).then(r => {
-                        if (!r.ok) throw new Error('Arquivo não encontrado: ' + docItem.path);
-                        return r.text();
-                    });
-
-                loadPromise
-                    .then(text => {
-                        const isCodeFile = docItem.path.endsWith('.py') || docItem.path.endsWith('.json') || docItem.path.endsWith('.csv') || docItem.path.endsWith('.txt') || docItem.path.endsWith('.example');
-                        let renderedBody = '';
-
-                        if (isCodeFile) {
-                            const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-                            renderedBody = `<pre style="background:#0f172a; color:#f8fafc; padding:22px; border-radius:10px; overflow-x:auto; font-family:'Courier New', monospace; font-size:0.86rem; line-height:1.6; border-left:4px solid #f59e0b;"><code>${escaped}</code></pre>`;
-                        } else {
-                            const preBlocks = [];
-                            let processedText = text.replace(/```[a-zA-Z0-9_-]*\n([\s\S]*?)```/g, (match, p1) => {
-                                const esc = p1.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-                                preBlocks.push(esc);
-                                return `__PRE_BLOCK_${preBlocks.length - 1}__`;
-                            });
-
-                            let html = processedText
-                                .replace(/^### (.*$)/gim, '<h3 style="margin-top:28px; margin-bottom:12px; color:#1e293b; font-size:1.3rem;">$1</h3>')
-                                .replace(/^## (.*$)/gim, '<h2 style="margin-top:36px; margin-bottom:16px; color:#0f172a; border-bottom:1px solid #e2e8f0; padding-bottom:8px; font-size:1.6rem;">$1</h2>')
-                                .replace(/^# (.*$)/gim, '<h1 style="margin-top:10px; margin-bottom:20px; color:#0f172a; font-size:2rem; font-weight:800;">$1</h1>')
-                                .replace(/\*\*(.*?)\*\*/gim, '<strong style="color:#0f172a;">$1</strong>')
-                                .replace(/\*(.*?)\*/gim, '<em>$1</em>')
-                                .replace(/`([^`]+)`/gim, '<code style="background:#f1f5f9; padding:2px 6px; border-radius:4px; font-family:monospace; color:#d97706; font-size:0.88em;">$1</code>')
-                                .replace(/^\> (.*$)/gim, '<blockquote style="border-left:4px solid #f59e0b; background:#fffbeb; padding:12px 16px; margin:14px 0; color:#92400e; border-radius:0 6px 6px 0;">$1</blockquote>')
-                                .replace(/^\- (.*$)/gim, '<li style="margin-left:20px; margin-bottom:6px; line-height:1.6; color:#334155;">$1</li>')
-                                .replace(/\n\n/gim, '<br><br>');
-
-                            html = html.replace(/__PRE_BLOCK_(\d+)__/g, (match, idx) => {
-                                return `<pre style="background:#0f172a; color:#f8fafc; padding:16px; border-radius:8px; overflow-x:auto; margin:18px 0; font-family:monospace; font-size:0.88rem; line-height:1.5;"><code>${preBlocks[idx]}</code></pre>`;
-                            });
-                            renderedBody = html;
-                        }
-
-                        const fileName = docItem.path.split('/').pop();
-                        const headerCard = `
-                            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-bottom: 28px;">
-                                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-                                    <div>
-                                        <span style="font-size:0.75rem; font-weight:800; color:#d97706; text-transform:uppercase;">${category}</span>
-                                        <h3 style="margin:4px 0 0 0; color:#0f172a; font-size:1.25rem;">${docItem.icon || '📄'} ${docItem.title}</h3>
-                                    </div>
-                                    <div style="display:flex; gap:10px; align-items:center;">
-                                        ${window.favoritesManager ? window.favoritesManager.renderButton(docItem.id, docItem.title, 'Demos Playwright & Scraping', docItem.path) : ''}
-                                        <a href="${docItem.path}" download="${fileName}" style="background:#f59e0b; color:#fff; padding:8px 16px; border-radius:6px; text-decoration:none; font-weight:700; font-size:0.85rem;">⬇️ Baixar ${fileName}</a>
-                                        <a href="${docItem.path}" target="_blank" style="background:#fff; color:#334155; border:1px solid #cbd5e1; padding:8px 16px; border-radius:6px; text-decoration:none; font-weight:700; font-size:0.85rem;">👀 Abrir Raw</a>
-                                    </div>
-                                </div>
-                                <p style="margin:0 0 12px 0; color:#475569; font-size:0.92rem;">${docItem.description}</p>
-                                <div style="background:#f1f5f9; border:1px solid #cbd5e1; padding:6px 10px; border-radius:4px; font-family:monospace; font-size:0.8rem; color:#475569;">
-                                    📂 <strong>Arquivo no Portal:</strong> ${docItem.path}
-                                </div>
-                            </div>
-                        `;
-
-                        contentArea.innerHTML = `
-                            <div style="max-width: 920px; margin: 0 auto; padding: 24px 32px;">
-                                ${headerCard}
-                                <div style="color:#1e293b; line-height:1.7; font-size:1rem;">
-                                    ${renderedBody}
-                                </div>
-                            </div>
-                        `;
-                    })
-                    .catch(err => {
-                        contentArea.innerHTML = `<div style="padding:40px; color:#ef4444;">Erro ao carregar arquivo: ${err.message}</div>`;
-                    });
-            };
-
-            linkList.appendChild(btn);
-        });
+    const api = window.createStandardToolView({
+        containerId: 'demos-scraping-view',
+        kbColorKey: 'demos-scraping-view',
+        enablePerItemInfographic: true,
+        title: 'Demos Browser Automation & Web Scraping',
+        badge: 'Playwright · Câmara dos Deputados · Claude Haiku',
+        icon: '🕷️',
+        tagline: 'Automação SPA resiliente com Playwright, fallback automático para API oficial e triagem estruturada via Claude Haiku 4.5',
+        description: 'Laboratório prático de automação de navegador e coleta inteligente de dados públicos: <strong>Playwright</strong> com locators resilientes + fallback oficial da Câmara dos Deputados + <strong>Claude Haiku 4.5</strong> exportando CSV estruturado.',
+        themeColor: '#f59e0b',
+        themeGradient: 'linear-gradient(135deg, #431407 0%, #7c2d12 50%, #0f172a 100%)',
+        itemType: 'Demos Scraping',
+        pills: [
+            { text: '🕷️ Playwright SPA + Locators' },
+            { text: '🛡️ Fallback API Câmara v2' },
+            { text: '🧠 Triagem Claude Haiku 4.5' },
+            { text: '⚖️ Ética & LGPD' },
+            { text: '💻 7 Arquivos Executáveis' }
+        ],
+        tabs: [
+            { id: 'guide', label: '✨ Guia de Arquitetura & Amostra Real' },
+            { id: 'memorex', label: '🧠 Infográfico & Memorex' },
+            { id: 'all', label: '💻 Explorador de Código & Datasets (7)' }
+        ],
+        customTabs: {
+            guide: { fullWidth: true, html: '<div class="ds-guide-container">' + guideHtml + '</div>' }
+        },
+        data: demosScrapingData
     });
 
-    // Mode toggle buttons
-    const btnGuide = hero.querySelector('#ds-btn-guide');
-    const btnDocs = hero.querySelector('#ds-btn-docs');
-
-    btnGuide.onclick = () => {
-        btnGuide.classList.add('active');
-        btnDocs.classList.remove('active');
-        guideWrapper.style.display = 'block';
-        docsWrapper.style.display = 'none';
-    };
-
-    btnDocs.onclick = () => {
-        btnDocs.classList.add('active');
-        btnGuide.classList.remove('active');
-        guideWrapper.style.display = 'none';
-        docsWrapper.style.display = 'flex';
-        if (firstDocItem && !docsWrapper.querySelector('.kb-nav-btn.active')) {
-            firstDocItem.btn.click();
+    window.openDemosScrapingDoc = function(docId) {
+        if (api && typeof api.openItemById === 'function') {
+            api.openItemById(docId);
         }
     };
 }
+
+window.initDemosScrapingView = initDemosScrapingView;

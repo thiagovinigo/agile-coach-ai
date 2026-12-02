@@ -442,8 +442,7 @@ async function loadAndMigrateContent() {
             window.initModernKbViews(doc);
         }
 
-        // Popula as views legadas restantes (Arquitetura IA e Apresentação interna)
-        extractSection('kb-arquitetura-ia', 'kb-arquitetura-ia');
+        // Popula a view legada restante (Apresentação interna)
         extractSection('kb-apresentacao', 'kb-apresentacao');
 
     } catch (error) {
