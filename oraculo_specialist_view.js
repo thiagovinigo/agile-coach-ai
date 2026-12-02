@@ -55,6 +55,7 @@ function initOraculoSpecialistView() {
         ],
         tabs: [
             { id: 'all', label: '🧩 Quadros Miro (10)' },
+            { id: 'anexos', label: '📎 Anexos Locais (6)' },
             { id: 'memorex', label: '🧠 Infográfico & Memorex' },
             { id: '1. Projetos', label: '⚡ Lean Inception & Discovery (4)' },
             { id: '2. PBB', label: '🗺️ PBB, Story Map & BDD (2)' },
@@ -62,6 +63,14 @@ function initOraculoSpecialistView() {
             { id: '4. Aulas', label: '📚 Aulas, Livros & Links (1)' },
             { id: 'cheatsheet', label: '⚡ Mapa & Downloads' }
         ],
+        customTabs: {
+            anexos: {
+                fullWidth: true,
+                render: (area) => {
+                    area.innerHTML = window.renderOraculoAnexosTab ? window.renderOraculoAnexosTab('specialist', '#0d9488') : '';
+                }
+            }
+        },
         data,
         cheatsheetHtml
     });

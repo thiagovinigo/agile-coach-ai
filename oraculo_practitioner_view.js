@@ -56,6 +56,7 @@ function initOraculoPractitionerView() {
         ],
         tabs: [
             { id: 'all', label: '🧩 Quadros Miro (12)' },
+            { id: 'anexos', label: '📎 Anexos Locais (54)' },
             { id: 'memorex', label: '🧠 Infográfico & Memorex' },
             { id: '1. Acordos', label: '🤝 Acordos & Base (3)' },
             { id: '2. Histórias', label: '📝 Histórias & Kanban (4)' },
@@ -63,6 +64,14 @@ function initOraculoPractitionerView() {
             { id: '4. Pessoas', label: '💬 CNV, M3.0 & Drives (2)' },
             { id: 'cheatsheet', label: '⚡ Mapa & Downloads' }
         ],
+        customTabs: {
+            anexos: {
+                fullWidth: true,
+                render: (area) => {
+                    area.innerHTML = window.renderOraculoAnexosTab ? window.renderOraculoAnexosTab('practitioner', '#7c3aed') : '';
+                }
+            }
+        },
         data,
         cheatsheetHtml
     });

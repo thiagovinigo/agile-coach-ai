@@ -219,4 +219,108 @@
     window.miroSticky = function (color, title, body) {
         return `<div class="mc-sticky ${color || 'yellow'}">${title ? `<strong>${title}</strong>` : ''}${body || ''}</div>`;
     };
+
+    window.openLocalPdfPreview = function (viewerId, filePath, fileName) {
+        const box = document.getElementById(viewerId);
+        if (!box) return;
+        const safeUrl = encodeURI(filePath);
+        box.style.display = 'block';
+        box.innerHTML = `
+            <div style="background:#0f172a; color:#f8fafc; padding:12px 16px; border-radius:12px 12px 0 0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                <strong style="font-size:0.95rem;">📄 Visualizando: ${fileName}</strong>
+                <div style="display:flex; gap:8px;">
+                    <a href="${safeUrl}" target="_blank" style="background:#0284c7; color:#fff; padding:6px 12px; border-radius:6px; text-decoration:none; font-size:0.8rem; font-weight:700;">↗ Nova Aba</a>
+                    <a href="${safeUrl}" download="${fileName}" style="background:#10b981; color:#fff; padding:6px 12px; border-radius:6px; text-decoration:none; font-size:0.8rem; font-weight:700;">⬇️ Baixar</a>
+                    <button type="button" onclick="document.getElementById('${viewerId}').style.display='none'" style="background:#334155; color:#fff; border:none; padding:6px 12px; border-radius:6px; cursor:pointer; font-size:0.8rem; font-weight:700;">✖ Fechar</button>
+                </div>
+            </div>
+            <iframe src="${safeUrl}" style="width:100%; height:640px; border:2px solid #0f172a; border-top:none; border-radius:0 0 12px 12px; background:#fff; display:block;"></iframe>
+        `;
+        box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    window.renderOraculoAnexosTab = function (key, accent) {
+        injectMiroStyles();
+        const bundle = window.ORACULO_ANEXOS && window.ORACULO_ANEXOS[key];
+        if (!bundle) return '<div style="padding:30px; color:#64748b;">Nenhum anexo encontrado.</div>';
+        const dl = bundle.downloaded || [];
+        const ext = bundle.external_large_or_video || [];
+        const viewerId = 'pdf-viewer-' + key;
+
+        const grouped = {};
+        dl.forEach(f => {
+            const g = f.group + (f.subfolder ? ' · ' + f.subfolder.replace(/\/$/, '') : '');
+            (grouped[g] = grouped[g] || []).push(f);
+        });
+
+        const iconFor = (e) => e === 'pdf' ? '📕' : (e === 'xlsx' ? '📗' : (e === 'zip' ? '🗜️' : '📄'));
+        const fmtSize = (kb) => kb >= 1024 ? (kb / 1024).toFixed(1) + ' MB' : Math.round(kb) + ' KB';
+
+        let html = `
+            <div style="padding:16px 24px 40px; background:#fff; border-radius:12px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; border-bottom:2px solid #e2e8f0; padding-bottom:14px; margin-bottom:20px;">
+                    <div>
+                        <h2 style="margin:0 0 4px; color:#0f172a;">📎 Biblioteca de Anexos Locais (${dl.length} arquivos baixados no site)</h2>
+                        <p style="margin:0; color:#64748b; font-size:0.94rem;">PDFs abrem direto aqui no portal (preview embutido) e Planilhas/Canvases PACC/ZIPs estão prontos para download imediato.</p>
+                    </div>
+                    <span style="background:${accent || '#7c3aed'}18; color:${accent || '#7c3aed'}; border:1px solid ${accent || '#7c3aed'}55; padding:6px 14px; border-radius:999px; font-size:0.82rem; font-weight:800;">✅ 100% Hospedado Localmente</span>
+                </div>
+
+                <div id="${viewerId}" style="display:none; margin-bottom:24px;"></div>
+        `;
+
+        Object.keys(grouped).forEach(gName => {
+            const files = grouped[gName];
+            html += `
+                <div class="mc-frame" style="border-top:4px solid ${accent || '#7c3aed'};">
+                    <div class="mc-frame-title"><span>📂 ${gName}</span><span>${files.length} arquivos</span></div>
+                    <div class="mc-grid-3">
+                        ${files.map(f => {
+                            const safeUrl = encodeURI(f.path);
+                            const safeName = (f.name || '').replace(/'/g, "\\'");
+                            return `
+                                <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:13px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+                                    <div>
+                                        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px;">
+                                            <span style="font-size:1.3rem;">${iconFor(f.ext)}</span>
+                                            <span style="font-size:0.72rem; font-weight:800; text-transform:uppercase; background:#e2e8f0; color:#334155; padding:2px 8px; border-radius:999px;">${(f.ext || 'file').toUpperCase()} · ${fmtSize(f.size_kb || 0)}</span>
+                                        </div>
+                                        <div style="font-weight:700; color:#0f172a; font-size:0.88rem; line-height:1.35; word-break:break-word;">${f.name}</div>
+                                    </div>
+                                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                        ${f.ext === 'pdf' ? `<button type="button" onclick="openLocalPdfPreview('${viewerId}', '${f.path.replace(/'/g, "\\'")}', '${safeName}')" style="flex:1; background:${accent || '#7c3aed'}; color:#fff; border:none; padding:7px 10px; border-radius:6px; font-size:0.78rem; font-weight:700; cursor:pointer;">👀 Ler PDF Aqui</button>` : ''}
+                                        <a href="${safeUrl}" download="${f.name}" style="flex:1; text-align:center; background:#0f172a; color:#fff; padding:7px 10px; border-radius:6px; text-decoration:none; font-size:0.78rem; font-weight:700;">⬇️ Baixar</a>
+                                        ${f.driveUrl ? `<a href="${f.driveUrl}" target="_blank" title="Abrir original no Google Drive" style="background:#fff; color:#334155; border:1px solid #cbd5e1; padding:7px 9px; border-radius:6px; text-decoration:none; font-size:0.78rem; font-weight:700;">☁️</a>` : ''}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        });
+
+        if (ext.length > 0) {
+            html += `
+                <div class="mc-frame" style="border-top:4px solid #f59e0b;">
+                    <div class="mc-frame-title"><span>🎬 Vídeos &amp; Arquivos Pesados (&gt; 45 MB) no Google Drive</span><span>${ext.length} itens</span></div>
+                    <div class="mc-grid-3">
+                        ${ext.map(e => `
+                            <a href="${e.url}" target="_blank" rel="noopener" style="text-decoration:none; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:6px; color:#0f172a;">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <span>${(e.mimeType || '').startsWith('video/') || (e.name || '').match(/\.(mp4|mkv)$/i) ? '🎬' : '📦'}</span>
+                                    <span style="font-size:0.72rem; font-weight:800; color:#b45309;">${e.size_mb ? e.size_mb + ' MB' : 'Drive'} ↗</span>
+                                </div>
+                                <div style="font-weight:700; font-size:0.86rem; line-height:1.35; word-break:break-word;">${e.name}</div>
+                                <div style="font-size:0.76rem; color:#64748b;">${e.group}${e.subfolder ? ' · ' + e.subfolder.replace(/\/$/, '') : ''}</div>
+                            </a>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        html += '</div>';
+        return html;
+    };
 })();
