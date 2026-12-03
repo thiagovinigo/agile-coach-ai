@@ -336,43 +336,124 @@
         document.head.appendChild(st);
     }
 
-    function buildAreaSvg(points, unit, accent, gradId) {
-        const W = 440, H = 185, padL = 44, padR = 16, padT = 18, padB = 28;
-        const maxY = Math.max(1, ...points.map(p => p.y)) * 1.15;
+    function computeNiceMax(rawMax, isPercent) {
+        if (isPercent && rawMax <= 100) return 100;
+        if (rawMax <= 0) return 10;
+        const exp = Math.floor(Math.log10(rawMax));
+        const mag = Math.pow(10, exp);
+        const norm = rawMax / mag;
+        const niceNorm = norm <= 1 ? 1 : norm <= 1.2 ? 1.2 : norm <= 1.5 ? 1.5 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 3 ? 3 : norm <= 4 ? 4 : norm <= 5 ? 5 : norm <= 6 ? 6 : norm <= 8 ? 8 : 10;
+        return niceNorm * mag;
+    }
+
+    function fmtPtNum(val, decimals) {
+        return Number(val).toLocaleString('pt-BR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+
+    function fmtAxisTick(val, isPercent, isCurrency) {
+        if (isPercent) return `${Math.round(val)}%`;
+        if (Math.abs(val) >= 1000000) return `${(val / 1000000).toFixed(1).replace('.0', '')}M`;
+        if (Math.abs(val) >= 1000) return `${(val / 1000).toFixed(val % 1000 === 0 ? 0 : 1).replace('.0', '')}k`;
+        if (isCurrency) return `R$${Math.round(val)}`;
+        return Number.isInteger(val) ? String(val) : val.toFixed(1).replace('.', ',');
+    }
+
+    function fmtCalcResult(val, unit) {
+        const u = String(unit || '');
+        const isCurrency = /R\$/.test(u);
+        const isPercent = /%/.test(u);
+        if (isCurrency) {
+            const suffix = u.replace(/R\$\s*/i, '').trim();
+            return `R$ ${Math.round(val).toLocaleString('pt-BR')}${suffix ? ' ' + suffix : ''}`;
+        }
+        if (isPercent) {
+            const suffix = u.replace(/%/g, '').trim();
+            const dec = Math.abs(val - Math.round(val)) < 0.05 ? 0 : 1;
+            return `${fmtPtNum(val, dec)}%${suffix ? ' ' + suffix : ''}`;
+        }
+        const dec = Math.abs(val) >= 100 ? 0 : (Math.abs(val - Math.round(val)) < 0.01 ? 0 : 1);
+        return `${fmtPtNum(val, dec)}${u ? ' ' + u : ''}`;
+    }
+
+    function buildAreaSvg(points, unit, accent, gradId, activeX, activeY, xTitle, activeColor) {
+        const u = String(unit || '');
+        const isPercent = /%/.test(u);
+        const isCurrency = /R\$/.test(u);
+        const W = 460, H = 228, padL = 56, padR = 24, padT = 34, padB = 42;
+        const rawMax = Math.max(1, ...points.map(p => p.y), activeY || 0);
+        const maxY = computeNiceMax(rawMax, isPercent);
         const iW = W - padL - padR, iH = H - padT - padB;
-        const coords = points.map((p, i) => ({
-            x: padL + (points.length > 1 ? (i / (points.length - 1)) * iW : iW / 2),
-            y: padT + iH - (p.y / maxY) * iH,
-            label: p.x,
+        const minX = points[0].xNum;
+        const maxX = points[points.length - 1].xNum;
+        const spanX = Math.max(0.0001, maxX - minX);
+
+        const toSvgX = (xVal) => padL + ((xVal - minX) / spanX) * iW;
+        const toSvgY = (yVal) => padT + iH - (Math.max(0, Math.min(maxY, yVal)) / maxY) * iH;
+
+        const coords = points.map(p => ({
+            x: toSvgX(p.xNum),
+            y: toSvgY(p.y),
+            xNum: p.xNum,
+            label: p.label,
             val: p.y
         }));
+
         const line = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
         const area = `${line} L ${coords[coords.length - 1].x.toFixed(1)} ${(padT + iH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(padT + iH).toFixed(1)} Z`;
+
         const grid = [0, 0.25, 0.5, 0.75, 1].map(f => {
             const y = padT + iH * (1 - f);
-            const v = (maxY * f).toFixed(maxY >= 10 ? 0 : 1);
-            return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3 3" />
-                    <text x="${padL - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10">${v}</text>`;
+            const tickVal = maxY * f;
+            return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${f === 0 ? '#cbd5e1' : '#e2e8f0'}" stroke-dasharray="${f === 0 ? 'none' : '3 3'}" />
+                    <text x="${padL - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10.5" font-weight="600">${fmtAxisTick(tickVal, isPercent, isCurrency)}</text>`;
         }).join('');
-        const xLbl = coords.filter((_, i) => i % Math.max(1, Math.floor(coords.length / 6)) === 0 || i === coords.length - 1).map(c =>
-            `<text x="${c.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#64748b" font-size="10">${c.label}</text>`
+
+        const stepIdx = Math.max(1, Math.ceil(coords.length / 7));
+        const xLbl = coords.filter((_, i) => i % stepIdx === 0 || i === coords.length - 1).map(c =>
+            `<text x="${c.x.toFixed(1)}" y="${H - 22}" text-anchor="middle" fill="#64748b" font-size="10.5" font-weight="600">${c.label}</text>`
         ).join('');
+
         const dots = coords.map(c =>
-            `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.5" fill="${accent}" stroke="#fff" stroke-width="1.5"><title>${c.label} → ${c.val.toFixed(1)} ${unit || ''}</title></circle>`
+            `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.5" fill="${accent}" stroke="#fff" stroke-width="1.5"><title>${c.label} → ${fmtCalcResult(c.val, unit)}</title></circle>`
         ).join('');
+
+        // Marcador ativo "VOCÊ ESTÁ AQUI"
+        let activeSvg = '';
+        if (typeof activeX === 'number' && typeof activeY === 'number' && !isNaN(activeX) && !isNaN(activeY)) {
+            const clampedX = Math.max(minX, Math.min(maxX, activeX));
+            const ax = toSvgX(clampedX);
+            const ay = toSvgY(activeY);
+            const col = activeColor || accent;
+            const shortVal = fmtAxisTick(activeY, isPercent, isCurrency);
+            const pillText = `${String(activeX).replace('.', ',')} → ${isCurrency ? 'R$ ' + Math.round(activeY).toLocaleString('pt-BR') : shortVal}`;
+            const pillW = Math.max(76, pillText.length * 6.8 + 16);
+            const pillX = Math.max(padL, Math.min(W - padR - pillW, ax - pillW / 2));
+            const pillY = ay < padT + 30 ? ay + 12 : ay - 30;
+            activeSvg = `
+                <line x1="${ax.toFixed(1)}" y1="${padT}" x2="${ax.toFixed(1)}" y2="${(padT + iH).toFixed(1)}" stroke="${col}" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.7" />
+                <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="10" fill="${col}" opacity="0.18" />
+                <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="5.5" fill="${col}" stroke="#fff" stroke-width="2.2" />
+                <rect x="${pillX.toFixed(1)}" y="${pillY.toFixed(1)}" width="${pillW.toFixed(1)}" height="21" rx="6" fill="#0f172a" />
+                <text x="${(pillX + pillW / 2).toFixed(1)}" y="${(pillY + 14).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">${pillText}</text>
+            `;
+        }
+
         return `
-            <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">
+            <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;" role="img" aria-label="Gráfico de projeção interativo">
                 <defs>
                     <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stop-color="${accent}" stop-opacity="0.34" />
+                        <stop offset="5%" stop-color="${accent}" stop-opacity="0.30" />
                         <stop offset="95%" stop-color="${accent}" stop-opacity="0.02" />
                     </linearGradient>
                 </defs>
+                <text x="${padL}" y="14" fill="#475569" font-size="10" font-weight="800" text-anchor="start">↑ ${esc(unit || 'Resultado')}</text>
                 ${grid}
                 <path d="${area}" fill="url(#${gradId})" />
                 <path d="${line}" fill="none" stroke="${accent}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
                 ${dots}
+                ${activeSvg}
                 ${xLbl}
+                <text x="${(padL + iW / 2).toFixed(1)}" y="${H - 5}" text-anchor="middle" fill="#64748b" font-size="10" font-weight="700">← ${esc(xTitle || 'Variável')} →</text>
             </svg>
         `;
     }
@@ -383,63 +464,180 @@
         const varying = formula.variables.find(v => v.id === formula.chartConfig.varyingVariableId) || formula.variables[0];
         const gradId = 'etsGrad' + Math.random().toString(36).slice(2, 8);
 
+        // Gera cenários prontos em 1 clique (customizados ou automáticos baseados nos extremos da variável principal)
+        const presets = Array.isArray(formula.presets) && formula.presets.length ? formula.presets : (() => {
+            const mn = varying.min;
+            const mx = varying.max;
+            const midRaw = mn + (mx - mn) / 2;
+            const step = varying.step || 1;
+            const mid = Math.round(midRaw / step) * step;
+            return [
+                { label: `🟢 Mínimo (${String(mn).replace('.', ',')})`, values: { [varying.id]: mn } },
+                { label: `🟡 Padrão (${String(varying.defaultValue).replace('.', ',')})`, values: { [varying.id]: varying.defaultValue } },
+                { label: `🔵 Médio (${String(mid).replace('.', ',')})`, values: { [varying.id]: mid } },
+                { label: `🔴 Máximo (${String(mx).replace('.', ',')})`, values: { [varying.id]: mx } }
+            ].filter((p, idx, arr) => arr.findIndex(x => x.values[varying.id] === p.values[varying.id]) === idx);
+        })();
+
+        const humanFormula = formula.formulaHuman || formula.formulaExpression;
+
         container.innerHTML = `
-            <div style="background:#fff; border:1.5px solid #bfdbfe; border-radius:20px; padding:22px;">
+            <div style="background:#fff; border:1.5px solid #cbd5e1; border-radius:20px; padding:22px 24px; box-shadow:0 4px 16px rgba(15,23,42,0.04);">
                 <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
                     <div style="display:flex; align-items:center; gap:10px;">
-                        <div style="width:34px; height:34px; border-radius:999px; background:#eff6ff; color:${accent}; display:flex; align-items:center; justify-content:center; font-family:serif; font-style:italic; font-weight:900; font-size:1.2rem;">ƒ</div>
-                        <strong style="font-size:0.98rem; color:#0f172a; text-transform:uppercase;">${esc(formula.name)}</strong>
-                    </div>
-                    <code style="background:#0f172a; color:#34d399; padding:5px 13px; border-radius:999px; font-weight:800; font-size:0.82rem;">${esc(formula.formulaExpression)}</code>
-                </div>
-                <p style="margin:0 0 12px; color:#475569; font-size:0.9rem;">${esc(formula.explanation)}</p>
-                <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:12px; padding:11px 14px; font-size:0.84rem; color:#1e3a8a; margin-bottom:14px;">
-                    <strong>🎯 Contexto de Aplicação:</strong> ${esc(formula.applicationContext)}
-                </div>
-                <div class="ets-grid-2" style="align-items:start;">
-                    <div style="display:flex; flex-direction:column; gap:11px;">
-                        <div style="font-size:0.72rem; font-weight:900; color:#64748b; text-transform:uppercase; letter-spacing:0.1em;">Variáveis (ajuste ao vivo)</div>
-                        ${formula.variables.map(v => `
-                            <div>
-                                <label style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:800; color:#334155; margin-bottom:4px;">
-                                    <span>${esc(v.name)}</span>
-                                    <span data-vl="${v.id}" style="color:${accent}; font-family:monospace;">${v.defaultValue}</span>
-                                </label>
-                                <input type="range" min="${v.min}" max="${v.max}" step="${v.step}" value="${v.defaultValue}" data-var="${v.id}" style="width:100%; accent-color:${accent};" />
-                            </div>
-                        `).join('')}
-                        <div style="border-top:1px solid #e2e8f0; padding-top:10px;">
-                            <div style="font-size:0.7rem; font-weight:800; color:#64748b; text-transform:uppercase;">Resultado Atual</div>
-                            <div id="ets-calc-res" style="font-size:1.85rem; font-weight:900; color:#059669;">—</div>
-                            <div id="ets-calc-note" style="font-size:0.81rem; color:#475569; margin-top:3px;"></div>
+                        <div style="width:36px; height:36px; border-radius:11px; background:${accent}18; border:1px solid ${accent}40; color:${accent}; display:flex; align-items:center; justify-content:center; font-family:serif; font-style:italic; font-weight:900; font-size:1.25rem;">ƒ</div>
+                        <div>
+                            <div style="font-size:0.66rem; font-weight:900; color:#64748b; text-transform:uppercase; letter-spacing:0.12em;">Simulador Interativo ao Vivo</div>
+                            <strong style="font-size:1.02rem; color:#0f172a;">${esc(formula.name)}</strong>
                         </div>
                     </div>
-                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:14px;">
-                        <div style="font-size:0.72rem; font-weight:900; color:#64748b; text-transform:uppercase; margin-bottom:8px;">📈 Projeção Variando: ${esc(varying.name)}</div>
-                        <div id="ets-calc-svg"></div>
+                    <code style="background:#0f172a; color:#34d399; padding:6px 14px; border-radius:10px; font-weight:800; font-size:0.82rem; border:1px solid #334155;">${esc(humanFormula)}</code>
+                </div>
+                <p style="margin:0 0 12px; color:#334155; font-size:0.92rem; line-height:1.58;">${esc(formula.explanation)}</p>
+                <div style="background:#eff6ff; border:1px solid #bfdbfe; border-left:4px solid ${accent}; border-radius:10px; padding:11px 14px; font-size:0.84rem; color:#1e3a8a; margin-bottom:16px;">
+                    <strong>🎯 Quando usar na prática:</strong> ${esc(formula.applicationContext)}
+                </div>
+
+                <div style="display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin-bottom:16px; padding:10px 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px;">
+                    <span style="font-size:0.71rem; font-weight:900; color:#475569; text-transform:uppercase; letter-spacing:0.06em; margin-right:4px;">🧪 Testar cenário pronto:</span>
+                    ${presets.map((pr, pi) => `<button type="button" data-preset="${pi}" style="border:1px solid #cbd5e1; background:#fff; color:#1e293b; padding:5px 11px; border-radius:999px; font-size:0.75rem; font-weight:700; cursor:pointer; font-family:inherit; transition:all 0.14s ease;">${esc(pr.label)}</button>`).join('')}
+                </div>
+
+                <div class="ets-grid-2" style="align-items:start;">
+                    <div style="display:flex; flex-direction:column; gap:13px;">
+                        <div style="font-size:0.72rem; font-weight:900; color:#64748b; text-transform:uppercase; letter-spacing:0.1em;">1. Ajuste as Variáveis (arraste ou digite)</div>
+                        ${formula.variables.map(v => `
+                            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:11px 13px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                                    <label style="font-size:0.8rem; font-weight:800; color:#1e293b;">${esc(v.name)}</label>
+                                    <input type="number" min="${v.min}" max="${v.max}" step="${v.step}" value="${v.defaultValue}" data-num="${v.id}" style="width:76px; padding:4px 7px; border:1.5px solid #cbd5e1; border-radius:8px; font-family:monospace; font-weight:800; font-size:0.85rem; color:${accent}; text-align:right; background:#fff;" />
+                                </div>
+                                <input type="range" min="${v.min}" max="${v.max}" step="${v.step}" value="${v.defaultValue}" data-var="${v.id}" style="width:100%; accent-color:${accent}; cursor:pointer;" />
+                                <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:#64748b; font-family:monospace; margin-top:2px;">
+                                    <span>mín: ${String(v.min).replace('.', ',')}</span>
+                                    <span>máx: ${String(v.max).replace('.', ',')}</span>
+                                </div>
+                            </div>
+                        `).join('')}
+
+                        <div style="background:#0f172a; color:#cbd5e1; border-radius:12px; padding:11px 14px; font-size:0.8rem;">
+                            <div style="font-size:0.66rem; font-weight:900; color:#94a3b8; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px;">🧮 Conta ao Vivo (Passo a Passo)</div>
+                            <div data-role="ets-calc-eq" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace; color:#7dd3fc; font-weight:700; line-height:1.5;"></div>
+                        </div>
+
+                        <div data-role="ets-calc-box" style="border-radius:14px; padding:14px 16px; border:1.5px solid #cbd5e1; background:#f8fafc;">
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
+                                <span style="font-size:0.7rem; font-weight:900; color:#475569; text-transform:uppercase; letter-spacing:0.08em;">2. Resultado &amp; Diagnóstico</span>
+                                <span data-role="ets-calc-badge" style="font-size:0.68rem; font-weight:900; padding:2px 8px; border-radius:999px; text-transform:uppercase;"></span>
+                            </div>
+                            <div data-role="ets-calc-res" style="font-size:1.8rem; font-weight:900; line-height:1.2;">—</div>
+                            <div data-role="ets-calc-note" style="font-size:0.83rem; color:#334155; margin-top:6px; line-height:1.5;"></div>
+                        </div>
+                    </div>
+
+                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px; padding:16px;">
+                        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                            <div style="font-size:0.74rem; font-weight:900; color:#334155; text-transform:uppercase; letter-spacing:0.06em;">📈 Curva de Impacto: ${esc(varying.name)}</div>
+                            <span style="font-size:0.68rem; font-weight:800; color:#0f172a; background:#e2e8f0; padding:2px 8px; border-radius:999px;">● Ponto destacado = sua escolha</span>
+                        </div>
+                        <div data-role="ets-calc-svg"></div>
+                        <div style="margin-top:8px; padding:9px 11px; background:#fff; border:1px solid #e2e8f0; border-radius:10px; font-size:0.77rem; color:#475569; line-height:1.5;">
+                            <strong>🧭 Como ler:</strong> o ponto destacado mostra onde seu time está agora. Arraste <strong>${esc(varying.name)}</strong> (ou clique nos cenários prontos acima) para simular o impacto antes de decidir.
+                        </div>
                     </div>
                 </div>
             </div>
         `;
 
+        const detectTone = (noteText, res) => {
+            if (typeof formula.statusFn === 'function') return formula.statusFn(values, res);
+            const t = String(noteText || '');
+            if (/🚨|🛑|🔴/.test(t)) return 'danger';
+            if (/⚠️|🟡/.test(t)) return 'warn';
+            if (/✅|🚀|🟢/.test(t)) return 'good';
+            return 'info';
+        };
+
+        const toneStyles = {
+            good: { bg: '#ecfdf5', border: '#6ee7b7', num: '#047857', badgeBg: '#d1fae5', badgeCol: '#065f46', badgeTxt: '🟢 Saudável' },
+            warn: { bg: '#fffbeb', border: '#fcd34d', num: '#b45309', badgeBg: '#fef3c7', badgeCol: '#92400e', badgeTxt: '🟡 Atenção / Risco' },
+            danger: { bg: '#fef2f2', border: '#fca5a5', num: '#b91c1c', badgeBg: '#fee2e2', badgeCol: '#991b1b', badgeTxt: '🔴 Crítico' },
+            info: { bg: '#eff6ff', border: '#93c5fd', num: accent, badgeBg: '#dbeafe', badgeCol: '#1e40af', badgeTxt: '📊 Simulação' }
+        };
+
+        const buildLiveEquation = (res) => {
+            if (typeof formula.liveEquationFn === 'function') return formula.liveEquationFn(values, res);
+            let expr = String(formula.formulaExpression || '')
+                .replace(/\*/g, '×')
+                .replace(/\//g, '÷');
+            formula.variables.forEach(v => {
+                const re = new RegExp('\\b' + v.id + '\\b', 'g');
+                expr = expr.replace(re, String(values[v.id]).replace('.', ','));
+            });
+            return `${expr}  =  ${fmtCalcResult(res, formula.unit)}`;
+        };
+
         const update = () => {
             const res = formula.evalFn(values);
-            container.querySelector('#ets-calc-res').textContent = `${res.toFixed(res >= 10 ? 1 : 2)} ${formula.unit || ''}`;
-            const noteEl = container.querySelector('#ets-calc-note');
-            if (noteEl) noteEl.textContent = typeof formula.noteFn === 'function' ? formula.noteFn(values, res) : '';
+            const formatted = fmtCalcResult(res, formula.unit);
+            const noteText = typeof formula.noteFn === 'function' ? formula.noteFn(values, res) : '';
+            const tone = toneStyles[detectTone(noteText, res)] || toneStyles.info;
+
+            const box = container.querySelector('[data-role="ets-calc-box"]');
+            const resEl = container.querySelector('[data-role="ets-calc-res"]');
+            const noteEl = container.querySelector('[data-role="ets-calc-note"]');
+            const badgeEl = container.querySelector('[data-role="ets-calc-badge"]');
+            const eqEl = container.querySelector('[data-role="ets-calc-eq"]');
+
+            if (box) { box.style.backgroundColor = tone.bg; box.style.borderColor = tone.border; }
+            if (resEl) { resEl.textContent = formatted; resEl.style.color = tone.num; }
+            if (noteEl) noteEl.textContent = noteText;
+            if (badgeEl) { badgeEl.textContent = tone.badgeTxt; badgeEl.style.backgroundColor = tone.badgeBg; badgeEl.style.color = tone.badgeCol; }
+            if (eqEl) eqEl.textContent = buildLiveEquation(res);
+
             const pts = [];
-            for (let x = formula.chartConfig.min; x <= formula.chartConfig.max; x += formula.chartConfig.step) {
-                pts.push({ x: String(x), y: formula.evalFn({ ...values, [formula.chartConfig.varyingVariableId]: x }) });
+            const minX = formula.chartConfig.min;
+            const maxX = formula.chartConfig.max;
+            const step = formula.chartConfig.step;
+            const totalSteps = Math.round((maxX - minX) / step);
+            for (let si = 0; si <= totalSteps; si++) {
+                const xVal = Number((minX + si * step).toFixed(4));
+                if (xVal > maxX + 1e-6) break;
+                pts.push({
+                    xNum: xVal,
+                    label: String(xVal).replace('.', ','),
+                    y: formula.evalFn({ ...values, [varying.id]: xVal })
+                });
             }
-            container.querySelector('#ets-calc-svg').innerHTML = buildAreaSvg(pts, formula.unit, accent, gradId);
+            const activeX = Number(values[varying.id]);
+            container.querySelector('[data-role="ets-calc-svg"]').innerHTML = buildAreaSvg(pts, formula.unit, accent, gradId, activeX, res, varying.name, tone.num);
         };
+
+        const syncVar = (id, rawVal) => {
+            const vDef = formula.variables.find(v => v.id === id);
+            if (!vDef) return;
+            const num = Math.max(vDef.min, Math.min(vDef.max, Number(rawVal)));
+            if (isNaN(num)) return;
+            values[id] = num;
+            const rEl = container.querySelector(`input[data-var="${id}"]`);
+            const nEl = container.querySelector(`input[data-num="${id}"]`);
+            if (rEl && Number(rEl.value) !== num) rEl.value = String(num);
+            if (nEl && Number(nEl.value) !== num) nEl.value = String(num);
+            update();
+        };
+
         container.querySelectorAll('input[data-var]').forEach(inp => {
-            inp.addEventListener('input', () => {
-                const id = inp.getAttribute('data-var');
-                values[id] = Number(inp.value);
-                const lbl = container.querySelector(`[data-vl="${id}"]`);
-                if (lbl) lbl.textContent = String(values[id]);
-                update();
+            inp.addEventListener('input', () => syncVar(inp.getAttribute('data-var'), inp.value));
+        });
+        container.querySelectorAll('input[data-num]').forEach(inp => {
+            inp.addEventListener('input', () => syncVar(inp.getAttribute('data-num'), inp.value));
+            inp.addEventListener('change', () => syncVar(inp.getAttribute('data-num'), inp.value));
+        });
+        container.querySelectorAll('button[data-preset]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const pr = presets[Number(btn.getAttribute('data-preset'))];
+                if (!pr || !pr.values) return;
+                Object.keys(pr.values).forEach(k => syncVar(k, pr.values[k]));
             });
         });
         update();
@@ -448,7 +646,7 @@
     window.renderEnsinaTudoStudio = function (hostEl, data) {
         if (!hostEl || !data) return;
         injectStudioStyles();
-        const accent = data.accent || '#2563eb';
+        const accent = data.themeColor || data.accent || '#2563eb';
 
         hostEl.innerHTML = `<div class="ets-root"><div class="ets-path-layer"></div><div class="ets-immersion-layer" style="display:none;"></div></div>`;
         const pathLayer = hostEl.querySelector('.ets-path-layer');

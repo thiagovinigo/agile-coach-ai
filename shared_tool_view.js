@@ -181,6 +181,27 @@ window.createStandardToolView = function(config) {
         }
     }
 
+    // Auto-inject official "🚀 Imersão (Ensina-Tudo)" tab for modules registered in window.ENSINA_TUDO_CATALOG
+    const effectiveCustomTabs = Object.assign({}, config.customTabs || {});
+    const resolvedImersao = (window.ENSINA_TUDO_CATALOG && window.ENSINA_TUDO_CATALOG[config.containerId]) || null;
+    if (resolvedImersao && !effectiveCustomTabs.imersao && window.renderEnsinaTudoStudio) {
+        effectiveCustomTabs.imersao = {
+            fullWidth: true,
+            render: (targetEl) => window.renderEnsinaTudoStudio(targetEl, resolvedImersao)
+        };
+        if (!effectiveTabs.some(t => t.id === 'imersao')) {
+            const immTab = { id: 'imersao', label: '🚀 Imersão (Ensina-Tudo)' };
+            const memIdx = effectiveTabs.findIndex(t => t.id === 'memorex');
+            if (memIdx !== -1) {
+                effectiveTabs.splice(memIdx + 1, 0, immTab);
+            } else if (effectiveTabs.length > 0) {
+                effectiveTabs.splice(1, 0, immTab);
+            } else {
+                effectiveTabs.push({ id: 'all', label: '🌟 Catálogo Completo' }, immTab);
+            }
+        }
+    }
+
     // Hero Header Component
     const hero = document.createElement('div');
     hero.className = 'tool-hero';
@@ -275,7 +296,7 @@ window.createStandardToolView = function(config) {
         const categories = Object.keys(normalizedData);
 
         categories.forEach(category => {
-            if (activeFilter !== 'all' && activeFilter !== 'cheatsheet' && activeFilter !== 'memorex' && !(config.customTabs && config.customTabs[activeFilter])) {
+            if (activeFilter !== 'all' && activeFilter !== 'cheatsheet' && activeFilter !== 'memorex' && !(effectiveCustomTabs && effectiveCustomTabs[activeFilter])) {
                 if (typeof config.tabFilterMatch === 'function') {
                     if (!config.tabFilterMatch(category, activeFilter)) return;
                 } else if (category.toLowerCase() !== activeFilter.toLowerCase() && !category.toLowerCase().includes(activeFilter.toLowerCase())) {
@@ -576,7 +597,7 @@ window.createStandardToolView = function(config) {
     }
 
     function activateCustomTab(tabId) {
-        const spec = config.customTabs && config.customTabs[tabId];
+        const spec = effectiveCustomTabs && effectiveCustomTabs[tabId];
         if (!spec) return false;
         sidebar.style.display = spec.fullWidth ? 'none' : '';
         document.querySelectorAll(`#${config.containerId} .kb-nav-btn`).forEach(b => b.classList.remove('active'));
@@ -608,7 +629,7 @@ window.createStandardToolView = function(config) {
                 sidebar.style.display = 'none';
                 document.querySelectorAll(`#${config.containerId} .kb-nav-btn`).forEach(b => b.classList.remove('active'));
                 window.renderMemorexStudio(contentArea, resolvedMemorex);
-            } else if (config.customTabs && config.customTabs[activeFilter]) {
+            } else if (effectiveCustomTabs && effectiveCustomTabs[activeFilter]) {
                 activateCustomTab(activeFilter);
             } else if (activeFilter === 'cheatsheet' && config.cheatsheetHtml) {
                 sidebar.style.display = 'none';
@@ -636,7 +657,7 @@ window.createStandardToolView = function(config) {
     if (activeFilter === 'memorex' && resolvedMemorex && window.renderMemorexStudio) {
         sidebar.style.display = 'none';
         window.renderMemorexStudio(contentArea, resolvedMemorex);
-    } else if (config.customTabs && config.customTabs[activeFilter]) {
+    } else if (effectiveCustomTabs && effectiveCustomTabs[activeFilter]) {
         activateCustomTab(activeFilter);
     } else if (firstSelectableBtn) {
         firstSelectableBtn.btn.click();

@@ -109,10 +109,16 @@
                 metricFormulas: [
                     {
                         name: 'Custo do Risco por Comprimento do Ciclo de Feedback',
-                        formulaExpression: 'SemanasCiclo * Pessoas * DiasSemana * CustoDiario',
+                        formulaExpression: 'Semanas × Pessoas × 5 dias × Custo/Dia',
                         unit: 'R$ em risco',
-                        explanation: 'Mostra quanto investimento fica exposto sem validação real quando você alonga o ciclo de feedback (de Sprints de 1–2 semanas para ciclos longos de 8–12 semanas).',
+                        explanation: 'Calcula quanto dinheiro da equipe fica investido no escuro antes de o cliente validar um Incremento real. Quanto mais longa a espera entre feedbacks, maior o prejuízo se o rumo estiver errado.',
                         applicationContext: 'Use para convencer liderança/negócio sobre o valor financeiro de Sprints curtas (1–2 semanas) com Incrementos reais na mão de stakeholders.',
+                        presets: [
+                            { label: '🟢 Sprint Curta (1 sem)', values: { SemanasCiclo: 1, Pessoas: 7, CustoDiario: 800 } },
+                            { label: '🟢 Sprint Padrão (2 sem)', values: { SemanasCiclo: 2, Pessoas: 7, CustoDiario: 800 } },
+                            { label: '🟡 Ciclo Mensal (4 sem)', values: { SemanasCiclo: 4, Pessoas: 7, CustoDiario: 800 } },
+                            { label: '🔴 Cascata (12 sem)', values: { SemanasCiclo: 12, Pessoas: 7, CustoDiario: 800 } }
+                        ],
                         variables: [
                             { id: 'SemanasCiclo', name: 'Duração do Ciclo até Feedback Real (semanas)', defaultValue: 2, min: 1, max: 12, step: 1 },
                             { id: 'Pessoas', name: 'Tamanho do Scrum Team (pessoas)', defaultValue: 7, min: 3, max: 10, step: 1 },
@@ -120,9 +126,12 @@
                         ],
                         chartConfig: { varyingVariableId: 'SemanasCiclo', min: 1, max: 12, step: 1 },
                         evalFn: (v) => v.SemanasCiclo * v.Pessoas * 5 * v.CustoDiario,
+                        liveEquationFn: (v, r) => `${v.SemanasCiclo} sem × ${v.Pessoas} pessoas × 5 dias × R$ ${v.CustoDiario.toLocaleString('pt-BR')} = R$ ${Math.round(r).toLocaleString('pt-BR')}`,
                         noteFn: (v, r) => v.SemanasCiclo <= 2
                             ? `✅ Risco controlado! Em ${v.SemanasCiclo} semana(s), o time aprende cedo limitando a exposição a R$ ${r.toLocaleString('pt-BR')}.`
-                            : `⚠️ Exposição alta: esperar ${v.SemanasCiclo} semanas para validar coloca R$ ${r.toLocaleString('pt-BR')} em risco antes do primeiro feedback real!`
+                            : v.SemanasCiclo <= 4
+                                ? `⚠️ Atenção: esperar ${v.SemanasCiclo} semanas coloca R$ ${r.toLocaleString('pt-BR')} sem validação real — avalie encurtar para 2 semanas.`
+                                : `🚨 Exposição crítica! Esperar ${v.SemanasCiclo} semanas sem feedback arrisca R$ ${r.toLocaleString('pt-BR')} antes da primeira validação!`
                     }
                 ],
                 mastery: {
@@ -248,19 +257,28 @@
                 metricFormulas: [
                     {
                         name: 'Calculadora de Timeboxes Oficiais & Foco da Sprint',
-                        formulaExpression: 'Planning + Dailies + Review + Retro (horas)',
+                        formulaExpression: 'Planning (2h/s) + Dailies (1,25h/s) + Review (1h/s) + Retro (0,75h/s)',
                         unit: 'h em eventos',
-                        explanation: 'Calcula os timeboxes máximos proporcionais do Scrum Guide 2020 (lembrando que a Daily é SEMPRE 15 min/dia!) e mostra qual % da Sprint fica livre para construção.',
-                        applicationContext: 'Use para desmistificar o mito de que "Scrum tem reunião demais" — os 4 eventos consomem apenas ~10–12% do tempo máximo da Sprint!',
+                        explanation: 'Calcula o teto máximo oficial dos 4 eventos do Scrum Guide 2020 proporcional à duração da Sprint (ex.: Sprint de 4 sem = 8h Planning, 5h Dailies de 15m/dia, 4h Review e 3h Retro = 20h em 160h totais).',
+                        applicationContext: 'Use para derrubar o mito de que "Scrum tem reunião demais" — mesmo usando 100% do teto máximo, sobram ~88% da Sprint livres para construir valor!',
+                        presets: [
+                            { label: '⚡ Sprint 1 sem', values: { Semanas: 1 } },
+                            { label: '🟢 Sprint 2 sem (Mais comum)', values: { Semanas: 2 } },
+                            { label: '🔵 Sprint 3 sem', values: { Semanas: 3 } },
+                            { label: '🏛️ Sprint 4 sem (Máx. Guia)', values: { Semanas: 4 } }
+                        ],
                         variables: [
                             { id: 'Semanas', name: 'Duração da Sprint (semanas)', defaultValue: 2, min: 1, max: 4, step: 1 }
                         ],
                         chartConfig: { varyingVariableId: 'Semanas', min: 1, max: 4, step: 1 },
                         evalFn: (v) => (v.Semanas * 2) + (v.Semanas * 5 * 0.25) + (v.Semanas * 1) + (v.Semanas * 0.75),
+                        liveEquationFn: (v, h) => {
+                            const p = v.Semanas * 2, d = (v.Semanas * 1.25).toFixed(2).replace('.', ','), rv = v.Semanas * 1, rt = (v.Semanas * 0.75).toFixed(2).replace('.', ',');
+                            return `Planning ${p}h + Dailies ${d}h + Review ${rv}h + Retro ${rt}h = ${h.toFixed(1).replace('.', ',')}h (de ${v.Semanas * 40}h totais)`;
+                        },
                         noteFn: (v, h) => {
-                            const plan = v.Semanas * 2, rev = v.Semanas * 1, ret = (v.Semanas * 0.75).toFixed(1), dailies = (v.Semanas * 5 * 0.25).toFixed(2);
                             const pct = Math.round((h / (v.Semanas * 40)) * 100);
-                            return `Máx: Planning ${plan}h · Dailies ${dailies}h (15m/dia) · Review ${rev}h · Retro ${ret}h → apenas ${pct}% do tempo total (${100 - pct}% livre p/ criar valor!).`;
+                            return `✅ Apenas ~${pct}% do tempo máximo da Sprint vai para cerimônias — sobram ${100 - pct}% (${(v.Semanas * 40 - h).toFixed(1).replace('.', ',')}h) livres para foco e entrega!`;
                         }
                     }
                 ],
@@ -392,18 +410,31 @@
                 metricFormulas: [
                     {
                         name: 'Taxa de Fechamento na DoD vs. WIP Paralelo na Sprint',
-                        formulaExpression: 'max(20, 100 - (WipPorPessoa - 1) * 22) %',
+                        formulaExpression: '100% − (WIP/Dev − 1) × 24%  (piso: 20%)',
                         unit: '% concluído (DoD)',
-                        explanation: 'Ilustra como abrir vários itens simultâneos por Developer dentro da Sprint derruba drasticamente o percentual de Incrementos realmente finalizados na Definition of Done.',
-                        applicationContext: 'Use na Sprint Planning ou Retrospectiva para combinar um limite saudável de itens em progresso simultâneos dentro da Sprint.',
+                        explanation: 'Cada item paralelo extra além de 1 por Developer custa ~24% em troca de contexto, bloqueios e filas de revisão — derrubando drasticamente o percentual de Incrementos realmente fechados na Definition of Done.',
+                        applicationContext: 'Use na Sprint Planning ou Retrospectiva para combinar um limite saudável de itens simultâneos dentro da Sprint e eliminar o "tudo 90% pronto".',
+                        presets: [
+                            { label: '🟢 Foco Total (1 item/dev)', values: { WipPorPessoa: 1 } },
+                            { label: '🟢 Saudável (1,5 itens/dev)', values: { WipPorPessoa: 1.5 } },
+                            { label: '🟡 Atenção (2,5 itens/dev)', values: { WipPorPessoa: 2.5 } },
+                            { label: '🔴 Caos Paralelo (4 itens/dev)', values: { WipPorPessoa: 4 } }
+                        ],
                         variables: [
-                            { id: 'WipPorPessoa', name: 'Itens Em Progresso por Developer', defaultValue: 2, min: 1, max: 4, step: 0.5 }
+                            { id: 'WipPorPessoa', name: 'Itens Em Progresso por Developer', defaultValue: 1.5, min: 1, max: 4, step: 0.5 }
                         ],
                         chartConfig: { varyingVariableId: 'WipPorPessoa', min: 1, max: 4, step: 0.5 },
                         evalFn: (v) => Math.max(20, 100 - (v.WipPorPessoa - 1) * 24),
+                        liveEquationFn: (v, r) => {
+                            const extra = Number((v.WipPorPessoa - 1).toFixed(1));
+                            const perda = Math.round(extra * 24);
+                            return `100% − (${String(v.WipPorPessoa).replace('.', ',')} − 1) × 24% = 100% − ${perda}% = ${Math.round(r)}%`;
+                        },
                         noteFn: (v, r) => v.WipPorPessoa <= 1.5
-                            ? `🚀 Excelente foco! Com ${v.WipPorPessoa} item/dev, ~${r.toFixed(0)}% das entregas fecham limpas dentro da DoD!`
-                            : `⚠️ Risco alto de "90% pronto": tocar ${v.WipPorPessoa} itens por pessoa fragmenta atenção e gera carry-over!`
+                            ? `🚀 Excelente foco! Com ${String(v.WipPorPessoa).replace('.', ',')} item/dev, ~${Math.round(r)}% das entregas fecham limpas dentro da DoD!`
+                            : v.WipPorPessoa <= 2.5
+                                ? `⚠️ Atenção: tocar ${String(v.WipPorPessoa).replace('.', ',')} itens simultâneos já reduz o fechamento na DoD para ~${Math.round(r)}%.`
+                                : `🚨 Risco crítico de "90% pronto"! Com ${String(v.WipPorPessoa).replace('.', ',')} itens/dev, apenas ~${Math.round(r)}% chegam prontos na DoD — acione Swarming!`
                     }
                 ],
                 mastery: {
