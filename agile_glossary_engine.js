@@ -290,11 +290,11 @@
         document.head.appendChild(st);
     }
 
-    // Índice compilado de termos e aliases
+    // Índice compilado de termos e aliases (recompila automaticamente se o glossário crescer/carregar depois)
     let _compiledGlossary = null;
     function getGlossaryIndex() {
-        if (_compiledGlossary) return _compiledGlossary;
         const list = window.AGILE_GLOSSARY || [];
+        if (_compiledGlossary && _compiledGlossary.list.length === list.length && list.length > 0) return _compiledGlossary;
         const byId = {};
         const matchEntries = [];
         list.forEach(item => {

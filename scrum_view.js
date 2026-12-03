@@ -111,6 +111,7 @@ function initScrumView() {
         ],
         tabs: [
             { id: 'memorex', label: '🧠 Infográfico, Highlights & Memorex' },
+            { id: 'imersao', label: '🚀 Imersão (Ensina-Tudo)' },
             { id: 'all', label: '🌟 Guia Completo (10)' },
             { id: '0. Vídeo-Aulas', label: '🎬 Vídeo-Aulas (2)' },
             { id: '1. Teoria', label: '📐 Teoria & Papéis (3)' },
@@ -118,6 +119,17 @@ function initScrumView() {
             { id: '3. Facilitação', label: '🧪 Facilitação & Auditoria (2)' },
             { id: 'cheatsheet', label: '⚡ Cheatsheet 3-3-5-3' }
         ],
+        customTabs: {
+            imersao: {
+                fullWidth: true,
+                render: (area) => {
+                    const dataSet = window.ENSINA_TUDO_DATA && window.ENSINA_TUDO_DATA['scrum-view'];
+                    if (window.renderEnsinaTudoStudio && dataSet) {
+                        window.renderEnsinaTudoStudio(area, dataSet);
+                    }
+                }
+            }
+        },
         data: data,
         memorex: {
             kicker: 'BASE DE CONHECIMENTO · PADRÃO FERRAMENTAS · SCRUM GUIDE 2020',
