@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Protótipo Imersão Kanban (Estilo Ensina-Tudo v12 + Glossário Vivo) — Agile Coach AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --indigo: #4f46e5;
+            --indigo-dark: #3730a3;
+            --sky: #0284c7;
+            --emerald: #059669;
+            --amber: #d97706;
+            --rose: #e11d48;
+            --slate-950: #020617;
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-500: #64748b;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: #f1f5f9;
+            color: var(--slate-900);
+            line-height: 1.6;
+        }
+
+        /* Top Bar fixa */
+        .et-topbar {
+            position: sticky; top: 0; z-index: 9000;
+            background: rgba(15, 23, 42, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+            padding: 12px 24px;
+            display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+            color: #f8fafc;
+        }
+        .et-brand { display: flex; align-items: center; gap: 10px; }
+        .et-badge-proto {
+            background: rgba(56, 189, 248, 0.18); color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+        }
+        .et-top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .et-btn {
+            border: none; border-radius: 10px; padding: 9px 14px; font-size: 0.82rem; font-weight: 800;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; transition: all 0.16s ease;
+            font-family: inherit;
+        }
+        .et-btn-search {
+            background: rgba(255,255,255,0.96); color: #334155; border: 1px solid #cbd5e1; min-width: 260px; justify-content: space-between;
+        }
+        .et-btn-search:hover { background: #fff; border-color: #60a5fa; }
+        .et-btn-primary { background: #4f46e5; color: #fff; }
+        .et-btn-primary:hover { background: #4338ca; }
+        .et-btn-teal { background: #0d9488; color: #fff; }
+        .et-btn-teal:hover { background: #0f766e; }
+        .et-btn-ghost { background: rgba(255,255,255,0.1); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2); }
+        .et-btn-ghost:hover { background: rgba(255,255,255,0.18); }
+
+        .et-container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 28px 20px 80px;
+        }
+
+        /* Hero Editorial (ExpertContent) */
+        .et-hero {
+            background: #fff;
+            border-radius: 32px;
+            padding: 38px 40px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+            margin-bottom: 36px;
+        }
+        .et-hero-top { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+        .et-hero-icon {
+            width: 56px; height: 56px; border-radius: 18px; background: var(--slate-900); color: #38bdf8;
+            display: flex; align-items: center; justify-content: center; font-size: 28px;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+        }
+        .et-kicker { font-size: 0.7rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #64748b; }
+        .et-hero h1 { margin: 2px 0 0; font-size: 2rem; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; color: var(--slate-900); }
+        .et-overview-quote {
+            border-left: 6px solid var(--indigo);
+            background: #f8fafc;
+            padding: 18px 24px;
+            border-radius: 0 22px 22px 0;
+            font-size: 1.08rem;
+            font-style: italic;
+            color: #334155;
+            margin-bottom: 22px;
+        }
+        .et-philosophy {
+            background: var(--slate-900);
+            color: #cbd5e1;
+            padding: 24px 28px;
+            border-radius: 24px;
+            border: 1px solid #1e293b;
+        }
+        .et-philosophy-label {
+            font-size: 0.72rem; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: #818cf8; margin-bottom: 8px;
+        }
+
+        /* Pilares Fundamentais */
+        .et-section-title {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+            margin: 38px 0 18px;
+        }
+        .et-section-title h2 {
+            margin: 0; font-size: 1.55rem; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; color: #1e293b;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .et-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+        .et-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+
+        .et-pillar-card {
+            background: #fff; border-radius: 26px; padding: 24px; border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+        .et-pillar-item {
+            background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; margin-top: 10px;
+        }
+        .et-pillar-item strong { display: block; font-size: 0.83rem; text-transform: uppercase; color: #0f172a; margin-bottom: 2px; }
+        .et-pillar-item span { font-size: 0.82rem; color: #475569; }
+
+        /* ModuleCard (8 Abas estilo ExpertContent) */
+        .et-mod-card {
+            background: #fff;
+            border-radius: 32px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+            overflow: hidden;
+            margin-bottom: 34px;
+            transition: box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .et-mod-card:hover { box-shadow: 0 18px 44px rgba(79, 70, 229, 0.12); border-color: #c7d2fe; }
+        .et-mod-head {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: #fff;
+            padding: 24px 30px;
+            display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+        }
+        .et-mod-num {
+            width: 46px; height: 46px; border-radius: 15px; background: #4f46e5; color: #fff;
+            display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 900;
+            flex-shrink: 0; box-shadow: 0 6px 16px rgba(79, 70, 229, 0.45);
+        }
+        .et-mod-immersion-btn {
+            background: #fff; color: #4f46e5; border: none; padding: 12px 20px; border-radius: 14px;
+            font-size: 0.78rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25); transition: all 0.18s ease;
+        }
+        .et-mod-immersion-btn:hover { background: #4f46e5; color: #fff; transform: translateY(-1px); }
+
+        .et-mod-body { padding: 26px 30px 32px; }
+        .et-tabs-bar {
+            display: flex; flex-wrap: wrap; gap: 6px;
+            background: #f1f5f9; padding: 6px; border-radius: 16px; margin-bottom: 24px;
+        }
+        .et-tab-btn {
+            border: none; background: transparent; color: #64748b;
+            padding: 8px 13px; border-radius: 11px; font-size: 0.74rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; transition: all 0.15s ease;
+            font-family: inherit;
+        }
+        .et-tab-btn:hover { color: #1e293b; }
+        .et-tab-btn.active { background: #fff; color: #4f46e5; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); }
+
+        .et-subbox {
+            background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 20px; padding: 20px 22px;
+        }
+        .et-subbox h4 {
+            margin: 0 0 10px; font-size: 0.76rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em;
+        }
+        .et-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
+        .et-list li { display: flex; gap: 8px; font-size: 0.88rem; color: #334155; }
+
+        .et-tradeoff-card {
+            background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 18px;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .et-failure-row {
+            background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 18px 20px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 12px;
+        }
+        .et-readiness-item {
+            display: flex; align-items: flex-start; gap: 12px; padding: 13px 15px; border-radius: 14px;
+            border: 1.5px solid #e2e8f0; background: #fff; margin-bottom: 10px; cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .et-readiness-item.done { background: #ecfdf5; border-color: #34d399; }
+        .et-readiness-item input { margin-top: 4px; accent-color: #10b981; cursor: pointer; }
+
+        /* Calculadora com Gráfico SVG de Área ao Vivo */
+        .et-calc-box {
+            background: #fff; border: 1.5px solid #c7d2fe; border-radius: 24px; padding: 24px;
+        }
+        .et-calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: start; margin-top: 16px; }
+        .et-calc-input {
+            width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+            font-family: monospace; font-size: 0.95rem; font-weight: 700; color: #0f172a; background: #f8fafc;
+        }
+        .et-calc-chart {
+            background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px;
+        }
+
+        /* ==============================================================
+           CAMADA 2: ESTÚDIO DE IMERSÃO PROFUNDA (ModuleDetail Dark Mode · 9 Lentes)
+           ============================================================== */
+        .et-immersion-wrap { display: none; }
+        .et-immersion-wrap.active { display: block; }
+        .et-back-btn {
+            background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe;
+            padding: 10px 16px; border-radius: 12px; font-size: 0.78rem; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; margin-bottom: 18px;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .et-back-btn:hover { background: #e0e7ff; }
+
+        .et-dark-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 70%, #0c4a6e 100%);
+            border: 1px solid #1e293b; border-radius: 24px; padding: 28px 32px; color: #fff;
+            margin-bottom: 20px; box-shadow: 0 20px 50px rgba(2, 6, 23, 0.25);
+        }
+        .et-dark-studio {
+            background: #0f172a; border: 1px solid #1e293b; border-radius: 24px;
+            overflow: hidden; color: #e2e8f0; box-shadow: 0 20px 50px rgba(2, 6, 23, 0.28);
+        }
+        .et-lens-tabs {
+            display: flex; overflow-x: auto; border-bottom: 1px solid #1e293b; background: #020617;
+            scrollbar-width: thin;
+        }
+        .et-lens-btn {
+            border: none; background: transparent; color: #94a3b8;
+            padding: 15px 18px; font-size: 0.82rem; font-weight: 700; white-space: nowrap;
+            cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.15s ease; font-family: inherit;
+        }
+        .et-lens-btn:hover { color: #f8fafc; background: rgba(30, 41, 59, 0.5); }
+        .et-lens-btn.active { color: #818cf8; border-bottom-color: #818cf8; background: rgba(79, 70, 229, 0.12); }
+
+        .et-lens-stage { padding: 28px 30px 34px; }
+        .et-dark-card {
+            background: rgba(30, 41, 59, 0.65); border: 1px solid #334155; border-radius: 16px; padding: 20px;
+        }
+        .et-dark-card h4 { margin: 0 0 10px; font-size: 1rem; font-weight: 800; color: #f8fafc; }
+        .et-dark-card p { margin: 0; color: #cbd5e1; font-size: 0.92rem; line-height: 1.65; }
+
+        .et-map-row {
+            display: grid; grid-template-columns: 1fr 2fr; gap: 14px; align-items: start;
+            background: rgba(2, 6, 23, 0.55); border: 1px solid #1e293b; border-radius: 12px; padding: 13px 16px; margin-top: 10px;
+        }
+        @media (max-width: 680px) { .et-map-row { grid-template-columns: 1fr; } }
+
+        .et-lab-step-row {
+            display: grid; grid-template-columns: 1.1fr 2fr 1.2fr; gap: 12px; align-items: center;
+            background: rgba(2, 6, 23, 0.55); border: 1px solid #1e293b; border-radius: 12px; padding: 13px 15px; margin-bottom: 9px;
+        }
+        @media (max-width: 720px) { .et-lab-step-row { grid-template-columns: 1fr; } }
+
+        .et-recall-item {
+            background: rgba(30, 41, 59, 0.7); border: 1px solid #334155; border-radius: 14px; overflow: hidden; margin-bottom: 12px;
+        }
+        .et-recall-q {
+            width: 100%; background: transparent; border: none; color: #f8fafc; padding: 16px 20px;
+            text-align: left; font-size: 0.96rem; font-weight: 700; cursor: pointer;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: inherit;
+        }
+        .et-recall-q:hover { background: rgba(51, 65, 85, 0.5); }
+        .et-recall-a { padding: 0 20px 18px; border-top: 1px solid #334155; display: none; }
+        .et-recall-item.open .et-recall-a { display: block; }
+
+        /* Termos clicáveis no fundo escuro da Imersão */
+        .et-dark-studio .ag-term {
+            background: rgba(56, 189, 248, 0.16);
+            color: #7dd3fc;
+            border-bottom-color: #38bdf8;
+        }
+        .et-dark-studio .ag-term:hover {
+            background: #38bdf8;
+            color: #020617;
+        }
+    </style>
+</head>
+<body>
+    <!-- Barra Superior -->
+    <header class="et-topbar">
+        <div class="et-brand">
+            <span style="font-size:1.5rem;">🩵</span>
+            <div>
+                <div style="font-weight:900; font-size:0.98rem; letter-spacing:-0.01em;">Agile Coach AI × Protótipo Ensina-Tudo v12</div>
+                <div style="font-size:0.74rem; color:#94a3b8;">Emulação 100% instantânea (sem API Key) + Glossário Vivo de Agilidade</div>
+            </div>
+            <span class="et-badge-proto">PROTÓTIPO KANBAN</span>
+        </div>
+        <div class="et-top-actions">
+            <button type="button" class="et-btn et-btn-search" id="btn-top-search">
+                <span>🔍 Buscar termo complicado...</span>
+                <span style="background:#e2e8f0; color:#334155; font-family:monospace; padding:2px 6px; border-radius:5px; font-size:0.72rem;">Ctrl+K</span>
+            </button>
+            <button type="button" class="et-btn et-btn-primary" id="btn-top-glossary">📖 Glossário Vivo (73)</button>
+            <button type="button" class="et-btn et-btn-teal" id="btn-top-labs">🎛️ 5 Mini-Labs</button>
+            <a href="index.html#kanban" class="et-btn et-btn-ghost">← Comparar com #kanban atual</a>
+        </div>
+    </header>
+
+    <main class="et-container" id="et-pilot-root">
+        <!-- CAMADA 1: VISÃO MESTRE (ExpertContent) -->
+        <div id="et-path-view"></div>
+
+        <!-- CAMADA 2: IMERSÃO PROFUNDA 9 LENTES (ModuleDetail) -->
+        <div id="et-immersion-view" class="et-immersion-wrap"></div>
+    </main>
+
+    <!-- Reaproveita 100% do nosso Glossário Vivo + Mini-Labs reais do portal! -->
+    <script src="agile_glossary_data.js?v=20261203v4"></script>
+    <script src="agile_caminho2_enrichment.js?v=20261203v4"></script>
+    <script src="agile_interactive_labs.js?v=20261203v4"></script>
+    <script src="agile_glossary_engine.js?v=20261203v4"></script>
+
+    <script>
+    (function () {
+        // Habilita seleção "💡 Explicar" e Ctrl+K neste protótipo!
+        window.AGILE_DYNAMIC_ENABLED_VIEWS = ['et-pilot-root'];
+        document.getElementById('et-pilot-root').classList.add('active');
+
+        // =========================================================================
+        // DADOS CURADOS NO SCHEMA EXATO DO ENSINA-TUDO v12 (Tema: MÉTODO KANBAN)
+        // =========================================================================
+        const KANBAN_EXPERT_PATH = {
+            subject: 'Método Kanban (Kanban University)',
+            overview: 'O Método Kanban (David J. Anderson) não é um quadro de post-its nem um substituto abrupto de papéis: é um sistema de mudança evolutiva orientado a fluxo puxado, Limite de WIP e previsibilidade estatística para entregar mais valor com menos sobrecarga.',
+            philosophy: 'Gerencie o trabalho, não as pessoas. Comece com exatamente o que você faz hoje, torne o trabalho invisível e as filas de espera transparentes, limite o WIP para revelar gargalos e evolua o sistema com pequenos experimentos seguros (Kaizen) baseados em métricas reais.',
+            foundations: [
+                {
+                    category: '💎 Os 9 Valores (Todos os 9)',
+                    color: '#059669', bg: '#ecfdf5',
+                    items: [
+                        { name: '1. Transparência', description: 'Compartilhar informações, bloqueios e métricas abertamente para melhorar o fluxo.' },
+                        { name: '2. Equilíbrio', description: 'Balancear demanda vs. capacidade e diferentes perspectivas sem sobrecarga.' },
+                        { name: '3. Colaboração', description: 'Trabalhar juntos para finalizar itens (swarming) em vez de trabalhar em silos.' },
+                        { name: '4. Foco no Cliente', description: 'Entender o propósito real do cliente e entregar valor que resolve sua dor.' },
+                        { name: '5. Fluxo', description: 'Manter o trabalho correndo de forma contínua, enxuta e previsível ponta a ponta.' },
+                        { name: '6. Liderança', description: 'Inspirar ações de melhoria contínua em qualquer nível — independente de cargo.' },
+                        { name: '7. Entendimento', description: 'Conhecer a realidade atual (ponto de partida) antes de propor qualquer mudança.' },
+                        { name: '8. Acordo', description: 'Construir consenso coletivo sobre políticas, metas e evolução do sistema.' },
+                        { name: '9. Respeito (Valor Central)', description: 'Valorizar, compreender e demonstrar consideração pelas pessoas — critique o processo, nunca o indivíduo.' }
+                    ]
+                },
+                {
+                    category: '⚙️ Os 6 Princípios (3 Mudança + 3 Serviço)',
+                    color: '#0284c7', bg: '#e0f2fe',
+                    items: [
+                        { name: 'Mudança 1 · Comece com o que faz hoje', description: 'Respeite papéis, responsabilidades e processos atuais — zero ruptura traumática.' },
+                        { name: 'Mudança 2 · Concorde em buscar mudança evolutiva', description: 'Evolua o sistema em passos pequenos, contínuos e seguros (Kaizen).' },
+                        { name: 'Mudança 3 · Incentive atos de liderança em todos os níveis', description: 'Qualquer pessoa pode sinalizar gargalos e puxar melhorias, do júnior à diretoria.' },
+                        { name: 'Serviço 1 · Entenda e foque nas necessidades do cliente', description: 'Entregue serviços adequados ao propósito (Fitness for Purpose) que encantam o cliente.' },
+                        { name: 'Serviço 2 · Gerencie o trabalho; deixe as pessoas se auto-organizarem', description: 'Foque nos cards, filas e bloqueios — nunca microgerencie as pessoas.' },
+                        { name: 'Serviço 3 · Evolua políticas regularmente para melhorar resultados', description: 'Revise regras e acordos com base em dados reais para elevar previsibilidade e qualidade.' }
+                    ]
+                },
+                {
+                    category: '🛠️ As 6 Práticas Essenciais (Todas as 6)',
+                    color: '#7c3aed', bg: '#f5f3ff',
+                    items: [
+                        { name: '1. Visualizar', description: 'Tornar todo o trabalho, etapas, filas de espera e bloqueios explícitos no quadro.' },
+                        { name: '2. Limitar o Trabalho em Progresso (WIP)', description: 'Definir tetos por etapa para ativar Sistema Puxado, cortar multitarefa e derrubar Lead Time.' },
+                        { name: '3. Gerenciar o Fluxo', description: 'Monitorar Aging WIP, bloqueios, gargalos e Eficiência de Fluxo diariamente.' },
+                        { name: '4. Tornar as Políticas Explícitas', description: 'Escrever regras curtas e visíveis de entrada/saída, Classes de Serviço e critérios de pronto.' },
+                        { name: '5. Implementar Loops de Feedback', description: 'Rodar Cadências Kanban (Daily, Replenishment, Service Delivery Review, Operations, Risk e Strategy).' },
+                        { name: '6. Melhorar Colaborativamente, Evoluir Experimentalmente', description: 'Usar modelos científicos (Lei de Little, CFD, Monte Carlo, Teoria das Restrições) para evoluir.' }
+                    ]
+                }
+            ],
+            essentialTools: [
+                'Quadro Pull + Limite de WIP', 'Workshop STATIK (9 Passos)', 'CFD (Cumulative Flow Diagram)',
+                'Aging WIP Chart', 'Simulação Monte Carlo', 'Blocker Clustering', 'Classes de Serviço (CoD)', 'Flight Levels (1-2-3)'
+            ],
+            expertTips: [
+                'Regra de ouro: se a sua coluna não tem Limite de WIP respeitado, você tem uma lista visual de tarefas — ainda não tem um Sistema Puxado Kanban.',
+                'Reduzir o WIP em 30–40% quase sempre corta o Lead Time pela metade sem contratar ninguém nem fazer hora extra.',
+                'Lead Time olha pelo retrovisor (autópsia); Aging WIP olha pelo para-brisa para salvar o card antes de atrasar.',
+                'Nunca deixe existir mais de 1 item Expedite aberto no quadro inteiro ao mesmo tempo — senão tudo vira caos.'
+            ],
+            modules: [
+                // =============================================================
+                // MÓDULO 1
+                // =============================================================
+                {
+                    id: 'mod-wip-little',
+                    title: 'Fluxo Puxado, Limite de WIP & Lei de Little',
+                    executiveSummary: 'A alavanca matemática central do Kanban: limitar quantos itens estão abertos simultaneamente (WIP) elimina troca de contexto, expõe gargalos na hora e derruba o Lead Time seguindo a Lei de Little (Lead Time = WIP ÷ Throughput).',
+                    didacticExplanation: 'Em sistemas tradicionais "empurrados", quanto mais demandas chegam, mais tarefas são abertas em paralelo — criando a ilusão de alta ocupação enquanto cada entrega trava por semanas. No Sistema Puxado, cada coluna tem um teto explícito (Limite de WIP): quando o teto é atingido, o time para de começar trabalho novo e colabora para finalizar o que já está próximo da coluna Concluído.',
+                    coreUseCases: [
+                        'Times sobrecarregados onde tudo fica "90% pronto" mas quase nada chega a produção.',
+                        'Equipes com muitas interrupções e troca constante de contexto (multitarefa).',
+                        'Fluxos onde QA, Code Review ou Deploy acumulam pilhas invisíveis de cards.'
+                    ],
+                    implementationBottlenecks: [
+                        'Pressão gerencial por "100% de ocupação individual" em vez de fluidez das entregas.',
+                        'Furar o Limite de WIP toda vez que alguém diz "é só uma coisinha rápida".',
+                        'Definir limites soltos demais (ex.: WIP 20 para um time de 5 pessoas).'
+                    ],
+                    successMetrics: [
+                        'Lead Time (percentil 85%) caindo consistentemente ao longo de 6–8 semanas.',
+                        'Throughput semanal estabilizado com menor variabilidade.',
+                        'Aging WIP mantido abaixo do SLE em >85% dos cards ativos.'
+                    ],
+                    tradeOffs: [
+                        { factor: 'WIP Muito Baixo (ex.: 0.5 por pessoa)', advantage: 'Fluxo ultra rápido, pareamento natural e gargalos visíveis em horas.', disadvantage: 'Exige maturidade para lidar com pequenas folgas aparentes quando há bloqueios externos.' },
+                        { factor: 'WIP Moderado (1 por pessoa)', advantage: 'Fácil aceitação inicial pelo time e corte imediato da multitarefa crônica.', disadvantage: 'Ainda permite alguma fila escondida se alguém pegar 2 itens enquanto espera revisão.' },
+                        { factor: 'WIP Sem Limite (Sistema Empurrado)', advantage: 'Aparenta manter todos "ocupados" o tempo inteiro no curto prazo.', disadvantage: 'Explode o Lead Time, multiplica retrabalho e destrói completamente a previsibilidade.' }
+                    ],
+                    failureCases: [
+                        { scenario: 'Time colocou número de WIP no Jira mas ninguém respeita quando chega pedido da diretoria.', failureReason: 'Falta de Políticas Explícitas acordadas com a liderança e ausência de Classe Expedite limitada.', prevention: 'Alinhar a política com stakeholders: para entrar um item extra com a coluna cheia, outro precisa sair ou ser pausado explicitamente.' },
+                        { scenario: 'WIP foi limitado só na coluna "Desenvolvimento", mas QA/Homologação continuou lotado.', failureReason: 'Otimização local que empurrou o engarrafamento para a etapa seguinte.', prevention: 'Aplicar Limite de WIP por etapa crítica (incluindo filas "Aguardando Teste/Review") ou limite global no Downstream.' }
+                    ],
+                    readinessChecklist: [
+                        { check: 'Mapeamos todas as colunas reais, incluindo etapas de espera/revisão?', rationale: 'Sem visualizar filas de espera, o limite de WIP não protege o gargalo verdadeiro.' },
+                        { check: 'Combinamos o que fazer quando uma coluna atinge o limite de WIP?', rationale: 'A regra precisa estar clara: ajudar a destravar a direita (swarming), nunca puxar card novo.' },
+                        { check: 'Temos um baseline atual de WIP médio e Throughput semanal?', rationale: 'Sem a foto inicial, você não consegue provar o ganho real de Lead Time após 4 semanas.' }
+                    ],
+                    antipatterns: [
+                        'Criar uma coluna escondida "Em Espera / Parking Lot" sem limite de WIP para burlar o teto do quadro.',
+                        'Medir produtividade por quantas tarefas cada pessoa tem em "Fazendo" em vez de quantas o time concluiu.',
+                        'Ignorar cards envelhecidos (Aging WIP) enquanto puxa tarefas pequenas fáceis para inflar números.'
+                    ],
+                    expertInsights: [
+                        'Na Lei de Little, a única variável que você controla diretamente hoje de manhã é o WIP — Throughput e Lead Time são consequências!',
+                        'Conduza a Daily lendo o quadro da direita para a esquerda (Walk the Board): foco total em finalizar antes de iniciar.'
+                    ],
+                    metricFormulas: [
+                        {
+                            name: 'Lei de Little — Projeção de Lead Time por WIP',
+                            formulaExpression: 'WIP / Throughput',
+                            unit: 'semanas',
+                            explanation: 'Demonstra matematicamente como o aumento de itens abertos (WIP) alonga linearmente o tempo médio que cada entrega leva para chegar ao cliente.',
+                            applicationContext: 'Use na reunião com stakeholders ou na Service Delivery Review para provar por que "começar mais 6 projetos agora" atrasa todas as entregas.',
+                            variables: [
+                                { id: 'WIP', name: 'Itens em Andamento (WIP)', defaultValue: 12, min: 1, max: 30, step: 1 },
+                                { id: 'Throughput', name: 'Vazão Semanal (entregas/sem)', defaultValue: 3, min: 1, max: 12, step: 1 }
+                            ],
+                            chartConfig: { varyingVariableId: 'WIP', min: 2, max: 24, step: 2 },
+                            evalFn: (v) => v.Throughput > 0 ? v.WIP / v.Throughput : 0
+                        }
+                    ],
+                    // CAMADA 2: 9 LENTES DE MAESTRIA (ModuleDetail)
+                    mastery: {
+                        moduleTitle: 'Fluxo Puxado, Limite de WIP & Lei de Little',
+                        feynmanExplanation: {
+                            child: 'Imagine um escorregador no parquinho: se 10 crianças tentarem descer todas juntas ao mesmo tempo, elas ficam presas e ninguém chega lá embaixo. Se descerem 2 de cada vez, todo mundo escorrega rapidinho e se diverte muito mais!',
+                            teen: 'Sabe quando você abre 15 abas de videogame, YouTube e dever de casa ao mesmo tempo e o computador trava? Limite de WIP é fechar as abas extras: você termina uma missão de cada vez e acaba tudo na metade do tempo.',
+                            college: 'Pela Lei de Little (L = λ × W), em um sistema estável o Lead Time médio é diretamente proporcional ao Work in Progress (WIP) dividido pela taxa média de entrega (Throughput). Limitar o WIP reduz filas, diminui o custo de troca de contexto e estabiliza o fluxo puxado.',
+                            expert: 'Limites de WIP atuam como um mecanismo de acoplamento de feedback (pull signal) que transforma filas implícitas em capacidade visível, reduzindo a variância do Cycle Time (cauda longa do p85/p95) e forçando swarming imediato nos gargalos sistêmicos sob a Teoria das Restrições.'
+                        },
+                        mentalModels: [
+                            {
+                                title: 'A Rodovia & O Pedágio (Utilização vs. Fluxo)',
+                                analogy: 'Uma rodovia com 100% de ocupação vira estacionamento parado; com 70% de ocupação todos viajam a 100 km/h.',
+                                mapping: [
+                                    { source: 'Carros na rodovia', target: 'WIP (Trabalho em Andamento)', explanation: 'Carros demais travam uns aos outros; cards demais criam bloqueios e troca de contexto.' },
+                                    { source: 'Carros cruzando o pedágio/hora', target: 'Throughput (Vazão)', explanation: 'Não importa quantos carros entraram na pista — só importa quantos chegam ao destino.' },
+                                    { source: 'Tempo total da viagem', target: 'Lead Time', explanation: 'Quando a pista está livre (WIP controlado), cada viagem é rápida e previsível.' }
+                                ]
+                            }
+                        ],
+                        firstPrinciples: [
+                            { principle: 'Troca de contexto destrói capacidade real', explanation: 'Cada tarefa paralela extra consome 15–20% de energia cognitiva só para recarregar o estado mental.', whyItMatters: 'Quem toca 4 itens simultâneos perde até metade da semana só relembrando onde parou.' },
+                            { principle: 'Trabalho inacabado é estoque perecível (risco puro)', explanation: 'Código pronto pela metade gera conflitos de merge, obsolescência de requisito e zero retorno financeiro.', whyItMatters: 'Só entrega concluída no Delivery Point gera aprendizado e dinheiro.' },
+                            { principle: 'Restrições visíveis geram colaboração real', explanation: 'Sem um limite claro, cada um trabalha no seu silo; com limite de WIP, a coluna cheia obriga o time a se ajudar.', whyItMatters: 'Transforma um grupo de indivíduos ocupados em um time de alta vazão.' }
+                        ],
+                        problemContext: {
+                            theProblem: 'Times trabalhavam no limite da exaustão, com 100% de ocupação, mas os clientes reclamavam que qualquer pedido simples levava 6 semanas para sair.',
+                            theOldWay: 'Empurrar ainda mais tarefas para "não deixar ninguém ocioso" e cobrar relatórios individuais de horas trabalhadas.',
+                            theSolution: 'Instalar Limites de WIP explícitos em cada etapa e operar em Sistema Puxado: ninguém puxa novo card enquanto a coluna não abrir vaga.',
+                            paradigmShift: 'Sair de "Eficiência de Recursos (todo mundo 100% ocupado)" para "Eficiência de Fluxo (cada entrega atravessa o quadro sem parar)".'
+                        },
+                        mechanics: [
+                            {
+                                phase: '1. Fotografar o WIP Real Atual',
+                                description: 'Conte cada card realmente aberto (incluindo trabalhos paralelos "por fora" e itens bloqueados).',
+                                technicalDetails: 'Se um time de 6 pessoas tem 18 itens abertos, o WIP/pessoa é 3.0 — sinal claro de sobrecarga e filas.',
+                                codeOrConfigExample: 'WIP Atual: 18 itens | Throughput: 3/sem\nLead Time Médio (Little): 18 ÷ 3 = 6,0 semanas (42 dias)'
+                            },
+                            {
+                                phase: '2. Definir o Primeiro Teto de WIP (Política Explícita)',
+                                description: 'Reduza o WIP de forma progressiva (ex.: de 18 para 10, depois para 6) e escreva o limite no topo de cada coluna.',
+                                technicalDetails: 'Dica prática: colunas de Revisão/QA devem ter WIP ainda mais apertado (ex.: 2–3) para virar prioridade imediata do time.',
+                                codeOrConfigExample: '[Pronto: 4] → [Dev Fazendo: 4 | Pronto: 2] → [Review/QA: 3] → [Concluído]'
+                            },
+                            {
+                                phase: '3. Operar o Sinal Puxado na Daily (Walk the Board)',
+                                description: 'Quando uma coluna atinge o limite, bloqueia novas entradas e aciona swarming (ajuda mútua) na etapa gargalo.',
+                                technicalDetails: 'Pergunta de ouro na Daily: "Qual item mais à direita ou com maior Aging WIP conseguimos fechar hoje?"'
+                            }
+                        ],
+                        practicalApplications: [
+                            {
+                                scenario: 'Squad de Pagamentos (6 pessoas) sofrendo com Lead Time de 4 semanas',
+                                inputs: [
+                                    { name: 'WIP Inicial', value: '16 cards abertos' },
+                                    { name: 'Throughput Médio', value: '4 cards / semana' },
+                                    { name: 'Lead Time Inicial', value: '4,0 semanas (~28 dias)' }
+                                ],
+                                stepByStepExecution: [
+                                    { step: 'Semana 1 · Congelar Entrada', action: 'Travaram novas puxadas no Commitment Point até concluir 8 cards já quase prontos.', result: 'WIP caiu de 16 → 8' },
+                                    { step: 'Semana 2 · Aplicar Limite de WIP', action: 'Definiram teto WIP = 6 no Downstream (máx. 2 em Code Review/QA).', result: 'Swarming diário ativado' },
+                                    { step: 'Semana 4 · Medir Fluxo Estabilizado', action: 'Compararam Throughput e Lead Time real das 20 entregas pós-limite.', result: 'Throughput subiu p/ 5/sem' }
+                                ],
+                                finalOutput: 'Novo Lead Time = 6 ÷ 5 = 1,2 semana (~8,5 dias) — redução de 69% no prazo!',
+                                businessImpact: 'Mesmo time, zero hora extra: entregas 3x mais rápidas e previsibilidade de 85% validada pelos stakeholders.'
+                            }
+                        ],
+                        pitfalls: [
+                            { misconception: 'Se alguém ficar 1 hora sem tarefa nova porque o WIP bateu no limite, estamos perdendo dinheiro.', reality: 'A pessoa não fica parada: ela faz code review, pareia, destrava testes, automatiza ou melhora o gargalo.', howToAvoid: 'Escreva um mini-menu visível no board: "Coluna cheia? 1) Destrave bloqueios 2) Revise PRs 3) Ajude em QA 4) Pague débito técnico."', example: 'Regra do Swarming:\n1º Salvar card bloqueado/Aging\n2º Fechar item em Review/QA\n3º Só depois puxar item novo' },
+                            { misconception: 'Vamos pôr WIP = 1 em tudo logo no Dia 1.', reality: 'Limites radicais demais sem maturidade geram frustração e abandono do quadro.', howToAvoid: 'Comece ~25% abaixo do WIP atual e aperte o parafuso a cada 2–3 semanas (Kaizen).' }
+                        ],
+                        expertNuances: [
+                            { nuance: 'As 5 Premissas da Lei de Little', scenario: 'Liderança tenta usar WIP ÷ Throughput num quadro onde itens somem, ficam 90 dias esquecidos ou o WIP dobra toda semana.', expertApproach: 'A Lei de Little só é exata quando a taxa de entrada ≈ saída, todo item que entra sai, WIP não cresce sem controle e unidades são consistentes. Primeiro estabilize o sistema, depois use como bússola!' },
+                            { nuance: 'CONWIP vs. WIP por Coluna', scenario: 'Time multifuncional muito maduro que se sente engessado por micro-limites em 6 colunas pequenas.', expertApproach: 'Use CONWIP (um limite global único cobrindo todo o Downstream, ex.: máx. 6 cards no sistema inteiro) mantendo sinalização clara de Aging WIP.' }
+                        ],
+                        activeRecall: [
+                            { question: 'Um time tem WIP médio = 15 e entrega 3 itens por semana. Qual o Lead Time médio e o que acontece se reduzir o WIP para 6?', hint: 'Aplique Lei de Little: Lead Time = WIP ÷ Throughput.', answer: 'Com WIP 15 → **15 ÷ 3 = 5 semanas**. Reduzindo WIP para 6 (mesmo Throughput 3) → **6 ÷ 3 = 2 semanas** (queda de 60% no tempo de espera sem aumentar esforço!).' },
+                            { question: 'O que um desenvolvedor deve fazer quando termina sua tarefa, mas a coluna seguinte já está com o Limite de WIP cheio?', hint: 'Lembre do princípio do Sistema Puxado e Swarming.', answer: 'Ele **NÃO puxa** uma nova tarefa! Ele olha da direita para a esquerda e ajuda a escoar a etapa congestionada (revisar PR, parear, testar ou remover bloqueio).' },
+                            { question: 'Por que Aging WIP é considerado um indicador mais acionável na Daily do que o Lead Time?', hint: 'Compare passado (autópsia) vs. presente (tempo real).', answer: 'Porque o **Lead Time** só existe depois que o item já acabou; o **Aging WIP** mostra hoje quais cards ativos estão envelhecendo perto do limite do SLE, permitindo agir antes de estourar o prazo.' }
+                        ]
+                    }
+                },
+
+                // =============================================================
+                // MÓDULO 2
+                // =============================================================
+                {
+                    id: 'mod-statik-upstream',
+                    title: 'STATIK, Upstream/Downstream & Eficiência de Fluxo',
+                    executiveSummary: 'Como desenhar um sistema Kanban sob medida com o framework STATIK (sem copiar quadros prontos), separar Opções (Upstream) de Compromisso (Downstream) e atacar o maior vilão do prazo: o tempo parado em filas de espera.',
+                    didacticExplanation: 'A maioria das implantações de Kanban falha porque o time cria colunas genéricas sem diagnosticar seu serviço real. O STATIK guia o time a mapear insatisfações, fontes de demanda e filas invisíveis — expondo onde a Eficiência de Fluxo está travada (em empresas típicas, 80–85% do Lead Time é espera pura!).',
+                    coreUseCases: [
+                        'Implantar Kanban do zero em uma squad, área de operações, RH, jurídico ou produto.',
+                        'Redesenhar um quadro atual que ninguém atualiza e que não gera métricas úteis.',
+                        'Separar ideias em descoberta (Upstream) do que já foi prometido ao cliente (Downstream).'
+                    ],
+                    implementationBottlenecks: [
+                        'Querer desenhar o quadro sozinho numa sala sem incluir quem faz o trabalho e quem pede.',
+                        'Misturar descoberta/ideias mal definidas na mesma fila do desenvolvimento comprometido.',
+                        'Esconder colunas de "Aguardando Aprovação / Aguardando Deploy", mascarando a baixa Eficiência de Fluxo.'
+                    ],
+                    successMetrics: [
+                        'Eficiência de Fluxo subindo de ~15–30% para >50–65% (como no case Encoparts: 34% → 67%).',
+                        'Taxa de descarte saudável no Upstream (ideias fracas descartadas antes de virar código).',
+                        'Redução drástica de bloqueios por falta de clareza no Downstream.'
+                    ],
+                    tradeOffs: [
+                        { factor: 'Muitas Colunas Detalhadas (Fazendo / Pronto)', advantage: 'Revela com precisão cirúrgica onde os cards ficam parados esperando passagem de bastão.', disadvantage: 'Pode parecer complexo demais se o time ainda está dando os primeiros passos.' },
+                        { factor: 'Upstream Separado com Commitment Point', advantage: 'Evita prometer prazo para ideias cruas e permite descartar opções baratas.', disadvantage: 'Exige disciplina do SRM/PO para manter o Replenishment ativo e bem alimentado.' },
+                        { factor: 'Quadro Simples de 3 Colunas', advantage: 'Rápido de começar no primeiro dia.', disadvantage: 'Esconde gargalos de espera e impede calcular Eficiência de Fluxo.' }
+                    ],
+                    failureCases: [
+                        { scenario: 'Time copiou o board Kanban de outro departamento e abandonou em 60 dias.', failureReason: 'Pulou o STATIK — o quadro não refletia as etapas reais nem as insatisfações do serviço.', prevention: 'Rodar um workshop STATIK de 2 horas com o próprio time antes de configurar qualquer ferramenta.' },
+                        { scenario: 'Backlog com 350 itens todos marcados como "Comprometidos" há 1 ano.', failureReason: 'Ausência de Commitment Point separando Upstream (Opções) de Downstream (Compromisso).', prevention: 'Traçar linha vermelha explícita no Commitment Point e limitar a fila de opções no Upstream.' }
+                    ],
+                    readinessChecklist: [
+                        { check: 'Identificamos claramente o serviço, os clientes e as 3 maiores insatisfações?', rationale: 'Sem dor clara (interna ou externa), ninguém vê motivo para mudar hábitos.' },
+                        { check: 'Existe uma linha visível marcando o Commitment Point e o Delivery Point?', rationale: 'Define exatamente quando o relógio do Lead Time começa e quando ele realmente para.' },
+                        { check: 'Separamos visualmente etapas de trabalho ativo vs. etapas de espera?', rationale: 'Essencial para medir e elevar a Eficiência de Fluxo.' }
+                    ],
+                    antipatterns: [
+                        'Chamar "Desenvolvimento Concluído" de Delivery Point enquanto o card ainda espera 12 dias em homologação.',
+                        'Fazer STATIK uma única vez na vida e nunca mais revisar o desenho do quadro.',
+                        'Otimizar apenas a velocidade de codificação ignorando filas de aprovação externa.'
+                    ],
+                    expertInsights: [
+                        'No case real Encoparts, expor filas de espera e aplicar STATIK fez a Eficiência de Fluxo saltar de 34% para 67% em 2 meses!',
+                        'No Upstream, descartar uma ideia ruim é uma VITÓRIA — economiza semanas do Downstream.'
+                    ],
+                    metricFormulas: [
+                        {
+                            name: 'Eficiência de Fluxo (Flow Efficiency %)',
+                            formulaExpression: '(TempoAtivo / (TempoAtivo + TempoEspera)) * 100',
+                            unit: '%',
+                            explanation: 'Mostra qual porcentagem do Lead Time total o item esteve realmente sendo trabalhado vs. parado esperando em filas ou bloqueios.',
+                            applicationContext: 'Use para provar por que cortar 5 dias de fila de aprovação acelera muito mais do que pressionar o time técnico.',
+                            variables: [
+                                { id: 'TempoAtivo', name: 'Tempo de Trabalho Ativo (dias)', defaultValue: 4, min: 1, max: 15, step: 1 },
+                                { id: 'TempoEspera', name: 'Tempo Parado em Filas/Bloqueios (dias)', defaultValue: 10, min: 0, max: 30, step: 1 }
+                            ],
+                            chartConfig: { varyingVariableId: 'TempoEspera', min: 0, max: 20, step: 2 },
+                            evalFn: (v) => (v.TempoAtivo + v.TempoEspera) > 0 ? (v.TempoAtivo / (v.TempoAtivo + v.TempoEspera)) * 100 : 0
+                        }
+                    ],
+                    mastery: {
+                        moduleTitle: 'STATIK, Upstream/Downstream & Eficiência de Fluxo',
+                        feynmanExplanation: {
+                            child: 'No restaurante, olhar o cardápio e escolher o prato é o Upstream; quando o garçom leva o pedido pra cozinha, começa o Downstream! Se o prato fica 40 minutos esfriando no balcão esperando alguém trazer, esse tempo parado desperdiça tudo.',
+                            teen: 'Antes de sair construindo um board qualquer, você faz um raio-X de onde as coisas realmente travam (STATIK). Na maioria das empresas, a tarefa só leva 2 dias pra fazer, mas fica 12 dias parada esperando alguém aprovar!',
+                            college: 'STATIK (Systems Thinking Approach to Introducing Kanban) é um protocolo sistêmico que modela demanda, capacidade, fluxo ponta a ponta e pontos de compromisso antes de desenhar o quadro. Separar Upstream (descoberta de opções) de Downstream (entrega comprometida) permite elevar a Eficiência de Fluxo atacando tempos de fila.',
+                            expert: 'A modelagem STATIK acopla análise de fontes de insatisfação (internas e de Fitness for Purpose) ao mapeamento de filas explícitas (buffer columns), transformando desperdício de espera (Muda) em métricas de Flow Efficiency e governando a transição de opções descartáveis no Upstream para compromissos mensuráveis no Commitment Point.'
+                        },
+                        mentalModels: [
+                            {
+                                title: 'Hospital: Triagem vs. Centro Cirúrgico',
+                                analogy: 'Nem todo paciente que entra no pronto-socorro vai para cirurgia — e ninguém deveria esperar 6 horas num corredor depois de operado.',
+                                mapping: [
+                                    { source: 'Triagem e Exames', target: 'Upstream Kanban', explanation: 'Investiga, qualifica e descarta o que não precisa de intervenção pesada.' },
+                                    { source: 'Internação / Cirurgia', target: 'Commitment Point → Downstream', explanation: 'Capacidade limitada e preciosa, protegida contra sobrecarga.' },
+                                    { source: 'Tempo esperando maca/laudo', target: 'Fila (Baixa Eficiência de Fluxo)', explanation: 'Atacar a espera reduz drasticamente o tempo total sem apressar o médico!' }
+                                ]
+                            }
+                        ],
+                        firstPrinciples: [
+                            { principle: 'O mapa precisa refletir a realidade, não o desejo', explanation: 'Desenhar o fluxo "bonito ideal" esconde os bloqueios reais do dia a dia.', whyItMatters: 'Você só consegue melhorar gargalos que consegue enxergar.' },
+                            { principle: 'Opções custam centavos; compromissos custam caro', explanation: 'Descartar no Upstream libera capacidade imediata para o que realmente gera valor.', whyItMatters: 'Protege o Downstream de virar fábrica de features inúteis.' },
+                            { principle: 'Espera domina o Lead Time', explanation: 'Na imensa maioria dos fluxos de conhecimento, >75% do prazo é fila/bloqueio, não execução.', whyItMatters: 'Eliminar esperas é a forma mais barata e humana de multiplicar velocidade.' }
+                        ],
+                        problemContext: {
+                            theProblem: 'Equipes reclamavam que "Kanban não funcionou" após criar 3 colunas genéricas no Jira sem entender suas demandas ou esperas.',
+                            theOldWay: 'Copiar o template de quadro de outro time e medir apenas horas de trabalho ativo.',
+                            theSolution: 'Aplicar o workshop STATIK com o time para mapear demanda, filas reais, Commitment Point e políticas explícitas.',
+                            paradigmShift: 'De "instalar uma ferramenta de cards" para "projetar um sistema de fluxo de valor sob medida".'
+                        },
+                        mechanics: [
+                            {
+                                phase: '1. Propósito, Insatisfações & Demanda (STATIK Passos 0–3)',
+                                description: 'Identifique serviços, clientes, dores internas/externas e analise os tipos reais de demanda (features, bugs, urgências).',
+                                technicalDetails: 'Olhe o histórico real dos últimos 60 dias para descobrir de onde vêm as demandas e qual sua frequência.'
+                            },
+                            {
+                                phase: '2. Fluxo Real, Filas & Commitment Point (STATIK Passos 4–5)',
+                                description: 'Mapeie cada etapa real incluindo subcolunas "Fazendo / Aguardando" e crave a linha do Commitment Point.',
+                                technicalDetails: 'Tudo à esquerda da linha é Upstream (descartável); tudo à direita é Downstream (conta no Lead Time).',
+                                codeOrConfigExample: 'UPSTREAM: [Ideias] → [Discovery] ‖ COMMITMENT ‖ DOWNSTREAM: [Dev:4] → [Aguard. QA:2] → [QA:2] → [Deploy] → [Delivery]'
+                            },
+                            {
+                                phase: '3. Políticas, Cadências & Rollout Evolutivo (STATIK Passos 6–8)',
+                                description: 'Combine Classes de Serviço, primeiros Limites de WIP, SRM/SDM e cadências de revisão (Daily, Replenishment, SDR).',
+                                technicalDetails: 'Teste por 30 dias, meça Eficiência de Fluxo e ajuste o quadro com o time na Service Delivery Review.'
+                            }
+                        ],
+                        practicalApplications: [
+                            {
+                                scenario: 'Case Real Encoparts — Elevando Eficiência de Fluxo de 34% para 67%',
+                                inputs: [
+                                    { name: 'Tempo Ativo Médio', value: '5 dias' },
+                                    { name: 'Tempo em Filas/Bloqueios', value: '9,7 dias' },
+                                    { name: 'Eficiência Inicial', value: '34%' }
+                                ],
+                                stepByStepExecution: [
+                                    { step: '1. Workshop STATIK', action: 'Tornaram visíveis todas as filas intermediárias e dependências ocultas.', result: 'Maior gargalo exposto' },
+                                    { step: '2. Limites de WIP + Blocker Clustering', action: 'Limitaram filas de espera e atacaram as 2 maiores causas de bloqueio.', result: 'Espera caiu p/ 2,5 dias' },
+                                    { step: '3. Service Delivery Review', action: 'Ajustaram políticas de entrada no Commitment Point com os solicitantes.', result: 'Zero retrabalho de entrada' }
+                                ],
+                                finalOutput: 'Eficiência de Fluxo = 5 ÷ (5 + 2,5) = 66,7% em apenas 2 meses!',
+                                businessImpact: 'Lead Time caiu praticamente pela metade com a mesma equipe, aumentando confiança e previsibilidade de entrega.'
+                            }
+                        ],
+                        pitfalls: [
+                            { misconception: 'Vamos esconder as colunas de "Aguardando" para o quadro ficar mais limpo.', reality: 'Esconder filas faz o tempo de espera parecer "tempo de desenvolvimento" e impede descobrir o gargalo real.', howToAvoid: 'Use subcolunas "Em Andamento / Pronto (Aguardando)" nas passagens de bastão críticas.' },
+                            { misconception: 'O Agile Coach desenha o quadro STATIK sozinho e apresenta pronto pro time.', reality: 'Sem co-criação, o time não sente pertencimento e não respeita as políticas.', howToAvoid: 'Facilite o STATIK em 2h com todo o time e o representante de negócio juntos.' }
+                        ],
+                        expertNuances: [
+                            { nuance: 'Taxa de Descarte no Upstream', scenario: 'Stakeholders acham ruim quando 40% das ideias são descartadas na etapa de Discovery.', expertApproach: 'Mostre o custo evitado: descartar 10 ideias de baixo impacto no Upstream liberou 3 meses inteiros de engenharia para apostas de alto retorno.' },
+                            { nuance: 'Múltiplos Serviços no Mesmo Time', scenario: 'Time atende tanto projeto estratégico quanto chamados urgentes de produção.', expertApproach: 'Use raias separadas (swimlanes) ou alocação explícita de capacidade (ex.: 70% Produto / 30% Sustentação) definida no STATIK.' }
+                        ],
+                        activeRecall: [
+                            { question: 'Qual a diferença prática entre um item no Upstream e um item que já cruzou o Commitment Point?', hint: 'Pense em compromisso e no relógio do Lead Time.', answer: 'No **Upstream**, o item ainda é uma **opção descartável** em descoberta; ao cruzar o **Commitment Point**, vira compromisso real de entrega e o relógio do **Lead Time** começa a contar.' },
+                            { question: 'Se um card levou 3 dias de trabalho ativo e ficou 12 dias esperando revisões/deploy, qual foi sua Eficiência de Fluxo?', hint: 'Eficiência = Tempo Ativo ÷ (Ativo + Espera).', answer: '**3 ÷ 15 = 20%**! Ou seja, 80% do tempo do cliente foi pura espera — atacar filas dá muito mais ganho do que acelerar o código.' },
+                            { question: 'Por que o STATIK sempre começa mapeando insatisfações antes de desenhar colunas?', hint: 'Pense em propósito e adesão cultural.', answer: 'Porque a mudança evolutiva precisa resolver dores reais do time e dos clientes; sem clareza das insatisfações, o quadro vira burocracia sem propósito.' }
+                        ]
+                    }
+                },
+
+                // =============================================================
+                // MÓDULO 3
+                // =============================================================
+                {
+                    id: 'mod-classes-previsao',
+                    title: 'Classes de Serviço, Custo do Atraso & Previsibilidade (SLE)',
+                    executiveSummary: 'Como priorizar pelo impacto econômico real no tempo (Cost of Delay), proteger o fluxo com 4 Classes de Serviço explícitas e substituir datas chutadas por previsões probabilísticas confiáveis (SLE p85 e Simulação Monte Carlo).',
+                    didacticExplanation: 'Quando todas as demandas são tratadas como "prioridade máxima", quem grita mais alto fura a fila e destrói a previsibilidade de todo o time. As 4 Classes de Serviço (Expedite, Data Fixa, Standard e Intangível) criam regras transparentes de triagem, enquanto SLE e Monte Carlo transformam seu Throughput histórico em previsões com 85% de confiança.',
+                    coreUseCases: [
+                        'Negociar emergências com diretoria/negócio sem derrubar todas as outras entregas.',
+                        'Responder "quando fica pronto esse pacote de 20 features?" com dados reais em vez de chute.',
+                        'Garantir espaço contínuo para dívida técnica, segurança e refatoração (Classe Intangível).'
+                    ],
+                    implementationBottlenecks: [
+                        'Abuso da Classe Expedite (abrir 4 urgências simultâneas travando 100% do quadro).',
+                        'Prometer datas usando a média (50% de chance de errar!) em vez do percentil 85% (SLE).',
+                        'Não reservar cota para itens Intangíveis até o sistema quebrar em produção.'
+                    ],
+                    successMetrics: [
+                        'Cumprimento do SLE (≥85% dos itens Standard entregues dentro da expectativa histórica).',
+                        'Limite de Expedite respeitado (≤1 item ativo simultâneo no quadro inteiro).',
+                        'Acurácia das previsões de release via Monte Carlo (p85).'
+                    ],
+                    tradeOffs: [
+                        { factor: 'Expedite Estrito (máx. 1 no quadro)', advantage: 'Emergências reais saem em horas mantendo o resto do sistema previsível.', disadvantage: 'Exige coragem para dizer ao segundo executivo: "qual dos dois Expedites você quer pausar?"' },
+                        { factor: 'Previsão p85 (SLE / Monte Carlo)', advantage: 'Alta credibilidade com clientes e diretoria (acerta 85% das vezes).', disadvantage: 'A data parece "menos otimista" que um chute de 50%, exigindo maturidade na negociação.' },
+                        { factor: 'Alocação Fixa p/ Intangíveis (15–20%)', advantage: 'Evita colapso técnico e mantém Throughput saudável no longo prazo.', disadvantage: 'Reduz marginalmente slots de features no curtíssimo prazo.' }
+                    ],
+                    failureCases: [
+                        { scenario: 'Metade das demandas do mês entrou como "Expedite" porque toda área dizia ser urgente.', failureReason: 'Falta de critério financeiro/objetivo de Custo do Atraso e ausência de teto WIP=1 na raia Expedite.', prevention: 'Definir critério explícito de Expedite (ex.: perda imediata > R$ X ou sistema fora) + limite rígido de 1 card.' },
+                        { scenario: 'Time prometeu 20 itens em 4 semanas usando a melhor semana histórica (5/sem) e atrasou 3 semanas.', failureReason: 'Usou cenário otimista em vez de distribuição histórica real (Monte Carlo p85).', prevention: 'Rodar previsão probabilística sobre as últimas 8–12 semanas reais e negociar no percentil 85%.' }
+                    ],
+                    readinessChecklist: [
+                        { check: 'As 4 Classes de Serviço têm cores/raias e políticas escritas no quadro?', rationale: 'Evita negociações emocionais toda vez que chega uma urgência.' },
+                        { check: 'A regra "máx. 1 Expedite por vez" foi validada com os principais stakeholders?', rationale: 'Garante respaldo político quando duas áreas brigarem por urgência.' },
+                        { check: 'Já coletamos Throughput e Lead Time real das últimas 8 semanas?', rationale: 'Base mínima para publicar o primeiro SLE (p85) e rodar Monte Carlo.' }
+                    ],
+                    antipatterns: [
+                        'Usar a média de Lead Time para dar prazo ao cliente (na prática, você vai atrasar em metade das entregas!).',
+                        'Tratar "data que o diretor gostaria" como Classe Data Fixa sem existir evento/lei real.',
+                        'Deixar itens Intangíveis (segurança, testes, infra) eternamente parados no fundo do backlog.'
+                    ],
+                    expertInsights: [
+                        'O Custo do Atraso (Cost of Delay) muda no tempo: em Data Fixa ele é zero até o prazo e explode depois; em Expedite ele sangra a cada hora!',
+                        'Publique seu SLE p85 de forma simples no quadro: "85% dos nossos itens Standard saem em até 9 dias".'
+                    ],
+                    metricFormulas: [
+                        {
+                            name: 'WSJF — Priorização por Custo do Atraso ÷ Duração',
+                            formulaExpression: '(Valor + Urgencia + Risco) / Duracao',
+                            unit: 'pts WSJF',
+                            explanation: 'Maximiza o retorno econômico priorizando primeiro o que tem maior Custo do Atraso (Valor + Criticidade Temporal + Redução de Risco) no menor tempo.',
+                            applicationContext: 'Use na reunião de Replenishment (Upstream → Commitment Point) para ordenar a fila com critério objetivo.',
+                            variables: [
+                                { id: 'Valor', name: 'Valor de Negócio (1–20)', defaultValue: 8, min: 1, max: 20, step: 1 },
+                                { id: 'Urgencia', name: 'Criticidade Temporal (1–20)', defaultValue: 8, min: 1, max: 20, step: 1 },
+                                { id: 'Risco', name: 'Redução de Risco / Oportunidade (1–20)', defaultValue: 5, min: 1, max: 20, step: 1 },
+                                { id: 'Duracao', name: 'Tamanho / Duração Relativa (1–20)', defaultValue: 3, min: 1, max: 20, step: 1 }
+                            ],
+                            chartConfig: { varyingVariableId: 'Duracao', min: 1, max: 13, step: 1 },
+                            evalFn: (v) => v.Duracao > 0 ? (v.Valor + v.Urgencia + v.Risco) / v.Duracao : 0
+                        }
+                    ],
+                    mastery: {
+                        moduleTitle: 'Classes de Serviço, Custo do Atraso & Previsibilidade (SLE)',
+                        feynmanExplanation: {
+                            child: 'No hospital tem fila de triagem: quem chegou com machucado grave entra na hora (Expedite), quem tem exame marcado entra no horário (Data Fixa) e o resto vai por ordem de chegada (Standard). Se todo mundo fingir emergência, ninguém é atendido!',
+                            teen: 'Em vez de chutar "acho que termino sexta", você olha as últimas 10 semanas e vê quantos trabalhos realmente terminou — igual previsão do tempo dizendo "85% de chance de ficar pronto até quinta".',
+                            college: 'Classes de Serviço codificam o perfil de Cost of Delay em políticas explícitas de atendimento (Expedite, Fixed Date, Standard, Intangible). Combinadas a métricas empíricas de fluxo (SLE no percentil 85% e Simulação Monte Carlo sobre o Throughput histórico), substituem estimativas subjetivas por previsibilidade probabilística.',
+                            expert: 'A gestão de risco em serviços Kanban modela a não-linearidade do Cost of Delay por classe (degrau em Fixed Date, exponencial/imediato em Expedite, cauda longa em Intangible) e utiliza simulações de Monte Carlo não-paramétricas sobre a distribuição real de Throughput para quantificar confiança de entrega sem assumir normalidade estatística.'
+                        },
+                        mentalModels: [
+                            {
+                                title: 'Triagem de Pronto-Socorro (Protocolo Manchester)',
+                                analogy: 'Regras visuais de cor que definem prioridade sem precisar discutir no grito.',
+                                mapping: [
+                                    { source: 'Pulseira Vermelha (Risco de vida)', target: 'Expedite (WIP = 1)', explanation: 'Atendimento imediato, mas extremamente raro e controlado.' },
+                                    { source: 'Cirurgia Agendada', target: 'Data Fixa', explanation: 'Iniciada com antecedência calculada pelo SLE para não estourar a janela.' },
+                                    { source: 'Atendimento Padrão', target: 'Standard (FIFO / WSJF)', explanation: 'Grosso do volume, atendido com expectativa de prazo clara (SLE).' },
+                                    { source: 'Vacinação / Prevenção', target: 'Intangível (15–20%)', explanation: 'Parece não urgente hoje, mas evita colapsos caríssimos no futuro.' }
+                                ]
+                            }
+                        ],
+                        firstPrinciples: [
+                            { principle: 'Nem toda demanda perde valor na mesma velocidade', explanation: 'Um bug derrubando checkout perde dinheiro por minuto; uma melhoria visual pode esperar 1 semana.', whyItMatters: 'Tratar tudo igual desperdiça dinheiro; priorizar por Cost of Delay maximiza impacto.' },
+                            { principle: 'Média mente em sistemas com variação', explanation: 'Distribuições de Lead Time têm cauda longa: a média falha em ~50% dos casos.', whyItMatters: 'Percentis (p85) protegem a confiança entre tecnologia e negócio.' },
+                            { principle: 'Histórico real vence chute de horas', explanation: 'Seu Throughput passado já embute reuniões, férias, bugs e complexidade real da empresa.', whyItMatters: 'Monte Carlo gera previsões calibradas em minutos sem gastar horas estimando tarefas.' }
+                        ],
+                        problemContext: {
+                            theProblem: 'Diretoria cobrava datas exatas com meses de antecedência enquanto furava a fila toda semana com "urgências máximas".',
+                            theOldWay: 'Chutar horas em planilhas otimistas e dizer "sim" para toda urgência em paralelo.',
+                            theSolution: 'Criar 4 Classes de Serviço com teto de 1 Expedite + comunicar previsões por SLE p85 e Monte Carlo.',
+                            paradigmShift: 'De "promessas determinísticas que sempre atrasam" para "gestão probabilística de risco com políticas transparentes".'
+                        },
+                        mechanics: [
+                            {
+                                phase: '1. Configurar as 4 Raias/Cores de Serviço',
+                                description: 'Estabeleça políticas curtas e visíveis para Expedite, Data Fixa, Standard e Intangível.',
+                                technicalDetails: 'Coloque a raia Expedite no topo do quadro com limite WIP = 1 bem destacado.',
+                                codeOrConfigExample: '🔥 Expedite (WIP≤1) | 📅 Data Fixa (puxar em Data - SLE) | 📦 Standard (70% cap.) | 🔧 Intangível (15–20% cap.)'
+                            },
+                            {
+                                phase: '2. Calcular o SLE (Percentil 85%)',
+                                description: 'Ordene o Lead Time dos últimos 30–50 itens Standard do menor para o maior e pegue o valor na posição 85%.',
+                                technicalDetails: 'Se 85% dos últimos 40 itens levaram até 9 dias, seu SLE oficial é: "85% em ≤ 9 dias".'
+                            },
+                            {
+                                phase: '3. Projetar Escopos com Monte Carlo',
+                                description: 'Sorteie aleatoriamente semanas do seu Throughput real milhares de vezes para saber quantos itens saem até uma data (ou qual data para N itens).',
+                                technicalDetails: 'Apresente sempre 2 cenários para decisão executiva: 85% de confiança (recomendado) e 50% (arriscado).'
+                            }
+                        ],
+                        practicalApplications: [
+                            {
+                                scenario: 'Diretoria pergunta: "Quando entregamos os 24 itens do Novo Onboarding?"',
+                                inputs: [
+                                    { name: 'Escopo Restante', value: '24 itens refinados' },
+                                    { name: 'Throughput (últimas 8 sem)', value: '[2, 4, 3, 5, 3, 4, 2, 5]' },
+                                    { name: 'SLE Individual (p85)', value: '9 dias corridos' }
+                                ],
+                                stepByStepExecution: [
+                                    { step: '1. Limpar Escopo', action: 'Confirmaram que os 24 itens têm granularidade parecida com o histórico.', result: 'Base estatística válida' },
+                                    { step: '2. Rodar Monte Carlo (10.000x)', action: 'Simularam semanas sorteadas do histórico [2..5] até somar 24 entregas.', result: 'p50 = 7 sem · p85 = 8 sem' },
+                                    { step: '3. Negociar Trade-off', action: 'Mostraram que abrir 2 Expedites no meio empurraria o p85 para 10 semanas.', result: 'Escopo e WIP protegidos!' }
+                                ],
+                                finalOutput: 'Previsão comunicada: 85% de confiança de entrega em até 8 semanas (sem chutes!).',
+                                businessImpact: 'Fim das guerras de estimativa: liderança confiou nos dados e protegeu o time de interrupções.'
+                            }
+                        ],
+                        pitfalls: [
+                            { misconception: 'O cliente quer uma data exata, então vou prometer o cenário de 50%.', reality: 'Prometer p50 significa jogar cara ou coroa com a credibilidade do seu time.', howToAvoid: 'Negocie sempre com p85 e ofereça corte de escopo se precisarem da data mais cedo.' },
+                            { misconception: 'Expedite significa "trabalhar até meia-noite".', reality: 'Expedite significa pausar um item Standard temporariamente para focar no incidente sem destruir a saúde do time.', howToAvoid: 'Deixe explícito na política que Expedite realoca foco dentro da jornada sustentável.' }
+                        ],
+                        expertNuances: [
+                            { nuance: 'Custo do Atraso de "Urgências Políticas"', scenario: 'Stakeholder insiste que seu projeto é Expedite sem impacto financeiro imediato.', expertApproach: 'Pergunte na frente do comitê de Replenishment: "Quanto perdemos por dia se entrar semana que vem? E qual item atual você autoriza pausar agora?" — 80% das falsas urgências viram Standard na hora.' }
+                        ],
+                        activeRecall: [
+                            { question: 'Qual o limite máximo saudável de itens na Classe de Serviço Expedite ao mesmo tempo?', hint: 'Pense no que acontece com a fila Standard se tudo furar fila.', answer: '**No máximo 1 item Expedite** por vez no quadro inteiro! Acima disso, o sistema perde foco e o Lead Time de todo o resto explode.' },
+                            { question: 'Por que usamos o percentil 85% (SLE) em vez da média aritmética para comunicar expectativas de prazo?', hint: 'Lembre da cauda longa do Lead Time.', answer: 'Porque a média falha em cerca de 50% das entregas; o **percentil 85%** entrega uma expectativa realista e confiável baseada na variação real do sistema.' },
+                            { question: 'Qual classe de serviço protege o time contra o acúmulo silencioso de débito técnico e vulnerabilidades?', hint: 'Ela precisa de uma cota reservada (15–20%).', answer: 'A **Classe Intangível** — itens sem urgência visível hoje, mas que causam alto custo futuro se forem eternamente adiados.' }
+                        ]
+                    }
+                }
+            ]
+        };
+
+        // =========================================================================
+        // RENDERIZADOR DO GRÁFICO SVG DE ÁREA AO VIVO (FormulaCalculator)
+        // =========================================================================
+        function buildAreaChartSvg(points, unit) {
+            const W = 440, H = 190, padL = 42, padR = 16, padT = 18, padB = 30;
+            const maxY = Math.max(1, ...points.map(p => p.y)) * 1.15;
+            const innerW = W - padL - padR;
+            const innerH = H - padT - padB;
+            const coords = points.map((p, i) => {
+                const x = padL + (points.length > 1 ? (i / (points.length - 1)) * innerW : innerW / 2);
+                const y = padT + innerH - (p.y / maxY) * innerH;
+                return { x, y, label: p.x, val: p.y };
+            });
+            const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+            const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${(padT + innerH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(padT + innerH).toFixed(1)} Z`;
+
+            const gridLines = [0, 0.25, 0.5, 0.75, 1].map(f => {
+                const y = padT + innerH * (1 - f);
+                const v = (maxY * f).toFixed(maxY >= 10 ? 0 : 1);
+                return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3 3" />
+                        <text x="${padL - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10">${v}</text>`;
+            }).join('');
+
+            const xLabels = coords.filter((_, i) => i % Math.max(1, Math.floor(coords.length / 6)) === 0 || i === coords.length - 1).map(c =>
+                `<text x="${c.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#64748b" font-size="10">${c.label}</text>`
+            ).join('');
+
+            const dots = coords.map(c =>
+                `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.5" fill="#4f46e5" stroke="#fff" stroke-width="1.5"><title>${c.label} → ${c.val.toFixed(1)} ${unit || ''}</title></circle>`
+            ).join('');
+
+            return `
+                <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">
+                    <defs>
+                        <linearGradient id="etAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stop-color="#4f46e5" stop-opacity="0.34" />
+                            <stop offset="95%" stop-color="#4f46e5" stop-opacity="0.02" />
+                        </linearGradient>
+                    </defs>
+                    ${gridLines}
+                    <path d="${areaPath}" fill="url(#etAreaGrad)" />
+                    <path d="${linePath}" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                    ${dots}
+                    ${xLabels}
+                </svg>
+            `;
+        }
+
+        function mountFormulaCalculator(container, formula) {
+            const values = {};
+            formula.variables.forEach(v => { values[v.id] = v.defaultValue; });
+            const varyingVar = formula.variables.find(v => v.id === formula.chartConfig.varyingVariableId) || formula.variables[0];
+
+            container.innerHTML = `
+                <div class="et-calc-box">
+                    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <div style="width:36px; height:36px; border-radius:999px; background:#eef2ff; color:#4f46e5; display:flex; align-items:center; justify-content:center; font-family:serif; font-style:italic; font-weight:900; font-size:1.25rem;">ƒ</div>
+                            <strong style="font-size:1.02rem; color:#1e1b4b; text-transform:uppercase;">${formula.name}</strong>
+                        </div>
+                        <code style="background:#0f172a; color:#34d399; padding:6px 14px; border-radius:999px; font-weight:800; font-size:0.84rem;">${formula.formulaExpression}</code>
+                    </div>
+                    <p style="margin:0 0 12px; color:#475569; font-size:0.92rem;">${formula.explanation}</p>
+                    <div style="background:#eef2ff; border:1px solid #c7d2fe; border-radius:14px; padding:12px 15px; font-size:0.84rem; color:#312e81;">
+                        <strong>🎯 Contexto de Aplicação:</strong> ${formula.applicationContext}
+                    </div>
+                    <div class="et-calc-grid">
+                        <div style="display:flex; flex-direction:column; gap:12px;">
+                            <div style="font-size:0.72rem; font-weight:900; color:#64748b; text-transform:uppercase; letter-spacing:0.12em;">Variáveis de Entrada (teste ao vivo)</div>
+                            ${formula.variables.map(v => `
+                                <div>
+                                    <label style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:800; color:#334155; margin-bottom:4px;">
+                                        <span>${v.name}</span>
+                                        <span data-val-label="${v.id}" style="color:#4f46e5; font-family:monospace;">${v.defaultValue}</span>
+                                    </label>
+                                    <input type="range" min="${v.min}" max="${v.max}" step="${v.step}" value="${v.defaultValue}" data-var="${v.id}" style="width:100%; accent-color:#4f46e5;" />
+                                </div>
+                            `).join('')}
+                            <div style="border-top:1px solid #e2e8f0; padding-top:12px;">
+                                <div style="font-size:0.72rem; font-weight:800; color:#64748b; text-transform:uppercase;">Resultado Atual</div>
+                                <div id="et-calc-result" style="font-size:2rem; font-weight:900; color:#059669;">—</div>
+                            </div>
+                        </div>
+                        <div class="et-calc-chart">
+                            <div style="font-size:0.72rem; font-weight:900; color:#64748b; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:8px;">📈 Projeção Variando: ${varyingVar.name}</div>
+                            <div id="et-calc-svg"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const update = () => {
+                const res = formula.evalFn(values);
+                container.querySelector('#et-calc-result').textContent = `${res.toFixed(res >= 10 ? 1 : 2)} ${formula.unit || ''}`;
+                const pts = [];
+                for (let x = formula.chartConfig.min; x <= formula.chartConfig.max; x += formula.chartConfig.step) {
+                    const testV = { ...values, [formula.chartConfig.varyingVariableId]: x };
+                    pts.push({ x: String(x), y: formula.evalFn(testV) });
+                }
+                container.querySelector('#et-calc-svg').innerHTML = buildAreaChartSvg(pts, formula.unit);
+            };
+
+            container.querySelectorAll('input[data-var]').forEach(inp => {
+                inp.addEventListener('input', () => {
+                    const id = inp.getAttribute('data-var');
+                    values[id] = Number(inp.value);
+                    const lbl = container.querySelector(`[data-val-label="${id}"]`);
+                    if (lbl) lbl.textContent = String(values[id]);
+                    update();
+                });
+            });
+            update();
+        }
+
+        // =========================================================================
+        // RENDERIZAÇÃO DA CAMADA 1: VISÃO MESTRE (ExpertContent)
+        // =========================================================================
+        const pathView = document.getElementById('et-path-view');
+        const immersionView = document.getElementById('et-immersion-view');
+
+        function renderPathView() {
+            const d = KANBAN_EXPERT_PATH;
+            pathView.innerHTML = `
+                <section class="et-hero">
+                    <div class="et-hero-top">
+                        <div class="et-hero-icon">🎯</div>
+                        <div>
+                            <div class="et-kicker">Especialização Técnica Nível Mestre · Estilo Ensina-Tudo v12 + Glossário Vivo</div>
+                            <h1>Estrutura: ${d.subject}</h1>
+                        </div>
+                    </div>
+                    <div class="et-overview-quote">${d.overview}</div>
+                    <div class="et-philosophy">
+                        <div class="et-philosophy-label">🛡️ Mentalidade do Especialista</div>
+                        <p style="margin:0; font-size:0.98rem; line-height:1.65;">${d.philosophy}</p>
+                    </div>
+                    <div style="margin-top:16px; font-size:0.82rem; color:#475569;">
+                        💡 <strong>Superpoder do Agile Coach AI ativo aqui:</strong> clique em qualquer termo sublinhado com <span style="color:#1d4ed8; font-weight:700; border-bottom:2px dotted #3b82f6;">💡</span> ou <strong>selecione qualquer palavra</strong> na página para abrir a explicação <em>Entenda → Fixe → Execute</em>!
+                    </div>
+                </section>
+
+                <div class="et-section-title">
+                    <h2>🏛️ Pilares Fundamentais (9-6-6)</h2>
+                </div>
+                <div class="et-grid-3">
+                    ${d.foundations.map(f => `
+                        <div class="et-pillar-card">
+                            <div style="display:inline-block; background:${f.bg}; color:${f.color}; font-weight:900; font-size:0.86rem; padding:6px 14px; border-radius:12px; text-transform:uppercase; margin-bottom:8px;">${f.category}</div>
+                            ${f.items.map(it => `
+                                <div class="et-pillar-item">
+                                    <strong>${it.name}</strong>
+                                    <span>${it.description}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="et-section-title">
+                    <h2>📚 Módulos de Maestria (8 Abas + Estúdio de Imersão 9 Lentes)</h2>
+                    <span style="background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; padding:5px 12px; border-radius:999px; font-size:0.72rem; font-weight:900; letter-spacing:0.08em; text-transform:uppercase;">⚡ 100% Instantâneo · Sem API Key</span>
+                </div>
+                <div id="et-modules-list"></div>
+
+                <div class="et-grid-2" style="margin-top:34px;">
+                    <div style="background:#0f172a; color:#fff; border-radius:28px; padding:28px;">
+                        <h3 style="margin:0 0 16px; font-size:1.15rem; font-weight:900; text-transform:uppercase;">🔧 Arsenal Tecnológico &amp; Práticas</h3>
+                        <div style="display:flex; flex-wrap:wrap; gap:9px;">
+                            ${d.essentialTools.map(t => `<span style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14); padding:8px 14px; border-radius:12px; font-size:0.8rem; font-weight:700;">${t}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div style="background:#fff; border:1px solid #e2e8f0; border-radius:28px; padding:28px;">
+                        <h3 style="margin:0 0 14px; font-size:1.15rem; font-weight:900; text-transform:uppercase; color:#0f172a;">⚡ Heurísticas Críticas</h3>
+                        ${d.expertTips.map(tip => `
+                            <div style="display:flex; gap:10px; background:#f8fafc; border:1px solid #e2e8f0; padding:11px 14px; border-radius:14px; margin-bottom:9px; font-size:0.84rem; font-weight:600; color:#334155;">
+                                <span style="color:#f59e0b; font-size:1.05rem;">★</span><div>${tip}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            const modsHost = pathView.querySelector('#et-modules-list');
+            d.modules.forEach((mod, idx) => {
+                const card = document.createElement('article');
+                card.className = 'et-mod-card';
+                const tabs = [
+                    { id: 'overview', label: '📋 Visão Geral' },
+                    { id: 'knowledge', label: '📖 Conhecimento Base' },
+                    { id: 'tradeoffs', label: '⚖️ Trade-offs' },
+                    { id: 'failures', label: '💥 Casos de Falha' },
+                    { id: 'readiness', label: '✅ Readiness' },
+                    { id: 'calculator', label: '🧮 Calculadora + Gráfico' },
+                    { id: 'risks', label: '🛡️ Riscos e Erros' },
+                    { id: 'expert', label: '✨ Visão de Mestre' }
+                ];
+
+                card.innerHTML = `
+                    <div class="et-mod-head">
+                        <div style="display:flex; align-items:center; gap:16px;">
+                            <div class="et-mod-num">${idx + 1}</div>
+                            <div>
+                                <div style="font-size:0.68rem; font-weight:900; letter-spacing:0.25em; text-transform:uppercase; color:#818cf8;">Unidade de Especialização</div>
+                                <h3 style="margin:2px 0 0; font-size:1.25rem; font-weight:900; text-transform:uppercase; color:#fff;">${mod.title}</h3>
+                            </div>
+                        </div>
+                        <button type="button" class="et-mod-immersion-btn" data-immersion="${mod.id}">🚀 Iniciar Imersão (9 Lentes) →</button>
+                    </div>
+                    <div class="et-mod-body">
+                        <div class="et-tabs-bar">
+                            ${tabs.map((t, ti) => `<button type="button" class="et-tab-btn ${ti === 0 ? 'active' : ''}" data-tab="${t.id}">${t.label}</button>`).join('')}
+                        </div>
+                        <div class="et-tab-panel"></div>
+                    </div>
+                `;
+
+                const panel = card.querySelector('.et-tab-panel');
+                const renderTab = (tabId) => {
+                    if (tabId === 'overview') {
+                        panel.innerHTML = `
+                            <div style="background:#eef2ff; border:1px solid #c7d2fe; border-radius:20px; padding:20px 24px; margin-bottom:18px;">
+                                <div style="font-size:0.72rem; font-weight:900; color:#3730a3; text-transform:uppercase; letter-spacing:0.12em; margin-bottom:6px;">📖 Resumo Executivo</div>
+                                <p style="margin:0; font-size:1rem; color:#1e1b4b; font-weight:500;">${mod.executiveSummary}</p>
+                            </div>
+                            <div class="et-grid-3">
+                                <div class="et-subbox">
+                                    <h4 style="color:#059669;">🎯 Casos de Uso Core</h4>
+                                    <ul class="et-list">${mod.coreUseCases.map(u => `<li><span style="color:#10b981; font-weight:900;">→</span><span>${u}</span></li>`).join('')}</ul>
+                                </div>
+                                <div class="et-subbox">
+                                    <h4 style="color:#d97706;">🚧 Gargalos de Implementação</h4>
+                                    <ul class="et-list">${mod.implementationBottlenecks.map(b => `<li><span style="color:#f59e0b; font-weight:900;">→</span><span>${b}</span></li>`).join('')}</ul>
+                                </div>
+                                <div class="et-subbox">
+                                    <h4 style="color:#2563eb;">📊 Métricas de Sucesso</h4>
+                                    <ul class="et-list">${mod.successMetrics.map(m => `<li><span style="color:#3b82f6; font-weight:900;">→</span><span>${m}</span></li>`).join('')}</ul>
+                                </div>
+                            </div>
+                        `;
+                    } else if (tabId === 'knowledge') {
+                        panel.innerHTML = `
+                            <div class="et-subbox" style="font-size:1rem; color:#1e293b; line-height:1.75;">
+                                <h4 style="color:#4f46e5;">📖 Conhecimento Base Essencial</h4>
+                                <p style="margin:0;">${mod.didacticExplanation}</p>
+                            </div>
+                        `;
+                    } else if (tabId === 'tradeoffs') {
+                        panel.innerHTML = `
+                            <div class="et-grid-3">
+                                ${mod.tradeOffs.map(t => `
+                                    <div class="et-tradeoff-card">
+                                        <div style="font-weight:900; font-size:0.9rem; color:#0f172a; border-bottom:1px solid #e2e8f0; padding-bottom:8px;">⚖️ ${t.factor}</div>
+                                        <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:12px; padding:11px;">
+                                            <div style="font-size:0.68rem; font-weight:900; color:#059669; text-transform:uppercase; margin-bottom:3px;">🟢 Vantagem</div>
+                                            <div style="font-size:0.84rem; color:#064e3b;">${t.advantage}</div>
+                                        </div>
+                                        <div style="background:#fff1f2; border:1px solid #fecdd3; border-radius:12px; padding:11px;">
+                                            <div style="font-size:0.68rem; font-weight:900; color:#e11d48; text-transform:uppercase; margin-bottom:3px;">🔴 Desvantagem</div>
+                                            <div style="font-size:0.84rem; color:#881337;">${t.disadvantage}</div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `;
+                    } else if (tabId === 'failures') {
+                        panel.innerHTML = mod.failureCases.map(f => `
+                            <div class="et-failure-row">
+                                <div>
+                                    <div style="font-size:0.7rem; font-weight:900; color:#e11d48; text-transform:uppercase; margin-bottom:4px;">💥 Cenário de Falha</div>
+                                    <div style="font-weight:700; font-size:0.9rem; color:#0f172a;">${f.scenario}</div>
+                                </div>
+                                <div>
+                                    <div style="font-size:0.7rem; font-weight:900; color:#d97706; text-transform:uppercase; margin-bottom:4px;">🔍 Causa Raiz</div>
+                                    <div style="font-size:0.88rem; color:#475569;">${f.failureReason}</div>
+                                </div>
+                                <div>
+                                    <div style="font-size:0.7rem; font-weight:900; color:#059669; text-transform:uppercase; margin-bottom:4px;">🛡️ Prevenção</div>
+                                    <div style="font-size:0.88rem; color:#065f46; font-weight:500;">${f.prevention}</div>
+                                </div>
+                            </div>
+                        `).join('');
+                    } else if (tabId === 'readiness') {
+                        panel.innerHTML = `
+                            <div style="margin-bottom:10px; font-size:0.85rem; color:#475569;">Marque cada item que já está pronto no seu time antes de avançar:</div>
+                            ${mod.readinessChecklist.map(r => `
+                                <label class="et-readiness-item">
+                                    <input type="checkbox" />
+                                    <div>
+                                        <div style="font-weight:800; font-size:0.92rem; color:#0f172a;">${r.check}</div>
+                                        <div style="font-size:0.82rem; color:#64748b; margin-top:2px;">Por quê: ${r.rationale}</div>
+                                    </div>
+                                </label>
+                            `).join('')}
+                        `;
+                        panel.querySelectorAll('.et-readiness-item input').forEach(cb => {
+                            cb.addEventListener('change', () => cb.parentElement.classList.toggle('done', cb.checked));
+                        });
+                    } else if (tabId === 'calculator') {
+                        panel.innerHTML = '';
+                        mountFormulaCalculator(panel, mod.metricFormulas[0]);
+                    } else if (tabId === 'risks') {
+                        panel.innerHTML = `
+                            <div style="background:#fff1f2; border:1px solid #fecdd3; border-radius:20px; padding:20px;">
+                                ${mod.antipatterns.map(ap => `
+                                    <div style="display:flex; gap:10px; background:#fff; border:1px solid #ffe4e6; padding:12px 15px; border-radius:12px; margin-bottom:9px; font-size:0.9rem; font-weight:700; color:#9f1239;">
+                                        <span style="color:#e11d48; font-weight:900;">!</span><div>${ap}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `;
+                    } else if (tabId === 'expert') {
+                        panel.innerHTML = `
+                            <div style="background:#0f172a; border-radius:22px; padding:22px;" class="et-grid-2">
+                                ${mod.expertInsights.map(ins => `
+                                    <div style="background:rgba(30,41,59,0.85); border:1px solid #334155; border-radius:16px; padding:18px; display:flex; gap:12px; color:#e2e8f0; font-style:italic; font-size:0.92rem;">
+                                        <span style="color:#818cf8; font-size:1.2rem;">✦</span><div>${ins}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `;
+                    }
+                    if (window.decorateAgileTerms) window.decorateAgileTerms(panel);
+                };
+
+                card.querySelectorAll('.et-tab-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        card.querySelectorAll('.et-tab-btn').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        renderTab(btn.getAttribute('data-tab'));
+                    });
+                });
+                card.querySelector('[data-immersion]').addEventListener('click', () => openImmersion(mod));
+
+                renderTab('overview');
+                modsHost.appendChild(card);
+            });
+
+            if (window.decorateAgileTerms) {
+                window.decorateAgileTerms(pathView.querySelector('.et-hero'));
+                pathView.querySelectorAll('.et-pillar-card').forEach(pc => window.decorateAgileTerms(pc));
+            }
+        }
+
+        // =========================================================================
+        // RENDERIZAÇÃO DA CAMADA 2: ESTÚDIO DE IMERSÃO PROFUNDA (9 LENTES)
+        // =========================================================================
+        function openImmersion(mod) {
+            const m = mod.mastery;
+            pathView.style.display = 'none';
+            immersionView.classList.add('active');
+
+            const lenses = [
+                { id: 'feynman', label: '👶 Técnica de Feynman (4 Níveis)' },
+                { id: 'models', label: '🧠 Modelos Mentais' },
+                { id: 'principles', label: '💡 Primeiros Princípios' },
+                { id: 'context', label: '🎯 O Porquê (2×2)' },
+                { id: 'mechanics', label: '🔧 Mecânica (Under the Hood)' },
+                { id: 'application', label: '▶️ Aplicação Prática (Lab)' },
+                { id: 'pitfalls', label: '⚠️ Armadilhas' },
+                { id: 'expert', label: '⭐ Nuances do 1%' },
+                { id: 'recall', label: '❓ Active Recall' }
+            ];
+
+            immersionView.innerHTML = `
+                <button type="button" class="et-back-btn" id="btn-back-path">← Retornar à Estrutura Central do Kanban</button>
+                <div class="et-dark-hero">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:6px;">
+                        <span style="background:rgba(129,140,248,0.2); color:#c7d2fe; border:1px solid rgba(129,140,248,0.4); padding:4px 11px; border-radius:999px; font-size:0.72rem; font-weight:800; text-transform:uppercase;">Protocolo de Imersão Profunda · 9 Lentes</span>
+                        <span style="font-size:0.78rem; color:#7dd3fc;">💡 Termos com 💡 continuam clicáveis aqui dentro!</span>
+                    </div>
+                    <h2 style="margin:4px 0 6px; font-size:1.75rem; font-weight:900;">${m.moduleTitle}</h2>
+                    <p style="margin:0; color:#94a3b8; font-size:0.95rem;">Deep Dive Didático &amp; Aprendizado Profundo em ${KANBAN_EXPERT_PATH.subject}</p>
+                </div>
+
+                <div class="et-dark-studio">
+                    <div class="et-lens-tabs">
+                        ${lenses.map((l, i) => `<button type="button" class="et-lens-btn ${i === 0 ? 'active' : ''}" data-lens="${l.id}">${l.label}</button>`).join('')}
+                    </div>
+                    <div class="et-lens-stage" id="et-lens-stage"></div>
+                </div>
+            `;
+
+            immersionView.querySelector('#btn-back-path').addEventListener('click', () => {
+                immersionView.classList.remove('active');
+                pathView.style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            const stage = immersionView.querySelector('#et-lens-stage');
+            const renderLens = (lensId) => {
+                if (lensId === 'feynman') {
+                    stage.innerHTML = `
+                        <h3 style="margin:0 0 18px; color:#fff; font-size:1.3rem;">👶 A Essência — Técnica de Feynman em 4 Níveis</h3>
+                        <div class="et-grid-2">
+                            <div class="et-dark-card" style="border-top:4px solid #34d399;">
+                                <h4 style="color:#34d399;">Nível 1 · Para uma Criança (5 anos)</h4>
+                                <p>${m.feynmanExplanation.child}</p>
+                            </div>
+                            <div class="et-dark-card" style="border-top:4px solid #60a5fa;">
+                                <h4 style="color:#60a5fa;">Nível 2 · Para um Adolescente</h4>
+                                <p>${m.feynmanExplanation.teen}</p>
+                            </div>
+                            <div class="et-dark-card" style="border-top:4px solid #818cf8;">
+                                <h4 style="color:#818cf8;">Nível 3 · Para um Universitário</h4>
+                                <p>${m.feynmanExplanation.college}</p>
+                            </div>
+                            <div class="et-dark-card" style="border-top:4px solid #c084fc;">
+                                <h4 style="color:#c084fc;">Nível 4 · Para um Especialista</h4>
+                                <p>${m.feynmanExplanation.expert}</p>
+                            </div>
+                        </div>
+                    `;
+                } else if (lensId === 'models') {
+                    stage.innerHTML = `
+                        <h3 style="margin:0 0 18px; color:#fff; font-size:1.3rem;">🧠 Modelos Mentais &amp; Mapeamento de Analogias</h3>
+                        ${m.mentalModels.map(mm => `
+                            <div class="et-dark-card" style="margin-bottom:16px;">
+                                <h4 style="font-size:1.15rem;">${mm.title}</h4>
+                                <p style="color:#a5b4fc; font-style:italic; margin-bottom:16px;">"${mm.analogy}"</p>
+                                <div style="font-size:0.74rem; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:0.1em;">Mapeamento Direto da Analogia</div>
+                                ${mm.mapping.map(mp => `
+                                    <div class="et-map-row">
+                                        <div><span style="color:#34d399; font-weight:700;">${mp.source}</span> <span style="color:#64748b;">→</span> <span style="color:#60a5fa; font-weight:700;">${mp.target}</span></div>
+                                        <div style="color:#cbd5e1; font-size:0.88rem;">${mp.explanation}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `).join('')}
+                    `;
+                } else if (lensId === 'principles') {
+                    stage.innerHTML = `
+                        <h3 style="margin:0 0 18px; color:#fff; font-size:1.3rem;">💡 Primeiros Princípios (Desconstrução)</h3>
+                        <div class="et-grid-3">
+                            ${m.firstPrinciples.map((fp, i) => `
+                                <div class="et-dark-card" style="display:flex; flex-direction:column; gap:10px;">
+                                    <div style="width:36px; height:36px; border-radius:999px; background:rgba(129,140,248,0.2); color:#818cf8; display:flex; align-items:center; justify-content:center; font-weight:900;">${i + 1}</div>
+                                    <h4>${fp.principle}</h4>
+                                    <p style="flex:1;">${fp.explanation}</p>
+                                    <div style="background:rgba(2,6,23,0.6); border:1px solid #1e293b; border-radius:10px; padding:11px;">
+                                        <div style="font-size:0.7rem; font-weight:800; color:#34d399; text-transform:uppercase; margin-bottom:3px;">Por que importa?</div>
+                                        <div style="font-size:0.83rem; color:#94a3b8;">${fp.whyItMatters}</div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else if (lensId === 'context') {
+                    const pc = m.problemContext;
+                    stage.innerHTML = `
+                        <h3 style="margin:0 0 18px; color:#fff; font-size:1.3rem;">🎯 O Porquê — Contexto &amp; Virada de Chave</h3>
+                        <div class="et-grid-2">
+                            <div class="et-dark-card" style="border-color:rgba(248,113,113,0.4); background:rgba(239,68,68,0.08);">
+                                <h4 style="color:#f87171;">⚠️ O Problema Original</h4><p>${pc.theProblem}</p>
+                            </div>
+                            <div class="et-dark-card" style="border-color:rgba(251,146,60,0.4); background:rgba(249,115,22,0.08);">
+                                <h4 style="color:#fb923c;">🕰️ Como Era Feito Antes (The Old Way)</h4><p>${pc.theOldWay}</p>
+                            </div>
+                            <div class="et-dark-card" style="border-color:rgba(52,211,153,0.4); background:rgba(16,185,129,0.08);">
+                                <h4 style="color:#34d399;">💡 A Solução Kanban</h4><p>${pc.theSolution}</p>
+                            </div>
+                            <div class="et-dark-card" style="border-color:rgba(129,140,248,0.45); background:rgba(99,102,241,0.12);">
+                                <h4 style="color:#a5b4fc;">🚀 Paradigm Shift (A Mudança)</h4><p>${pc.paradigmShift}</p>
+                            </div>
+                        </div>
+                    `;
+                } else if (lensId === 'mechanics') {
+                    stage.innerHTML = `
+                        <h3 style="margin:0 0 18px; color:#fff; font-size:1.3rem;">🔧 Mecânica (Under the Hood) — Passo a Passo</h3>
+                        ${m.mechanics.map((mc, i) => `
+                            <div class="et-dark-card" style="margin-bottom:14px;">
+                                <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+                                    <span style="width:30px; height:30px; border-radius:999px; background:#4f46e5; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-weight:900;">${i + 1}</span>
+                                    <h4 style="margin:0; font-size:1.05rem;">${mc.phase}</h4>
+                                </div>
+                                <p style="margin-bottom:10px;">${mc.description}</p>
+                                <div style="background:rgba(2,6,23,0.6); border:1px solid #1e293b; border-radius:10px; padding:12px; font-size:0.86rem; color:#94a3b8;">
+                                    <strong style="color:#cbd5e1;">Detalhes Técnicos:</strong> ${mc.technicalDetails}
+                                </div>
+                                ${mc.codeOrConfigExample ? `<pre style="background:#020617; color:#7dd3fc; padding:13px 15px; border-radius:10px; border:1px solid #1e293b; font-size:0.83rem; overflow-x:auto; margin:12px 0 0;"><code>${mc.codeOrConfigExample}</code></pre>` : ''}
+                            </div>
+                        `).join('')}
+                    `;
+                } else if (lensId === 'application') {
+                    stage.innerHTML = `
+                        <h3 style="margin:0 0 18px; color:#fff; font-size:1.3rem;">▶️ Aplicação Prática — Laboratório Guiado</h3>
+                        ${m.practicalApplications.map((app, ai) => `
+                            <div class="et-dark-card" style="margin-bottom:16px;">
+                                <h4 style="font-size:1.12rem; color:#e0e7ff; margin-bottom:14px;">#${ai + 1} Cenário: ${app.scenario}</h4>
+                                <div style="font-size:0.72rem; font-weight:800; color:#94a3b8; text-transform:uppercase; margin-bottom:8px;">Inputs Iniciais</div>
+                                <div class="et-grid-3" style="margin-bottom:18px;">
+                                    ${app.inputs.map(inp => `
+                                        <div style="background:rgba(2,6,23,0.65); border:1px solid #1e293b; border-radius:10px; padding:11px 13px;">
+                                            <div style="font-size:0.74rem; color:#94a3b8;">${inp.name}</div>
+                                            <div style="font-family:monospace; font-size:0.94rem; font-weight:800; color:#a5b4fc; margin-top:2px;">${inp.value}</div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <div style="font-size:0.72rem; font-weight:800; color:#94a3b8; text-transform:uppercase; margin-bottom:8px;">Execução Passo a Passo (Etapa · Ação · Resultado)</div>
+                                ${app.stepByStepExecution.map((st, si) => `
+                                    <div class="et-lab-step-row">
+                                        <div style="color:#34d399; font-weight:800; font-size:0.86rem;">${si + 1}. ${st.step}</div>
+                                        <div style="color:#cbd5e1; font-size:0.87rem;">${st.action}</div>
+                                        <div style="background:#020617; color:#7dd3fc; border:1px solid #1e293b; border-radius:8px; padding:7px 10px; font-family:monospace; font-size:0.82rem; font-weight:700;">${st.result}</div>
+                                    </div>
+                                `).join('')}
+                                <div class="et-grid-2" style="margin-top:16px;">
+                                    <div style="background:rgba(16,185,129,0.1); border:1px solid rgba(52,211,153,0.35); border-radius:12px; padding:14px;">
+                                        <div style="font-size:0.72rem; font-weight:900; color:#34d399; text-transform:uppercase; margin-bottom:4px;">✅ Output Final</div>
+                                        <div style="font-family:monospace; font-size:0.9rem; color:#ecfdf5; font-weight:700;">${app.finalOutput}</div>
+                                    </div>
+                                    <div style="background:rgba(59,130,246,0.1); border:1px solid rgba(96,165,250,0.35); border-radius:12px; padding:14px;">
+                                        <div style="font-size:0.72rem; font-weight:900; color:#60a5fa; text-transform:uppercase; margin-bottom:4px;">📈 Impacto no Negócio</div>
+                                        <div style="font-size:0.88rem; color:#e0f2fe;">${app.businessImpact}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    `;
+                } else if (lensId === 'pitfalls') {
+                    stage.innerHTML = `
+                        <h3 style="margin:0 0 18px; color:#fff; font-size:1.3rem;">⚠️ Armadilhas &amp; Concepções Erradas</h3>
+                        <div class="et-grid-2">
+                            ${m.pitfalls.map(pf => `
+                                <div class="et-dark-card" style="border-left:4px solid #ef4444;">
+                                    <div style="font-size:0.7rem; font-weight:900; color:#f87171; text-transform:uppercase; margin-bottom:4px;">❌ Mito / Erro Comum</div>
+                                    <div style="color:#fff; font-weight:700; margin-bottom:12px;">"${pf.misconception}"</div>
+                                    <div style="font-size:0.7rem; font-weight:900; color:#34d399; text-transform:uppercase; margin-bottom:4px;">✅ A Realidade</div>
+                                    <p style="margin-bottom:12px;">${pf.reality}</p>
+                                    <div style="background:rgba(2,6,23,0.6); border:1px solid #1e293b; border-radius:10px; padding:12px;">
+                                        <div style="font-size:0.7rem; font-weight:900; color:#60a5fa; text-transform:uppercase; margin-bottom:4px;">🛡️ Como Evitar</div>
+                                        <div style="font-size:0.85rem; color:#cbd5e1;">${pf.howToAvoid}</div>
+                                        ${pf.example ? `<pre style="background:#020617; color:#a5b4fc; padding:9px 11px; border-radius:8px; font-size:0.78rem; margin:10px 0 0; white-space:pre-wrap;">${pf.example}</pre>` : ''}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else if (lensId === 'expert') {
+                    stage.innerHTML = `
+                        <h3 style="margin:0 0 18px; color:#fff; font-size:1.3rem;">⭐ Nuances de Especialista (O 1%)</h3>
+                        ${m.expertNuances.map(nu => `
+                            <div class="et-dark-card" style="margin-bottom:14px; border-left:4px solid #facc15;">
+                                <h4 style="color:#facc15;">${nu.nuance}</h4>
+                                <div style="font-size:0.72rem; font-weight:800; color:#94a3b8; text-transform:uppercase; margin-bottom:4px;">Cenário (Edge Case)</div>
+                                <p style="margin-bottom:12px;">${nu.scenario}</p>
+                                <div style="background:rgba(2,6,23,0.65); border:1px solid #1e293b; border-radius:10px; padding:13px;">
+                                    <div style="font-size:0.72rem; font-weight:900; color:#34d399; text-transform:uppercase; margin-bottom:4px;">⭐ Abordagem Sênior</div>
+                                    <div style="color:#f1f5f9; font-size:0.9rem;">${nu.expertApproach}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    `;
+                } else if (lensId === 'recall') {
+                    stage.innerHTML = `
+                        <h3 style="margin:0 0 8px; color:#fff; font-size:1.3rem;">❓ Active Recall — Auto-Teste de Fixação</h3>
+                        <p style="margin:0 0 18px; color:#94a3b8; font-size:0.9rem;">Tente responder mentalmente antes de abrir cada cartão para consolidar na memória de longo prazo.</p>
+                        ${m.activeRecall.map((rc, ri) => `
+                            <div class="et-recall-item" data-ridx="${ri}">
+                                <button type="button" class="et-recall-q">
+                                    <span>Q${ri + 1}: ${rc.question}</span>
+                                    <span style="color:#818cf8; font-size:0.82rem;">▾ Ver resposta</span>
+                                </button>
+                                <div class="et-recall-a">
+                                    <div style="margin:12px 0 10px; font-size:0.84rem; color:#fde047; font-style:italic;">💡 Dica: ${rc.hint}</div>
+                                    <div style="background:rgba(79,70,229,0.16); border:1px solid rgba(129,140,248,0.35); border-radius:10px; padding:13px; color:#f8fafc; font-size:0.92rem;">${rc.answer.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    `;
+                    stage.querySelectorAll('.et-recall-q').forEach(btn => {
+                        btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+                    });
+                }
+
+                if (window.decorateAgileTerms) window.decorateAgileTerms(stage);
+            };
+
+            immersionView.querySelectorAll('.et-lens-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    immersionView.querySelectorAll('.et-lens-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderLens(btn.getAttribute('data-lens'));
+                });
+            });
+
+            renderLens('feynman');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Botões da Topbar
+        document.getElementById('btn-top-search').addEventListener('click', () => window.openAgileTermSearch && window.openAgileTermSearch(''));
+        document.getElementById('btn-top-glossary').addEventListener('click', () => window.openAgileTermSearch && window.openAgileTermSearch(''));
+        document.getElementById('btn-top-labs').addEventListener('click', () => window.openAgileLab && window.openAgileLab('little-law'));
+
+        renderPathView();
+    })();
+    </script>
+</body>
+</html>

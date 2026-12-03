@@ -76,6 +76,9 @@ window.onerror = function(msg, url, line, col, error) {
                     <a href="#agents" class="nav-item active" data-target="agents-view">
                         <span class="icon">🤖</span> AI Agents
                     </a>
+                    <a href="#mapa-mestre" class="nav-item" data-target="mapa-mestre-view" style="color: #38bdf8; font-weight: bold;">
+                        <span class="icon">📋</span> Mapa Mestre &amp; Pautas
+                    </a>
                 </div>
 
                 <div class="nav-group">
@@ -276,8 +279,17 @@ window.onerror = function(msg, url, line, col, error) {
 
         <!-- Main Content -->
         <main class="main-content">
-            <header class="top-header">
-                <h2 id="current-section-title">AI Agents</h2>
+            <header class="top-header" style="gap:12px; flex-wrap:wrap;">
+                <h2 id="current-section-title" style="margin-right:auto;">AI Agents</h2>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <button type="button" id="global-omnibox-btn" title="Buscar em todo o portal (Ctrl+K)" style="display:inline-flex; align-items:center; justify-content:space-between; gap:12px; background:rgba(255,255,255,0.1); color:#e2e8f0; border:1px solid rgba(148,163,184,0.35); border-radius:9px; padding:7px 12px; font-size:0.82rem; cursor:pointer; min-width:235px;">
+                        <span>🔍 Buscar termo ou tópico...</span>
+                        <span style="background:rgba(255,255,255,0.15); color:#f8fafc; font-family:monospace; font-size:0.72rem; font-weight:800; padding:2px 6px; border-radius:4px;">Ctrl+K</span>
+                    </button>
+                    <button type="button" id="global-glossary-btn" style="background:#2563eb; color:#fff; border:none; border-radius:8px; padding:7px 11px; font-size:0.79rem; font-weight:700; cursor:pointer;">📖 Glossário</button>
+                    <button type="button" id="global-labs-btn" style="background:#0d9488; color:#fff; border:none; border-radius:8px; padding:7px 11px; font-size:0.79rem; font-weight:700; cursor:pointer;">🎛️ 7 Labs</button>
+                    <button type="button" id="global-map-btn" style="background:#7c3aed; color:#fff; border:none; border-radius:8px; padding:7px 11px; font-size:0.79rem; font-weight:700; cursor:pointer;">📋 Mapa Mestre</button>
+                </div>
                 <div class="user-profile">
                     <div class="avatar">AC</div>
                 </div>
@@ -356,6 +368,7 @@ window.onerror = function(msg, url, line, col, error) {
                 <div id="elite-view" class="view kb-view"></div>
                 <div id="oraculo-practitioner-view" class="view kb-view"></div>
                 <div id="oraculo-specialist-view" class="view kb-view"></div>
+                <div id="mapa-mestre-view" class="view kb-view"></div>
 
             </div>
         </main>
@@ -387,7 +400,12 @@ window.onerror = function(msg, url, line, col, error) {
     <script src="memorex_catalog.js?v=20261202v2"></script>
     <script src="memorex_studio.js?v=20261201v4"></script>
     <script src="memorex_subtopics.js?v=20261202v2"></script>
-    <script src="shared_tool_view.js?v=20261201v5"></script>
+    <script src="agile_glossary_data.js?v=20261203v5"></script>
+    <script src="agile_caminho2_enrichment.js?v=20261203v5"></script>
+    <script src="agile_interactive_labs.js?v=20261203v5"></script>
+    <script src="agile_glossary_engine.js?v=20261203v5"></script>
+    <script src="shared_tool_view.js?v=20261203v5"></script>
+    <script src="portal_master_index.js?v=20261203v5"></script>
     <script src="kb_modern_views.js?v=20261201v5"></script>
     <script src="fluxo_ia.js?v=20261030"></script>
     <script src="kiro_doc.js?v=20261201v5"></script>

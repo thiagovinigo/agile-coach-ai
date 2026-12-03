@@ -53,7 +53,8 @@ function renderToolMarkdownTable(rows) {
 
 function parseToolMarkdown(text, docPath, themeColor) {
     text = (text || '').replace(/\r\n/g, '\n');
-    if (docPath && /\.(sh|yaml|yml|ts|js|py|sql|json|txt|csv|env)$/i.test(docPath)) {
+    const looksLikeMarkdown = /^\s*#{1,6}\s/m.test(text);
+    if (!looksLikeMarkdown && docPath && /\.(sh|yaml|yml|ts|js|py|sql|json|txt|csv|env)$/i.test(docPath)) {
         const ext = docPath.split('.').pop().toLowerCase();
         const escapedCode = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         return `
@@ -228,6 +229,9 @@ window.createStandardToolView = function(config) {
         ${tabsHtml ? `<div class="tool-tabs-nav" id="${config.containerId}-tabs">${tabsHtml}</div>` : ''}
     `;
     container.appendChild(hero);
+    if (window.mountAgileHeroBar) {
+        try { window.mountAgileHeroBar(hero, config); } catch (e) { console.error(e); }
+    }
 
     // Layout
     const layout = document.createElement('div');
@@ -547,6 +551,9 @@ window.createStandardToolView = function(config) {
         if (typeof skill.onRender === 'function') {
             try { skill.onRender(contentArea, skill, category); } catch (e) { console.error(e); }
         }
+        if (window.mountAgileDynamicExperience) {
+            try { window.mountAgileDynamicExperience(contentArea, { config, skill, category }); } catch (e) { console.error(e); }
+        }
         if (container.classList.contains('active') && window.scrollPortalToTop) {
             window.scrollPortalToTop(true);
         }
@@ -634,6 +641,43 @@ window.createStandardToolView = function(config) {
     } else if (firstSelectableBtn) {
         firstSelectableBtn.btn.click();
     }
+
+    window.PORTAL_VIEW_CONTROLLERS = window.PORTAL_VIEW_CONTROLLERS || {};
+    window.PORTAL_VIEW_CONTROLLERS[config.containerId] = { openItemById, config };
+
+    // Registro automático no Mapa Mestre (PORTAL_TOPICS_REGISTRY) para Busca Global Ctrl+K & Montador de Apresentações
+    window.PORTAL_TOPICS_REGISTRY = window.PORTAL_TOPICS_REGISTRY || [];
+    const navEl = document.querySelector(`.nav-item[data-target="${config.containerId}"]`);
+    const groupEl = navEl && navEl.closest('.nav-group');
+    const groupTitleEl = groupEl && groupEl.querySelector('.nav-group-title');
+    const pillar = groupTitleEl ? groupTitleEl.textContent.trim() : 'Portal';
+    const isAgility = Array.isArray(window.AGILE_DYNAMIC_ENABLED_VIEWS) && window.AGILE_DYNAMIC_ENABLED_VIEWS.includes(config.containerId);
+    const sectionTitle = config.itemType || (navEl ? navEl.textContent.trim() : config.title);
+
+    // Remove registros antigos da mesma view (caso reinicialize)
+    window.PORTAL_TOPICS_REGISTRY = window.PORTAL_TOPICS_REGISTRY.filter(r => r.sectionId !== config.containerId);
+    Object.keys(normalizedData).forEach(cat => {
+        (normalizedData[cat] || []).forEach((item, idx) => {
+            const itemId = item.id || `${config.containerId}-${idx}`;
+            window.PORTAL_TOPICS_REGISTRY.push({
+                uid: `${config.containerId}::${itemId}`,
+                sectionId: config.containerId,
+                sectionTitle,
+                sectionIcon: config.icon || '📘',
+                pillar,
+                isAgility,
+                category: cat,
+                itemId,
+                title: item.title || itemId,
+                description: item.description || '',
+                triggers: item.triggers || [],
+                hasVideo: !!item.videoUrl,
+                hasInfographic: !!(config.enablePerItemInfographic && !item.videoUrl),
+                hasMiroCanvas: !!(config.containerId === 'oraculo-practitioner-view' || config.containerId === 'oraculo-specialist-view')
+            });
+        });
+    });
+    window.dispatchEvent(new CustomEvent('portal:registry-updated', { detail: { sectionId: config.containerId } }));
 
     return { openItemById };
 };
