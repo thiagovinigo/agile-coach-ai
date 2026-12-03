@@ -359,7 +359,7 @@
                 ${highlights.length ? `
                 <div class="mx-section" data-mx-sec="highlights">
                     <div class="mx-section-head">
-                        <h3 class="mx-section-title"><span>⚡</span> Highlights — Os ${highlights.length} Pontos de Ouro</h3>
+                        <h3 class="mx-section-title"><span>⚡</span> Highlights — Resumo Executivo do Módulo</h3>
                         <span class="mx-section-hint">Leitura escaneável em 30 segundos</span>
                     </div>
                     <div class="mx-highlights-grid">
