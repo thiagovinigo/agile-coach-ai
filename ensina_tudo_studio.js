@@ -44,8 +44,10 @@
             .ets-sec-head h3 {
                 margin: 0; font-size: 1.35rem; font-weight: 900; text-transform: uppercase; color: #1e293b;
             }
-            .ets-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 16px; }
-            .ets-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+            .ets-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+            .ets-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+            @media (max-width: 900px) { .ets-grid-3 { grid-template-columns: 1fr; } }
+            @media (max-width: 760px) { .ets-grid-2 { grid-template-columns: 1fr; } }
 
             .ets-pillar-card {
                 background: #fff; border-radius: 22px; padding: 20px; border: 1px solid #e2e8f0;
@@ -106,61 +108,119 @@
             .ets-readiness-row.done { background: #ecfdf5; border-color: #34d399; }
             .ets-readiness-row input { margin-top: 4px; accent-color: #10b981; cursor: pointer; }
 
-            /* Camada 2: Estúdio de Imersão 9 Lentes (Dark Mode) */
+            /* Camada 2: Estúdio de Imersão 9 Lentes (Visual Fiel ao Ensina-Tudo v12 Dark Studio) */
             .ets-back-btn {
-                background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd;
-                padding: 9px 15px; border-radius: 11px; font-size: 0.77rem; font-weight: 900;
-                text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; margin-bottom: 16px;
+                background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe;
+                padding: 10px 16px; border-radius: 12px; font-size: 0.76rem; font-weight: 900;
+                text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; margin-bottom: 18px;
                 display: inline-flex; align-items: center; gap: 7px; font-family: inherit;
+                transition: all 0.16s ease;
             }
-            .ets-back-btn:hover { background: #bfdbfe; }
+            .ets-back-btn:hover { background: #e0e7ff; transform: translateX(-2px); }
             .ets-dark-hero {
-                background: linear-gradient(135deg, #0b1e49 0%, #0f172a 60%, #1e3a8a 100%);
-                border: 1px solid #1e293b; border-radius: 20px; padding: 24px 28px; color: #fff;
-                margin-bottom: 18px; box-shadow: 0 16px 40px rgba(2, 6, 23, 0.22);
+                background: #0f172a;
+                border: 1px solid #1e293b; border-radius: 20px; padding: 30px 32px; color: #fff;
+                margin-bottom: 22px; box-shadow: 0 22px 50px rgba(2, 6, 23, 0.35);
+                position: relative; overflow: hidden;
             }
-            .ets-dark-hero h2 { color: #ffffff !important; border: none !important; padding: 0 !important; }
-            .ets-dark-studio h3 { color: #ffffff !important; }
+            .ets-dark-hero::before {
+                content: ''; position: absolute; top: -70px; right: -70px; width: 260px; height: 260px;
+                background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, rgba(15, 23, 42, 0) 70%);
+                pointer-events: none;
+            }
+            .ets-dark-hero h2 { color: #ffffff !important; border: none !important; padding: 0 !important; font-size: 1.75rem; letter-spacing: -0.02em; }
             .ets-dark-studio {
                 background: #0f172a; border: 1px solid #1e293b; border-radius: 20px;
-                overflow: hidden; color: #e2e8f0; box-shadow: 0 18px 44px rgba(2, 6, 23, 0.25);
+                overflow: hidden; color: #e2e8f0; box-shadow: 0 22px 54px rgba(2, 6, 23, 0.38);
             }
+            .ets-dark-studio h3 { color: #ffffff !important; font-size: 1.4rem; font-weight: 800; letter-spacing: -0.01em; }
+            /* Barra das 9 lentes sem scrollbar feia — todas visíveis em pílulas elegantes */
             .ets-lens-tabs {
-                display: flex; overflow-x: auto; border-bottom: 1px solid #1e293b; background: #020617;
+                display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 18px;
+                border-bottom: 1px solid #1e293b; background: rgba(2, 6, 23, 0.65);
             }
             .ets-lens-btn {
-                border: none; background: transparent; color: #94a3b8;
-                padding: 14px 16px; font-size: 0.8rem; font-weight: 700; white-space: nowrap;
-                cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.14s ease; font-family: inherit;
+                border: 1px solid rgba(51, 65, 85, 0.7); background: rgba(15, 23, 42, 0.85); color: #94a3b8;
+                padding: 9px 14px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; white-space: nowrap;
+                cursor: pointer; transition: all 0.16s ease; font-family: inherit;
+                display: inline-flex; align-items: center; gap: 6px;
             }
-            .ets-lens-btn:hover { color: #f8fafc; background: rgba(30, 41, 59, 0.5); }
-            .ets-lens-btn.active { color: #60a5fa; border-bottom-color: #60a5fa; background: rgba(37, 99, 235, 0.14); }
-            .ets-lens-stage { padding: 24px 26px 30px; }
+            .ets-lens-btn:hover { color: #f8fafc; border-color: #475569; background: rgba(30, 41, 59, 0.9); }
+            .ets-lens-btn.active {
+                color: #c7d2fe; border-color: #6366f1;
+                background: linear-gradient(135deg, rgba(79, 70, 229, 0.32), rgba(59, 130, 246, 0.22));
+                box-shadow: 0 4px 14px rgba(79, 70, 229, 0.28);
+            }
+            .ets-lens-stage { padding: 30px 32px 36px; }
             .ets-dark-card {
-                background: rgba(30, 41, 59, 0.68); border: 1px solid #334155; border-radius: 15px; padding: 18px;
+                background: rgba(30, 41, 59, 0.55); border: 1px solid #334155; border-radius: 16px;
+                padding: 22px 24px; position: relative; overflow: hidden;
+                transition: border-color 0.18s ease, transform 0.18s ease;
             }
-            .ets-dark-card h4 { margin: 0 0 9px; font-size: 0.98rem; font-weight: 800; color: #f8fafc; }
-            .ets-dark-card p { margin: 0; color: #cbd5e1; font-size: 0.9rem; line-height: 1.62; }
+            .ets-dark-card:hover { border-color: #475569; }
+            .ets-dark-card h4 { margin: 0 0 11px; font-size: 1.02rem; font-weight: 800; color: #f8fafc; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+            .ets-dark-card p { margin: 0; color: #cbd5e1; font-size: 0.94rem; line-height: 1.68; }
+            .ets-lvl-pill {
+                display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 3px 9px;
+                border-radius: 7px; letter-spacing: 0.03em;
+            }
+            .ets-mech-card {
+                background: rgba(30, 41, 59, 0.5); border: 1px solid #334155; border-radius: 16px;
+                overflow: hidden; margin-bottom: 18px;
+            }
+            .ets-mech-head {
+                background: #1e293b; padding: 15px 22px; border-bottom: 1px solid #334155;
+                display: flex; align-items: center; gap: 14px;
+            }
+            .ets-mech-num {
+                width: 34px; height: 34px; border-radius: 999px;
+                background: rgba(99, 102, 241, 0.22); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.35);
+                display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.95rem; flex-shrink: 0;
+            }
+            .ets-mech-body { padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
             .ets-map-row {
-                display: grid; grid-template-columns: 1fr 2fr; gap: 12px; align-items: start;
-                background: rgba(2, 6, 23, 0.55); border: 1px solid #1e293b; border-radius: 11px; padding: 12px 14px; margin-top: 9px;
+                display: grid; grid-template-columns: 1.15fr 2fr; gap: 14px; align-items: center;
+                background: rgba(2, 6, 23, 0.58); border: 1px solid #1e293b; border-radius: 12px; padding: 14px 16px; margin-top: 10px;
             }
             .ets-lab-row {
-                display: grid; grid-template-columns: 1.1fr 2fr 1.2fr; gap: 12px; align-items: center;
-                background: rgba(2, 6, 23, 0.55); border: 1px solid #1e293b; border-radius: 11px; padding: 12px 14px; margin-bottom: 8px;
+                display: grid; grid-template-columns: 1.2fr 2fr 1.2fr; gap: 14px; align-items: center;
+                background: rgba(2, 6, 23, 0.58); border: 1px solid #1e293b; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px;
             }
-            @media (max-width: 720px) { .ets-map-row, .ets-lab-row { grid-template-columns: 1fr; } }
+            @media (max-width: 760px) { .ets-map-row, .ets-lab-row { grid-template-columns: 1fr; } }
             .ets-recall-item {
-                background: rgba(30, 41, 59, 0.72); border: 1px solid #334155; border-radius: 13px; overflow: hidden; margin-bottom: 11px;
+                background: rgba(30, 41, 59, 0.65); border: 1px solid #334155; border-radius: 14px; overflow: hidden; margin-bottom: 12px;
             }
             .ets-recall-q {
-                width: 100%; background: transparent; border: none; color: #f8fafc; padding: 15px 18px;
-                text-align: left; font-size: 0.94rem; font-weight: 700; cursor: pointer;
-                display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: inherit;
+                width: 100%; background: transparent; border: none; color: #f8fafc; padding: 17px 20px;
+                text-align: left; font-size: 0.96rem; font-weight: 700; cursor: pointer;
+                display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: inherit;
+                transition: background 0.16s ease;
             }
-            .ets-recall-q:hover { background: rgba(51, 65, 85, 0.5); }
-            .ets-recall-a { padding: 0 18px 16px; border-top: 1px solid #334155; display: none; }
+            .ets-recall-q:hover { background: rgba(51, 65, 85, 0.55); }
+            .ets-recall-chev { color: #94a3b8; transition: transform 0.2s ease; display: inline-flex; flex-shrink: 0; }
+            .ets-recall-item.open .ets-recall-chev { transform: rotate(180deg); color: #818cf8; }
+            .ets-recall-a { padding: 14px 20px 20px; border-top: 1px solid rgba(51, 65, 85, 0.7); display: none; }
             .ets-recall-item.open .ets-recall-a { display: block; }
+            .ets-lens-title {
+                margin: 0 0 22px; color: #ffffff !important; font-size: 1.42rem; font-weight: 700;
+                display: flex; align-items: center; gap: 11px; letter-spacing: -0.01em;
+                border: none !important; padding: 0 !important;
+            }
+            .ets-flow-strip {
+                display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+                background: rgba(2, 6, 23, 0.52); border: 1px solid #1e293b; border-radius: 12px;
+                padding: 10px 14px; margin-bottom: 20px; font-size: 0.76rem; font-weight: 700; color: #94a3b8;
+            }
+            .ets-flow-chip {
+                display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+                border-radius: 999px; font-size: 0.73rem; font-weight: 800;
+            }
+            .ets-step-badge {
+                width: 24px; height: 24px; border-radius: 999px;
+                background: rgba(52, 211, 153, 0.14); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.28);
+                display: inline-flex; align-items: center; justify-content: center;
+                font-size: 0.72rem; font-weight: 900; flex-shrink: 0;
+            }
             .ets-dark-studio .ag-term {
                 background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border-bottom-color: #38bdf8;
             }
@@ -452,31 +512,50 @@
             pathLayer.style.display = 'none';
             immLayer.style.display = 'block';
 
+            const stripNum = (s) => String(s || '').replace(/^\s*\d+[\.\)\-]\s*/, '');
+            const svgIcon = (name, size, color) => {
+                const sz = size || 16;
+                const col = color || 'currentColor';
+                const paths = {
+                    book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+                    brain: '<path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.54"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.54"/>',
+                    bulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+                    target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+                    wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+                    play: '<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>',
+                    alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+                    star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+                    help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+                    chevron: '<path d="m6 9 6 6 6-6"/>'
+                };
+                return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">${paths[name] || ''}</svg>`;
+            };
+
             const lenses = [
-                { id: 'feynman', label: '👶 Técnica de Feynman (4 Níveis)' },
-                { id: 'models', label: '🧠 Modelos Mentais' },
-                { id: 'principles', label: '💡 Primeiros Princípios' },
-                { id: 'context', label: '🎯 O Porquê (2×2)' },
-                { id: 'mechanics', label: '🔧 Mecânica (Under the Hood)' },
-                { id: 'application', label: '▶️ Aplicação Prática (Lab)' },
-                { id: 'pitfalls', label: '⚠️ Armadilhas' },
-                { id: 'expert', label: '⭐ Nuances do 1%' },
-                { id: 'recall', label: '❓ Active Recall' }
+                { id: 'feynman', icon: 'book', label: 'Técnica de Feynman' },
+                { id: 'models', icon: 'brain', label: 'Modelos Mentais' },
+                { id: 'principles', icon: 'bulb', label: 'Primeiros Princípios' },
+                { id: 'context', icon: 'target', label: 'O Porquê' },
+                { id: 'mechanics', icon: 'wrench', label: 'Mecânica (Under the Hood)' },
+                { id: 'application', icon: 'play', label: 'Aplicação Prática' },
+                { id: 'pitfalls', icon: 'alert', label: 'Armadilhas' },
+                { id: 'expert', icon: 'star', label: 'Nuances de Especialista' },
+                { id: 'recall', icon: 'help', label: 'Active Recall' }
             ];
 
             immLayer.innerHTML = `
                 <button type="button" class="ets-back-btn" id="ets-back-btn">← Retornar à Visão dos Módulos</button>
                 <div class="ets-dark-hero">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
-                        <span style="background:rgba(96,165,250,0.2); color:#bfdbfe; border:1px solid rgba(147,197,253,0.4); padding:3px 10px; border-radius:999px; font-size:0.7rem; font-weight:800; text-transform:uppercase;">Protocolo de Imersão Profunda · 9 Lentes</span>
-                        <span style="font-size:0.78rem; color:#7dd3fc;">💡 Termos com 💡 continuam clicáveis aqui dentro!</span>
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; position:relative; z-index:2;">
+                        <span style="background:rgba(99,102,241,0.18); color:#c7d2fe; border:1px solid rgba(129,140,248,0.35); padding:4px 12px; border-radius:999px; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em;">Protocolo de Imersão Profunda · 9 Lentes</span>
+                        <span style="font-size:0.78rem; color:#7dd3fc; background:rgba(15,23,42,0.7); border:1px solid #1e293b; padding:4px 11px; border-radius:999px;">💡 Termos destacados são clicáveis aqui dentro</span>
                     </div>
-                    <h2 style="margin:4px 0 5px; font-size:1.55rem; font-weight:900;">${esc(m.moduleTitle)}</h2>
-                    <p style="margin:0; color:#94a3b8; font-size:0.92rem;">Deep Dive Didático &amp; Aprendizado Profundo em ${esc(data.subject)}</p>
+                    <h2 style="margin:2px 0 8px; font-size:1.75rem; font-weight:800; position:relative; z-index:2;">${esc(m.moduleTitle)}</h2>
+                    <p style="margin:0; color:#94a3b8; font-size:1rem; position:relative; z-index:2;">Deep Dive Didático &amp; Aprendizado Profundo em ${esc(data.subject)}</p>
                 </div>
                 <div class="ets-dark-studio">
                     <div class="ets-lens-tabs">
-                        ${lenses.map((l, i) => `<button type="button" class="ets-lens-btn ${i === 0 ? 'active' : ''}" data-lens="${l.id}">${l.label}</button>`).join('')}
+                        ${lenses.map((l, i) => `<button type="button" class="ets-lens-btn ${i === 0 ? 'active' : ''}" data-lens="${l.id}">${svgIcon(l.icon, 15)}<span>${l.label}</span></button>`).join('')}
                     </div>
                     <div class="ets-lens-stage" id="ets-lens-stage"></div>
                 </div>
@@ -491,102 +570,190 @@
             const renderLens = (lensId) => {
                 if (lensId === 'feynman') {
                     stage.innerHTML = `
-                        <h3 style="margin:0 0 16px; color:#fff; font-size:1.2rem;">👶 A Essência — Técnica de Feynman em 4 Níveis</h3>
+                        <h3 class="ets-lens-title">${svgIcon('book', 24, '#818cf8')}<span>A Essência (Técnica de Feynman)</span></h3>
+                        <div class="ets-flow-strip">
+                            <span style="color:#64748b; text-transform:uppercase; font-size:0.68rem; letter-spacing:0.08em;">Progressão de Profundidade:</span>
+                            <span class="ets-flow-chip" style="background:rgba(52,211,153,0.12); color:#34d399;">N1 · Intuição</span>
+                            <span>→</span>
+                            <span class="ets-flow-chip" style="background:rgba(96,165,250,0.12); color:#60a5fa;">N2 · Cotidiano</span>
+                            <span>→</span>
+                            <span class="ets-flow-chip" style="background:rgba(129,140,248,0.12); color:#818cf8;">N3 · Fundamento</span>
+                            <span>→</span>
+                            <span class="ets-flow-chip" style="background:rgba(192,132,252,0.12); color:#c084fc;">N4 · Maestria</span>
+                        </div>
                         <div class="ets-grid-2">
-                            <div class="ets-dark-card" style="border-top:4px solid #34d399;"><h4 style="color:#34d399;">Nível 1 · Para uma Criança (5 anos)</h4><p>${esc(m.feynmanExplanation.child)}</p></div>
-                            <div class="ets-dark-card" style="border-top:4px solid #60a5fa;"><h4 style="color:#60a5fa;">Nível 2 · Para um Adolescente</h4><p>${esc(m.feynmanExplanation.teen)}</p></div>
-                            <div class="ets-dark-card" style="border-top:4px solid #818cf8;"><h4 style="color:#818cf8;">Nível 3 · Para um Universitário</h4><p>${esc(m.feynmanExplanation.college)}</p></div>
-                            <div class="ets-dark-card" style="border-top:4px solid #c084fc;"><h4 style="color:#c084fc;">Nível 4 · Para um Especialista</h4><p>${esc(m.feynmanExplanation.expert)}</p></div>
+                            <div class="ets-dark-card" style="border-top:3px solid rgba(52,211,153,0.65);">
+                                <h4 style="color:#34d399;"><span class="ets-lvl-pill" style="background:rgba(52,211,153,0.12); color:#34d399; border:1px solid rgba(52,211,153,0.25);">Nível 1</span> Para uma Criança (5 anos)</h4>
+                                <p>${esc(m.feynmanExplanation.child)}</p>
+                            </div>
+                            <div class="ets-dark-card" style="border-top:3px solid rgba(96,165,250,0.65);">
+                                <h4 style="color:#60a5fa;"><span class="ets-lvl-pill" style="background:rgba(96,165,250,0.12); color:#60a5fa; border:1px solid rgba(96,165,250,0.25);">Nível 2</span> Para um Adolescente</h4>
+                                <p>${esc(m.feynmanExplanation.teen)}</p>
+                            </div>
+                            <div class="ets-dark-card" style="border-top:3px solid rgba(129,140,248,0.65);">
+                                <h4 style="color:#818cf8;"><span class="ets-lvl-pill" style="background:rgba(129,140,248,0.12); color:#818cf8; border:1px solid rgba(129,140,248,0.25);">Nível 3</span> Para um Universitário</h4>
+                                <p>${esc(m.feynmanExplanation.college)}</p>
+                            </div>
+                            <div class="ets-dark-card" style="border-top:3px solid rgba(192,132,252,0.65);">
+                                <h4 style="color:#c084fc;"><span class="ets-lvl-pill" style="background:rgba(192,132,252,0.12); color:#c084fc; border:1px solid rgba(192,132,252,0.25);">Nível 4</span> Para um Especialista</h4>
+                                <p>${esc(m.feynmanExplanation.expert)}</p>
+                            </div>
                         </div>
                     `;
                 } else if (lensId === 'models') {
-                    stage.innerHTML = `<h3 style="margin:0 0 16px; color:#fff; font-size:1.2rem;">🧠 Modelos Mentais &amp; Mapeamento de Analogias</h3>` +
+                    stage.innerHTML = `<h3 class="ets-lens-title">${svgIcon('brain', 24, '#818cf8')}<span>Modelos Mentais &amp; Analogias</span></h3>` +
                         m.mentalModels.map(mm => `
-                            <div class="ets-dark-card" style="margin-bottom:14px;">
-                                <h4 style="font-size:1.08rem;">${esc(mm.title)}</h4>
-                                <p style="color:#a5b4fc; font-style:italic; margin-bottom:14px;">"${esc(mm.analogy)}"</p>
-                                <div style="font-size:0.72rem; font-weight:800; color:#94a3b8; text-transform:uppercase;">Mapeamento Direto</div>
-                                ${mm.mapping.map(mp => `<div class="ets-map-row"><div><span style="color:#34d399; font-weight:700;">${esc(mp.source)}</span> <span style="color:#64748b;">→</span> <span style="color:#60a5fa; font-weight:700;">${esc(mp.target)}</span></div><div style="color:#cbd5e1; font-size:0.86rem;">${esc(mp.explanation)}</div></div>`).join('')}
+                            <div class="ets-dark-card" style="margin-bottom:18px;">
+                                <h4 style="font-size:1.15rem; margin-bottom:8px;">${esc(mm.title)}</h4>
+                                <p style="color:#a5b4fc; font-style:italic; margin-bottom:18px; border-left:3px solid #6366f1; padding-left:14px;">"${esc(mm.analogy)}"</p>
+                                <div style="font-size:0.74rem; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">Mapeamento da Analogia</div>
+                                ${mm.mapping.map(mp => `<div class="ets-map-row"><div><span style="color:#34d399; font-weight:700;">${esc(mp.source)}</span> <span style="color:#64748b; margin:0 6px;">→</span> <span style="color:#60a5fa; font-weight:700;">${esc(mp.target)}</span></div><div style="color:#cbd5e1; font-size:0.88rem; line-height:1.55;">${esc(mp.explanation)}</div></div>`).join('')}
                             </div>
                         `).join('');
                 } else if (lensId === 'principles') {
-                    stage.innerHTML = `<h3 style="margin:0 0 16px; color:#fff; font-size:1.2rem;">💡 Primeiros Princípios (Desconstrução)</h3><div class="ets-grid-3">` +
+                    stage.innerHTML = `<h3 class="ets-lens-title">${svgIcon('bulb', 24, '#818cf8')}<span>Primeiros Princípios (Desconstrução)</span></h3><div class="ets-grid-3">` +
                         m.firstPrinciples.map((fp, i) => `
-                            <div class="ets-dark-card" style="display:flex; flex-direction:column; gap:9px;">
-                                <div style="width:34px; height:34px; border-radius:999px; background:rgba(96,165,250,0.2); color:#60a5fa; display:flex; align-items:center; justify-content:center; font-weight:900;">${i + 1}</div>
-                                <h4>${esc(fp.principle)}</h4>
-                                <p style="flex:1;">${esc(fp.explanation)}</p>
-                                <div style="background:rgba(2,6,23,0.6); border:1px solid #1e293b; border-radius:9px; padding:10px;"><div style="font-size:0.68rem; font-weight:800; color:#34d399; text-transform:uppercase; margin-bottom:2px;">Por que importa?</div><div style="font-size:0.82rem; color:#94a3b8;">${esc(fp.whyItMatters)}</div></div>
+                            <div class="ets-dark-card" style="display:flex; flex-direction:column; gap:10px; height:100%;">
+                                <div style="width:40px; height:40px; border-radius:999px; background:rgba(99,102,241,0.2); color:#818cf8; border:1px solid rgba(129,140,248,0.3); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.05rem;">${i + 1}</div>
+                                <h4 style="font-size:1.05rem; margin:2px 0 4px;">${esc(fp.principle)}</h4>
+                                <p style="flex:1; font-size:0.88rem;">${esc(fp.explanation)}</p>
+                                <div style="background:rgba(15,23,42,0.65); border:1px solid #1e293b; border-radius:10px; padding:12px; margin-top:6px;">
+                                    <div style="font-size:0.7rem; font-weight:800; color:#34d399; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Por que importa?</div>
+                                    <div style="font-size:0.82rem; color:#94a3b8; line-height:1.5;">${esc(fp.whyItMatters)}</div>
+                                </div>
                             </div>
                         `).join('') + '</div>';
                 } else if (lensId === 'context') {
                     const pc = m.problemContext;
                     stage.innerHTML = `
-                        <h3 style="margin:0 0 16px; color:#fff; font-size:1.2rem;">🎯 O Porquê — Contexto &amp; Virada de Chave</h3>
+                        <h3 class="ets-lens-title">${svgIcon('target', 24, '#818cf8')}<span>O Porquê (Contexto do Problema)</span></h3>
+                        <div class="ets-flow-strip">
+                            <span style="color:#64748b; text-transform:uppercase; font-size:0.68rem; letter-spacing:0.08em;">Virada de Chave:</span>
+                            <span class="ets-flow-chip" style="background:rgba(239,68,68,0.12); color:#f87171;">01 · Problema</span>
+                            <span>→</span>
+                            <span class="ets-flow-chip" style="background:rgba(249,115,22,0.12); color:#fb923c;">02 · Jeito Antigo</span>
+                            <span>→</span>
+                            <span class="ets-flow-chip" style="background:rgba(16,185,129,0.12); color:#34d399;">03 · A Solução</span>
+                            <span>→</span>
+                            <span class="ets-flow-chip" style="background:rgba(99,102,241,0.16); color:#a5b4fc;">04 · Paradigm Shift</span>
+                        </div>
                         <div class="ets-grid-2">
-                            <div class="ets-dark-card" style="border-color:rgba(248,113,113,0.4); background:rgba(239,68,68,0.08);"><h4 style="color:#f87171;">⚠️ O Problema Original</h4><p>${esc(pc.theProblem)}</p></div>
-                            <div class="ets-dark-card" style="border-color:rgba(251,146,60,0.4); background:rgba(249,115,22,0.08);"><h4 style="color:#fb923c;">🕰️ Como Era Feito Antes</h4><p>${esc(pc.theOldWay)}</p></div>
-                            <div class="ets-dark-card" style="border-color:rgba(52,211,153,0.4); background:rgba(16,185,129,0.08);"><h4 style="color:#34d399;">💡 A Solução</h4><p>${esc(pc.theSolution)}</p></div>
-                            <div class="ets-dark-card" style="border-color:rgba(129,140,248,0.45); background:rgba(99,102,241,0.12);"><h4 style="color:#a5b4fc;">🚀 Paradigm Shift</h4><p>${esc(pc.paradigmShift)}</p></div>
+                            <div class="ets-dark-card" style="border-color:rgba(239,68,68,0.28); background:rgba(239,68,68,0.06);">
+                                <h4 style="color:#f87171;">${svgIcon('alert', 18, '#f87171')} O Problema Original</h4>
+                                <p>${esc(pc.theProblem)}</p>
+                            </div>
+                            <div class="ets-dark-card" style="border-color:rgba(249,115,22,0.28); background:rgba(249,115,22,0.06);">
+                                <h4 style="color:#fb923c;"><span>🕰️</span> Como era feito antes (The Old Way)</h4>
+                                <p>${esc(pc.theOldWay)}</p>
+                            </div>
+                            <div class="ets-dark-card" style="border-color:rgba(16,185,129,0.28); background:rgba(16,185,129,0.06);">
+                                <h4 style="color:#34d399;"><span>💡</span> A Solução</h4>
+                                <p>${esc(pc.theSolution)}</p>
+                            </div>
+                            <div class="ets-dark-card" style="border-color:rgba(99,102,241,0.34); background:rgba(99,102,241,0.08);">
+                                <h4 style="color:#818cf8;"><span>🚀</span> Paradigm Shift (A Mudança)</h4>
+                                <p>${esc(pc.paradigmShift)}</p>
+                            </div>
                         </div>
                     `;
                 } else if (lensId === 'mechanics') {
-                    stage.innerHTML = `<h3 style="margin:0 0 16px; color:#fff; font-size:1.2rem;">🔧 Mecânica (Under the Hood) — Passo a Passo</h3>` +
+                    stage.innerHTML = `<h3 class="ets-lens-title">${svgIcon('wrench', 24, '#818cf8')}<span>Mecânica (Under the Hood)</span></h3>` +
                         m.mechanics.map((mc, i) => `
-                            <div class="ets-dark-card" style="margin-bottom:13px;">
-                                <div style="display:flex; align-items:center; gap:11px; margin-bottom:9px;">
-                                    <span style="width:28px; height:28px; border-radius:999px; background:${accent}; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-weight:900;">${i + 1}</span>
-                                    <h4 style="margin:0;">${esc(mc.phase)}</h4>
+                            <div class="ets-mech-card">
+                                <div class="ets-mech-head">
+                                    <span class="ets-mech-num">${i + 1}</span>
+                                    <h4 style="margin:0; font-size:1.08rem; font-weight:700; color:#ffffff;">${esc(stripNum(mc.phase))}</h4>
                                 </div>
-                                <p style="margin-bottom:9px;">${esc(mc.description)}</p>
-                                <div style="background:rgba(2,6,23,0.6); border:1px solid #1e293b; border-radius:9px; padding:11px; font-size:0.85rem; color:#94a3b8;"><strong style="color:#cbd5e1;">Detalhes Técnicos:</strong> ${esc(mc.technicalDetails)}</div>
-                                ${mc.codeOrConfigExample ? `<pre style="background:#020617; color:#7dd3fc; padding:12px 14px; border-radius:9px; border:1px solid #1e293b; font-size:0.82rem; overflow-x:auto; margin:10px 0 0;"><code>${esc(mc.codeOrConfigExample)}</code></pre>` : ''}
+                                <div class="ets-mech-body">
+                                    <p style="margin:0; color:#cbd5e1; font-size:0.94rem; line-height:1.65;">${esc(mc.description)}</p>
+                                    <div style="background:rgba(15,23,42,0.65); border:1px solid #1e293b; border-radius:10px; padding:14px 16px;">
+                                        <div style="font-size:0.72rem; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:6px;">Detalhes Técnicos</div>
+                                        <div style="font-size:0.88rem; color:#cbd5e1; line-height:1.6;">${esc(mc.technicalDetails)}</div>
+                                    </div>
+                                    ${mc.codeOrConfigExample ? `
+                                        <div>
+                                            <div style="font-size:0.72rem; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:6px;">Exemplo / Configuração</div>
+                                            <pre style="background:#0d1117; color:#cbd5e1; padding:14px 16px; border-radius:10px; border:1px solid #1e293b; font-size:0.84rem; overflow-x:auto; margin:0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; line-height:1.6;"><code>${esc(mc.codeOrConfigExample)}</code></pre>
+                                        </div>
+                                    ` : ''}
+                                </div>
                             </div>
                         `).join('');
                 } else if (lensId === 'application') {
-                    stage.innerHTML = `<h3 style="margin:0 0 16px; color:#fff; font-size:1.2rem;">▶️ Aplicação Prática — Laboratório Guiado</h3>` +
+                    stage.innerHTML = `<h3 class="ets-lens-title">${svgIcon('play', 24, '#818cf8')}<span>Aplicações Práticas (Laboratórios)</span></h3>` +
                         m.practicalApplications.map((app, ai) => `
-                            <div class="ets-dark-card" style="margin-bottom:14px;">
-                                <h4 style="color:#bfdbfe; margin-bottom:12px;">#${ai + 1} Cenário: ${esc(app.scenario)}</h4>
-                                <div class="ets-grid-3" style="margin-bottom:16px;">
-                                    ${app.inputs.map(inp => `<div style="background:rgba(2,6,23,0.65); border:1px solid #1e293b; border-radius:9px; padding:10px 12px;"><div style="font-size:0.72rem; color:#94a3b8;">${esc(inp.name)}</div><div style="font-family:monospace; font-size:0.9rem; font-weight:800; color:#93c5fd;">${esc(inp.value)}</div></div>`).join('')}
+                            <div class="ets-dark-card" style="margin-bottom:20px;">
+                                <h4 style="font-size:1.15rem; margin-bottom:18px; color:#ffffff;"><span style="color:#818cf8;">#${ai + 1}</span> Cenário: ${esc(app.scenario)}</h4>
+                                <div style="font-size:0.72rem; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:10px;">Inputs Iniciais</div>
+                                <div class="ets-grid-3" style="margin-bottom:22px;">
+                                    ${app.inputs.map(inp => `<div style="background:rgba(15,23,42,0.65); border:1px solid #1e293b; border-radius:10px; padding:12px 14px;"><div style="font-size:0.74rem; color:#94a3b8; margin-bottom:4px;">${esc(inp.name)}</div><div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.9rem; font-weight:700; color:#a5b4fc;">${esc(inp.value)}</div></div>`).join('')}
                                 </div>
-                                ${app.stepByStepExecution.map((st, si) => `<div class="ets-lab-row"><div style="color:#34d399; font-weight:800; font-size:0.85rem;">${si + 1}. ${esc(st.step)}</div><div style="color:#cbd5e1; font-size:0.86rem;">${esc(st.action)}</div><div style="background:#020617; color:#7dd3fc; border:1px solid #1e293b; border-radius:8px; padding:6px 9px; font-family:monospace; font-size:0.8rem; font-weight:700;">${esc(st.result)}</div></div>`).join('')}
-                                <div class="ets-grid-2" style="margin-top:14px;">
-                                    <div style="background:rgba(16,185,129,0.1); border:1px solid rgba(52,211,153,0.35); border-radius:11px; padding:12px;"><div style="font-size:0.7rem; font-weight:900; color:#34d399; text-transform:uppercase; margin-bottom:3px;">✅ Output Final</div><div style="font-family:monospace; font-size:0.88rem; color:#ecfdf5; font-weight:700;">${esc(app.finalOutput)}</div></div>
-                                    <div style="background:rgba(59,130,246,0.1); border:1px solid rgba(96,165,250,0.35); border-radius:11px; padding:12px;"><div style="font-size:0.7rem; font-weight:900; color:#60a5fa; text-transform:uppercase; margin-bottom:3px;">📈 Impacto no Negócio</div><div style="font-size:0.86rem; color:#e0f2fe;">${esc(app.businessImpact)}</div></div>
+                                <div style="font-size:0.72rem; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:10px;">Execução Passo a Passo</div>
+                                <div style="margin-bottom:20px;">
+                                    ${app.stepByStepExecution.map((st, si) => `<div class="ets-lab-row"><div style="color:#34d399; font-weight:700; font-size:0.86rem; display:flex; align-items:center; gap:9px;"><span class="ets-step-badge">${si + 1}</span><span>${esc(stripNum(st.step))}</span></div><div style="color:#cbd5e1; font-size:0.88rem; line-height:1.55;">${esc(st.action)}</div><div style="background:rgba(2,6,23,0.75); color:#a5b4fc; border:1px solid rgba(30,41,59,0.9); border-radius:8px; padding:7px 10px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.8rem; font-weight:600;">${esc(st.result)}</div></div>`).join('')}
+                                </div>
+                                <div class="ets-grid-2">
+                                    <div style="background:rgba(16,185,129,0.07); border:1px solid rgba(52,211,153,0.28); border-radius:12px; padding:16px 18px;">
+                                        <div style="font-size:0.72rem; font-weight:800; color:#34d399; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:6px;">✅ Output Final</div>
+                                        <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.88rem; color:#e2e8f0; line-height:1.55;">${esc(app.finalOutput)}</div>
+                                    </div>
+                                    <div style="background:rgba(59,130,246,0.07); border:1px solid rgba(96,165,250,0.28); border-radius:12px; padding:16px 18px;">
+                                        <div style="font-size:0.72rem; font-weight:800; color:#60a5fa; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:6px;">📈 Impacto no Negócio</div>
+                                        <div style="font-size:0.88rem; color:#cbd5e1; line-height:1.55;">${esc(app.businessImpact)}</div>
+                                    </div>
                                 </div>
                             </div>
                         `).join('');
                 } else if (lensId === 'pitfalls') {
-                    stage.innerHTML = `<h3 style="margin:0 0 16px; color:#fff; font-size:1.2rem;">⚠️ Armadilhas &amp; Concepções Erradas</h3><div class="ets-grid-2">` +
+                    stage.innerHTML = `<h3 class="ets-lens-title">${svgIcon('alert', 24, '#f87171')}<span>Armadilhas &amp; Concepções Erradas</span></h3><div class="ets-grid-2">` +
                         m.pitfalls.map(pf => `
-                            <div class="ets-dark-card" style="border-left:4px solid #ef4444;">
-                                <div style="font-size:0.68rem; font-weight:900; color:#f87171; text-transform:uppercase; margin-bottom:3px;">❌ Mito / Erro Comum</div>
-                                <div style="color:#fff; font-weight:700; margin-bottom:10px;">"${esc(pf.misconception)}"</div>
-                                <div style="font-size:0.68rem; font-weight:900; color:#34d399; text-transform:uppercase; margin-bottom:3px;">✅ A Realidade</div>
-                                <p style="margin-bottom:10px;">${esc(pf.reality)}</p>
-                                <div style="background:rgba(2,6,23,0.6); border:1px solid #1e293b; border-radius:9px; padding:11px;"><div style="font-size:0.68rem; font-weight:900; color:#60a5fa; text-transform:uppercase; margin-bottom:3px;">🛡️ Como Evitar</div><div style="font-size:0.84rem; color:#cbd5e1;">${esc(pf.howToAvoid)}</div>${pf.example ? `<pre style="background:#020617; color:#a5b4fc; padding:8px 10px; border-radius:7px; font-size:0.77rem; margin:8px 0 0; white-space:pre-wrap;">${esc(pf.example)}</pre>` : ''}</div>
+                            <div class="ets-dark-card" style="padding-left:26px;">
+                                <div style="position:absolute; top:0; left:0; width:4px; height:100%; background:#ef4444;"></div>
+                                <div style="margin-bottom:14px;">
+                                    <div style="font-size:0.7rem; font-weight:800; color:#f87171; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:4px;">Mito / Erro Comum</div>
+                                    <div style="color:#ffffff; font-weight:600; font-size:0.98rem;">"${esc(pf.misconception)}"</div>
+                                </div>
+                                <div style="margin-bottom:14px;">
+                                    <div style="font-size:0.7rem; font-weight:800; color:#34d399; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:4px;">A Realidade</div>
+                                    <p style="font-size:0.88rem;">${esc(pf.reality)}</p>
+                                </div>
+                                <div style="background:rgba(15,23,42,0.65); border:1px solid #1e293b; border-radius:10px; padding:13px 14px;">
+                                    <div style="font-size:0.7rem; font-weight:800; color:#60a5fa; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:4px;">Como Evitar</div>
+                                    <div style="font-size:0.85rem; color:#cbd5e1; line-height:1.55;">${esc(pf.howToAvoid)}</div>
+                                    ${pf.example ? `<div style="background:#020617; border:1px solid #1e293b; border-radius:8px; padding:10px 12px; margin-top:10px;"><div style="font-size:0.64rem; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:5px;">Exemplo Prático</div><code style="color:#a5b4fc; font-size:0.78rem; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; white-space:pre-wrap; display:block; line-height:1.55;">${esc(pf.example)}</code></div>` : ''}
+                                </div>
                             </div>
                         `).join('') + '</div>';
                 } else if (lensId === 'expert') {
-                    stage.innerHTML = `<h3 style="margin:0 0 16px; color:#fff; font-size:1.2rem;">⭐ Nuances de Especialista (O 1%)</h3>` +
+                    stage.innerHTML = `<h3 class="ets-lens-title">${svgIcon('star', 24, '#facc15')}<span>Nuances de Especialista (O 1%)</span></h3>` +
                         m.expertNuances.map(nu => `
-                            <div class="ets-dark-card" style="margin-bottom:13px; border-left:4px solid #facc15;">
-                                <h4 style="color:#facc15;">${esc(nu.nuance)}</h4>
-                                <div style="font-size:0.7rem; font-weight:800; color:#94a3b8; text-transform:uppercase; margin-bottom:3px;">Cenário (Edge Case)</div>
-                                <p style="margin-bottom:10px;">${esc(nu.scenario)}</p>
-                                <div style="background:rgba(2,6,23,0.65); border:1px solid #1e293b; border-radius:9px; padding:12px;"><div style="font-size:0.7rem; font-weight:900; color:#34d399; text-transform:uppercase; margin-bottom:3px;">⭐ Abordagem Sênior</div><div style="color:#f1f5f9; font-size:0.88rem;">${esc(nu.expertApproach)}</div></div>
+                            <div class="ets-dark-card" style="margin-bottom:16px; background:linear-gradient(135deg, rgba(30,41,59,0.85), rgba(15,23,42,0.92));">
+                                <div style="position:absolute; top:-40px; right:-40px; width:150px; height:150px; background:radial-gradient(circle, rgba(250,204,21,0.12) 0%, rgba(250,204,21,0) 70%); pointer-events:none;"></div>
+                                <h4 style="color:#facc15; font-size:1.1rem; margin-bottom:10px;">${esc(nu.nuance)}</h4>
+                                <div style="margin-bottom:14px;">
+                                    <div style="font-size:0.7rem; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:4px;">Cenário (Edge Case)</div>
+                                    <p style="font-size:0.89rem;">${esc(nu.scenario)}</p>
+                                </div>
+                                <div style="background:rgba(0,0,0,0.32); border:1px solid rgba(51,65,85,0.65); border-radius:10px; padding:14px 16px;">
+                                    <div style="font-size:0.7rem; font-weight:800; color:#34d399; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:6px; display:flex; align-items:center; gap:5px;">${svgIcon('star', 12, '#34d399')} Abordagem Sênior</div>
+                                    <div style="color:#e2e8f0; font-size:0.9rem; line-height:1.65;">${esc(nu.expertApproach)}</div>
+                                </div>
                             </div>
                         `).join('');
                 } else if (lensId === 'recall') {
-                    stage.innerHTML = `<h3 style="margin:0 0 8px; color:#fff; font-size:1.2rem;">❓ Active Recall — Auto-Teste de Fixação</h3><p style="margin:0 0 16px; color:#94a3b8; font-size:0.88rem;">Tente responder antes de abrir cada cartão para consolidar o conhecimento na memória de longo prazo.</p>` +
+                    stage.innerHTML = `<h3 class="ets-lens-title">${svgIcon('help', 24, '#818cf8')}<span>Active Recall (Auto-Teste)</span></h3><p style="margin:0 0 18px; color:#94a3b8; font-size:0.92rem;">A melhor forma de aprender é tentar lembrar ativamente antes de ver a resposta. Teste seus conhecimentos abaixo.</p>` +
                         m.activeRecall.map((rc, ri) => `
                             <div class="ets-recall-item">
-                                <button type="button" class="ets-recall-q"><span>Q${ri + 1}: ${esc(rc.question)}</span><span style="color:#60a5fa; font-size:0.8rem;">▾ Ver resposta</span></button>
+                                <button type="button" class="ets-recall-q"><span>Q${ri + 1}: ${esc(rc.question)}</span><span class="ets-recall-chev">${svgIcon('chevron', 20)}</span></button>
                                 <div class="ets-recall-a">
-                                    <div style="margin:11px 0 9px; font-size:0.83rem; color:#fde047; font-style:italic;">💡 Dica: ${esc(rc.hint)}</div>
-                                    <div style="background:rgba(37,99,235,0.16); border:1px solid rgba(96,165,250,0.35); border-radius:9px; padding:12px; color:#f8fafc; font-size:0.9rem;">${esc(rc.answer).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</div>
+                                    <div style="margin-bottom:12px;">
+                                        <div style="font-size:0.7rem; font-weight:800; color:#facc15; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:3px;">Dica</div>
+                                        <div style="font-size:0.86rem; color:#94a3b8; font-style:italic;">${esc(rc.hint)}</div>
+                                    </div>
+                                    <div style="background:rgba(99,102,241,0.11); border:1px solid rgba(99,102,241,0.26); border-radius:10px; padding:14px 16px;">
+                                        <div style="font-size:0.7rem; font-weight:800; color:#818cf8; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:5px;">Resposta</div>
+                                        <div style="color:#e2e8f0; font-size:0.9rem; line-height:1.62;">${esc(rc.answer).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</div>
+                                    </div>
                                 </div>
                             </div>
                         `).join('');
