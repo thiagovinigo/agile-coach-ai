@@ -655,33 +655,45 @@
         function renderPath() {
             pathLayer.style.display = 'block';
             immLayer.style.display = 'none';
+            const philosophyText = data.philosophy || data.corePhilosophy || '';
+            const pillarTitle = data.foundationsTitle || data.pillarsTitle || 'Pilares Fundamentais';
+            const pillarList = data.foundations || data.pillars || [];
+            const derivedTools = (data.essentialTools && data.essentialTools.length)
+                ? data.essentialTools
+                : pillarList.flatMap(f => (f.items || []).map(it => it.name || it.title)).filter(Boolean).slice(0, 10);
+            const derivedTips = (data.expertTips && data.expertTips.length)
+                ? data.expertTips
+                : (data.modules || []).flatMap(m => m.expertInsights || []).filter(Boolean).slice(0, 6);
+
             pathLayer.innerHTML = `
                 <section class="ets-hero">
                     <div class="ets-hero-top">
                         <div class="ets-hero-icon">${data.icon || '🚀'}</div>
                         <div>
-                            <div class="ets-kicker">Estúdio de Maestria Ensina-Tudo · 8 Abas + 9 Lentes + Glossário Vivo</div>
+                            <div class="ets-kicker">${esc(data.kicker || 'Estúdio de Maestria Ensina-Tudo · 8 Abas + 9 Lentes + Glossário Vivo')}</div>
                             <h2>Estrutura: ${esc(data.subject)}</h2>
                         </div>
                     </div>
                     <div class="ets-quote">${esc(data.overview)}</div>
+                    ${philosophyText ? `
                     <div class="ets-philosophy">
                         <div style="font-size:0.7rem; font-weight:900; letter-spacing:0.18em; text-transform:uppercase; color:#60a5fa; margin-bottom:6px;">🛡️ Mentalidade do Especialista</div>
-                        <p style="margin:0; font-size:0.95rem; line-height:1.65;">${esc(data.philosophy)}</p>
-                    </div>
+                        <p style="margin:0; font-size:0.95rem; line-height:1.65;">${esc(philosophyText)}</p>
+                    </div>` : ''}
                     <div style="margin-top:14px; font-size:0.81rem; color:#475569;">
                         💡 <strong>Integrado ao portal:</strong> termos sublinhados com <span style="color:#1d4ed8; font-weight:700; border-bottom:2px dotted #3b82f6;">💡</span> abrem o Drawer <em>Feynman 4 Níveis + Passo a Passo</em> sem sair da tela!
                     </div>
                 </section>
 
                 <div class="ets-sec-head">
-                    <h3>🏛️ ${esc(data.foundationsTitle || 'Pilares Fundamentais')}</h3>
+                    <h3>🏛️ ${esc(pillarTitle)}</h3>
+                    ${data.pillarsBadge ? `<span style="background:#f1f5f9; color:#475569; border:1px solid #cbd5e1; padding:4px 12px; border-radius:999px; font-size:0.72rem; font-weight:800;">${esc(data.pillarsBadge)}</span>` : ''}
                 </div>
                 <div class="ets-grid-3">
-                    ${(data.foundations || []).map(f => `
+                    ${pillarList.map(f => `
                         <div class="ets-pillar-card">
-                            <div style="display:inline-block; background:${f.bg}; color:${f.color}; font-weight:900; font-size:0.82rem; padding:6px 13px; border-radius:10px; text-transform:uppercase; margin-bottom:6px;">${esc(f.category)}</div>
-                            ${f.items.map(it => `<div class="ets-pillar-item"><strong>${esc(it.name)}</strong><span>${esc(it.description)}</span></div>`).join('')}
+                            <div style="display:inline-block; background:${f.bg || f.badgeBg || '#eff6ff'}; color:${f.color || f.badgeColor || '#1d4ed8'}; font-weight:900; font-size:0.82rem; padding:6px 13px; border-radius:10px; text-transform:uppercase; margin-bottom:6px;">${esc(f.category || f.badge || '')}</div>
+                            ${(f.items || []).map(it => `<div class="ets-pillar-item"><strong>${esc(it.name || it.title || '')}</strong><span>${esc(it.description || it.desc || '')}</span></div>`).join('')}
                         </div>
                     `).join('')}
                 </div>
@@ -692,18 +704,19 @@
                 </div>
                 <div class="ets-mods-host"></div>
 
+                ${(derivedTools.length || derivedTips.length) ? `
                 <div class="ets-grid-2" style="margin-top:28px;">
                     <div style="background:#0f172a; color:#fff; border-radius:24px; padding:24px;">
-                        <h3 style="margin:0 0 14px; font-size:1.05rem; font-weight:900; text-transform:uppercase;">🔧 Arsenal Prático &amp; Técnicas</h3>
+                        <h3 style="margin:0 0 14px; font-size:1.05rem; font-weight:900; text-transform:uppercase; color:#fff !important; border:none !important; padding:0 !important;">🔧 Arsenal Prático &amp; Técnicas</h3>
                         <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                            ${(data.essentialTools || []).map(t => `<span style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14); padding:7px 12px; border-radius:10px; font-size:0.79rem; font-weight:700;">${esc(t)}</span>`).join('')}
+                            ${derivedTools.map(t => `<span style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14); padding:7px 12px; border-radius:10px; font-size:0.79rem; font-weight:700;">${esc(t)}</span>`).join('')}
                         </div>
                     </div>
                     <div style="background:#fff; border:1px solid #e2e8f0; border-radius:24px; padding:24px;">
                         <h3 style="margin:0 0 12px; font-size:1.05rem; font-weight:900; text-transform:uppercase; color:#0f172a;">⚡ Heurísticas Críticas</h3>
-                        ${(data.expertTips || []).map(tip => `<div style="display:flex; gap:9px; background:#f8fafc; border:1px solid #e2e8f0; padding:10px 12px; border-radius:12px; margin-bottom:8px; font-size:0.83rem; font-weight:600; color:#334155;"><span style="color:#f59e0b;">★</span><div>${esc(tip)}</div></div>`).join('')}
+                        ${derivedTips.map(tip => `<div style="display:flex; gap:9px; background:#f8fafc; border:1px solid #e2e8f0; padding:10px 12px; border-radius:12px; margin-bottom:8px; font-size:0.83rem; font-weight:600; color:#334155;"><span style="color:#f59e0b;">★</span><div>${esc(tip)}</div></div>`).join('')}
                     </div>
-                </div>
+                </div>` : ''}
             `;
 
             const modsHost = pathLayer.querySelector('.ets-mods-host');
