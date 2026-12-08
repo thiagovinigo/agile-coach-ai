@@ -129,6 +129,52 @@
                 pointer-events: none;
             }
             .ets-dark-hero h2 { color: #ffffff !important; border: none !important; padding: 0 !important; font-size: 1.75rem; letter-spacing: -0.02em; }
+            .ets-subtopic-bar {
+                margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(148, 163, 184, 0.2);
+                position: relative; z-index: 2;
+            }
+            .ets-subtopic-label {
+                font-size: 0.7rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase;
+                color: #a5b4fc; margin-bottom: 9px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+            }
+            .ets-subtopic-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+            .ets-subtopic-pill {
+                border: 1px solid rgba(129, 140, 248, 0.35); background: rgba(30, 41, 59, 0.78); color: #cbd5e1;
+                padding: 8px 13px; border-radius: 10px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+                font-family: inherit; transition: all 0.16s ease; display: inline-flex; align-items: center; gap: 7px;
+            }
+            .ets-subtopic-pill:hover { border-color: #818cf8; color: #fff; background: rgba(79, 70, 229, 0.32); }
+            .ets-subtopic-pill.active {
+                background: linear-gradient(135deg, #4f46e5, #2563eb); border-color: #818cf8; color: #fff;
+                box-shadow: 0 6px 18px rgba(79, 70, 229, 0.42);
+            }
+            .ets-subtopic-badge-auto {
+                font-size: 0.62rem; font-weight: 800; padding: 2px 6px; border-radius: 999px;
+                background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.3);
+            }
+            .ets-subtopic-map {
+                display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+                margin-bottom: 22px;
+            }
+            .ets-subtopic-map-card {
+                background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.92));
+                border: 1px solid rgba(99, 102, 241, 0.34); border-radius: 14px; padding: 14px 16px;
+                display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+                cursor: pointer; transition: all 0.16s ease; text-align: left; font-family: inherit; color: #e2e8f0;
+            }
+            .ets-subtopic-map-card:hover {
+                border-color: #818cf8; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(79, 70, 229, 0.25);
+            }
+            .ets-mod-subbar {
+                display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+                padding: 10px 22px; background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+            }
+            .ets-mod-subchip {
+                border: 1px solid #c7d2fe; background: #eef2ff; color: #3730a3;
+                padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+                cursor: pointer; font-family: inherit; transition: all 0.14s ease;
+            }
+            .ets-mod-subchip:hover { background: #4f46e5; border-color: #4f46e5; color: #fff; }
             .ets-dark-studio {
                 background: #0f172a; border: 1px solid #1e293b; border-radius: 20px;
                 overflow: hidden; color: #e2e8f0; box-shadow: 0 22px 54px rgba(2, 6, 23, 0.38);
@@ -643,6 +689,207 @@
         update();
     }
 
+    // ---- Multi-Subtopic Immersion Engine (garante imersão individual em TODOS os assuntos de um módulo composto) ----
+    function normTxt(s) {
+        return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    }
+
+    function parseSubtopicNamesFromTitle(title) {
+        const raw = String(title || '').trim();
+        if (!raw) return [];
+        // Se houver lista explícita entre parênteses com separadores (ex.: "(Planning Poker, T-Shirt, Affinity & Magic)"), prioriza ela!
+        const parenMatch = raw.match(/\(([^()]{6,})\)/);
+        let candidate = raw;
+        if (parenMatch && /[,&·+\/]|\bvs\.?\b/i.test(parenMatch[1])) {
+            const outside = raw.replace(parenMatch[0], '').trim();
+            // Se fora dos parênteses já há múltiplos tópicos (ex: "A & B (C)"), usa o título limpo; senão usa o conteúdo dos parênteses
+            candidate = /[,&·+]|\bvs\.?\b/i.test(outside) ? raw.replace(/[()]/g, ', ') : parenMatch[1];
+        }
+        const parts = candidate
+            .replace(/\bvs\.?\b/gi, '|')
+            .replace(/\s+[&+·]\s+/g, '|')
+            .replace(/,\s*/g, '|')
+            .replace(/\s+\/\s+/g, '|')
+            .split('|')
+            .map(p => p.replace(/^[\d\.\)\-\s]+/, '').replace(/[:–—]+$/, '').trim())
+            .filter(p => p.length >= 3 && p.length <= 60)
+            .filter(p => !/^(na pratica|no dia a dia|como usar|visao geral|guia|pratica|outros|etc|e mais)$/i.test(normTxt(p)));
+
+        const seen = new Set();
+        const uniq = [];
+        for (const p of parts) {
+            const k = normTxt(p);
+            if (!seen.has(k)) { seen.add(k); uniq.push(p); }
+        }
+        return uniq.length >= 2 ? uniq.slice(0, 5) : [];
+    }
+
+    function findGlossaryMatch(topicName) {
+        const list = Array.isArray(window.AGILE_GLOSSARY) ? window.AGILE_GLOSSARY : [];
+        const q = normTxt(topicName);
+        if (!q || !list.length) return null;
+        // 1) Exact term or alias
+        for (const g of list) {
+            if (normTxt(g.term) === q) return g;
+            if ((g.aliases || []).some(a => normTxt(a) === q)) return g;
+        }
+        // 2) Substring match on meaningful tokens (>= 4 chars)
+        const tokens = q.split(/\s+/).filter(t => t.length >= 4);
+        for (const g of list) {
+            const gt = normTxt(g.term);
+            if (gt.length >= 4 && (q.includes(gt) || gt.includes(q))) return g;
+            for (const a of (g.aliases || [])) {
+                const ga = normTxt(a);
+                if (ga.length >= 4 && (q.includes(ga) || ga.includes(q))) return g;
+            }
+        }
+        if (tokens.length) {
+            for (const g of list) {
+                const gt = normTxt(g.term);
+                if (tokens.some(tk => gt.includes(tk))) return g;
+            }
+        }
+        return null;
+    }
+
+    function findPillarMatch(topicName, data) {
+        const pillars = (data && (data.foundations || data.pillars)) || [];
+        const q = normTxt(topicName);
+        const tokens = q.split(/\s+/).filter(t => t.length >= 3);
+        for (const p of pillars) {
+            for (const it of (p.items || [])) {
+                const title = normTxt(it.name || it.title || '');
+                const desc = normTxt(it.description || it.desc || '');
+                if (title && (title.includes(q) || q.includes(title) || tokens.some(tk => title.includes(tk)))) {
+                    return { title: it.name || it.title, desc: it.description || it.desc || '', category: p.category || p.badge || '' };
+                }
+                if (desc && tokens.length && tokens.every(tk => desc.includes(tk))) {
+                    return { title: it.name || it.title, desc: it.description || it.desc || '', category: p.category || p.badge || '' };
+                }
+            }
+        }
+        return null;
+    }
+
+    function buildAutoSubtopicMastery(topicLabel, mod, data, gHit, pHit) {
+        const base = mod.mastery || {};
+        const descCore = (gHit && gHit.simple) || (pHit && pHit.desc) || mod.executiveSummary || mod.didacticExplanation || '';
+        const analogyCore = (gHit && gHit.fixation) || (base.mentalModels && base.mentalModels[0] && base.mentalModels[0].analogy) || `Entender ${topicLabel} na prática fica muito mais fácil quando você observa seu efeito direto no fluxo de valor do time.`;
+        const stepsList = (gHit && Array.isArray(gHit.steps) && gHit.steps.length)
+            ? gHit.steps
+            : (mod.coreUseCases || []).slice(0, 3);
+        const pitfallText = (gHit && gHit.pitfall) || (mod.antipatterns && mod.antipatterns[0]) || `Aplicar ${topicLabel} apenas como ritual burocrático sem medir o impacto real no fluxo e no resultado.`;
+
+        return {
+            moduleTitle: `${topicLabel} (Foco Individual)`,
+            feynmanExplanation: {
+                child: `Pense em ${topicLabel} de um jeito bem simples: ${descCore}`,
+                teen: `Na prática do dia a dia, ${topicLabel} serve para isso: ${descCore} ${pHit && pHit.desc && pHit.desc !== descCore ? 'Em resumo: ' + pHit.desc : ''}`.trim(),
+                college: `${topicLabel} é um componente essencial dentro de "${mod.title}" (${data.subject}). ${descCore} Quando conectado ao restante do módulo, reduz ambiguidade e eleva a previsibilidade da entrega.`,
+                expert: `No nível de maestria em ${data.subject}, ${topicLabel} atua como alavanca específica dentro de ${mod.title}: ${descCore} ${base.feynmanExplanation ? base.feynmanExplanation.expert : ''}`
+            },
+            mentalModels: [
+                {
+                    title: `Modelo Mental Focado: ${topicLabel}`,
+                    analogy: analogyCore,
+                    mapping: [
+                        { source: 'Conceito Central', target: topicLabel, explanation: descCore },
+                        { source: 'Onde se Encaixa', target: mod.title, explanation: `Atua integrado às demais técnicas de ${data.subject}.` },
+                        { source: 'Resultado Esperado', target: (mod.successMetrics && mod.successMetrics[0]) || 'Fluxo mais claro e previsível', explanation: 'Evidência concreta de que a prática está funcionando.' }
+                    ]
+                }
+            ],
+            firstPrinciples: [
+                { principle: `Essência de ${topicLabel}`, explanation: descCore, whyItMatters: `Evita aplicação mecânica e garante impacto real em ${data.subject}.` },
+                ...((base.firstPrinciples || []).slice(0, 2))
+            ],
+            problemContext: {
+                theProblem: `Sem aplicar ${topicLabel} com clareza, times enfrentam: ${(base.problemContext && base.problemContext.theProblem) || (mod.implementationBottlenecks && mod.implementationBottlenecks[0]) || 'desalinhamento, retrabalho e baixa previsibilidade.'}`,
+                theOldWay: (base.problemContext && base.problemContext.theOldWay) || 'Decisões improvisadas sem critério explícito ou visibilidade compartilhada.',
+                theSolution: `Aplicar ${topicLabel} de forma estruturada: ${descCore}`,
+                paradigmShift: `De "abordagem genérica" para "domínio específico de ${topicLabel} integrado ao fluxo".`
+            },
+            mechanics: [
+                {
+                    phase: `1. Como Executar ${topicLabel} Passo a Passo`,
+                    description: stepsList.length ? stepsList.map((s, i) => `${i + 1}) ${s}`).join(' ') : descCore,
+                    technicalDetails: (pHit && pHit.desc) || (base.mechanics && base.mechanics[0] && base.mechanics[0].technicalDetails) || `Combine ${topicLabel} com métricas empíricas do módulo.`,
+                    codeOrConfigExample: stepsList.length ? stepsList.map((s, i) => `Passo ${i + 1}: ${s}`).join('\n') : (base.mechanics && base.mechanics[0] && base.mechanics[0].codeOrConfigExample) || `${topicLabel} → Checklist de Aplicação Prática`
+                }
+            ],
+            practicalApplications: [
+                {
+                    scenario: `Aplicação prática focada em ${topicLabel} dentro de ${data.subject}`,
+                    inputs: [
+                        { name: 'Técnica em Foco', value: topicLabel },
+                        { name: 'Contexto', value: (mod.coreUseCases && mod.coreUseCases[0]) || mod.title },
+                        { name: 'Indicador Alvo', value: (mod.successMetrics && mod.successMetrics[0]) || 'Redução de retrabalho e maior clareza' }
+                    ],
+                    stepByStepExecution: (stepsList.length ? stepsList : ['Definir objetivo e contexto', 'Executar prática com o time', 'Medir resultado e ajustar']).map((st, idx) => ({
+                        step: `${idx + 1}. Etapa ${idx + 1}`,
+                        action: st,
+                        result: idx === (stepsList.length || 3) - 1 ? `Adoção efetiva de ${topicLabel}` : 'Alinhamento claro no time'
+                    })),
+                    finalOutput: `${topicLabel} aplicado com clareza prática e integrado ao fluxo de ${data.subject}!`,
+                    businessImpact: (mod.successMetrics && mod.successMetrics[0]) || 'Mais previsibilidade, alinhamento e entrega de valor.'
+                }
+            ],
+            pitfalls: [
+                {
+                    misconception: `Armadilha clássica ao aplicar ${topicLabel}`,
+                    reality: pitfallText,
+                    howToAvoid: `Mantenha o foco no propósito real de ${topicLabel} e revise os resultados empíricos com o time a cada ciclo.`
+                },
+                ...((base.pitfalls || []).slice(0, 1))
+            ],
+            expertNuances: [
+                {
+                    nuance: `Quando escolher ${topicLabel} vs. os outros temas de "${mod.title}"`,
+                    scenario: `O time conhece a teoria geral do módulo, mas fica em dúvida sobre quando aplicar especificamente ${topicLabel}.`,
+                    expertApproach: `Use ${topicLabel} sempre que o contexto pedir exatamente: ${descCore} Combine com os demais assuntos do módulo na aba "Visão Integrada" para máxima eficácia!`
+                },
+                ...((base.expertNuances || []).slice(0, 1))
+            ],
+            activeRecall: [
+                {
+                    question: `Qual é o objetivo central de ${topicLabel} e que problema específico ele resolve?`,
+                    hint: `Lembre do conceito-chave em ${data.subject}.`,
+                    answer: `**${topicLabel}:** ${descCore}`
+                },
+                {
+                    question: `Qual é a principal armadilha a evitar ao usar ${topicLabel} na prática?`,
+                    hint: 'Pense no erro mais comum dos times.',
+                    answer: pitfallText
+                }
+            ]
+        };
+    }
+
+    function resolveModuleSubtopics(mod, data) {
+        if (!mod) return [];
+        const manual = (Array.isArray(mod.subtopics) && mod.subtopics.length)
+            ? mod.subtopics
+            : (window.ENSINA_TUDO_SUBTOPICS && Array.isArray(window.ENSINA_TUDO_SUBTOPICS[mod.id]) ? window.ENSINA_TUDO_SUBTOPICS[mod.id] : null);
+        if (manual && manual.length >= 2) {
+            return manual.map(s => Object.assign({ curated: true }, s));
+        }
+        const names = parseSubtopicNamesFromTitle(mod.title);
+        if (names.length < 2) return [];
+        return names.map((label, idx) => {
+            const gHit = findGlossaryMatch(label);
+            const pHit = findPillarMatch(label, data);
+            const summary = (gHit && gHit.simple) || (pHit && pHit.desc) || `Imersão focada exclusivamente em ${label} dentro de ${data.subject}.`;
+            return {
+                id: `${mod.id}-auto-${idx}`,
+                label,
+                icon: '🔹',
+                curated: false,
+                summary,
+                mastery: buildAutoSubtopicMastery(label, mod, data, gHit, pHit)
+            };
+        });
+    }
+
     window.renderEnsinaTudoStudio = function (hostEl, data) {
         if (!hostEl || !data) return;
         injectStudioStyles();
@@ -734,17 +981,26 @@
                     { id: 'expert', label: '✨ Visão de Mestre' }
                 ];
 
+                const subtopics = resolveModuleSubtopics(mod, data);
+                const subBarHtml = subtopics.length >= 2 ? `
+                    <div class="ets-mod-subbar">
+                        <span style="font-size:0.72rem; font-weight:900; color:#475569; text-transform:uppercase; letter-spacing:0.06em;">🎯 Imersão individual (${subtopics.length} assuntos):</span>
+                        ${subtopics.map((st, si) => `<button type="button" class="ets-mod-subchip" data-imm-sub="${si}">${st.icon || '🔹'} ${esc(st.label)} →</button>`).join('')}
+                    </div>
+                ` : '';
+
                 card.innerHTML = `
                     <div class="ets-mod-head">
                         <div style="display:flex; align-items:center; gap:14px;">
                             <div class="ets-mod-num" style="background:${accent};">${idx + 1}</div>
                             <div>
-                                <div style="font-size:0.67rem; font-weight:900; letter-spacing:0.22em; text-transform:uppercase; color:#93c5fd;">Unidade de Especialização</div>
+                                <div style="font-size:0.67rem; font-weight:900; letter-spacing:0.22em; text-transform:uppercase; color:#93c5fd;">Unidade de Especialização${subtopics.length >= 2 ? ` · ${subtopics.length} Assuntos com Imersão Própria` : ''}</div>
                                 <h3 style="margin:2px 0 0; font-size:1.15rem; font-weight:900; text-transform:uppercase; color:#fff;">${esc(mod.title)}</h3>
                             </div>
                         </div>
                         <button type="button" class="ets-immersion-btn" data-imm="${mod.id}">🚀 Iniciar Imersão (9 Lentes) →</button>
                     </div>
+                    ${subBarHtml}
                     <div class="ets-mod-body">
                         <div class="ets-tabs">
                             ${tabs.map((t, ti) => `<button type="button" class="ets-tab ${ti === 0 ? 'active' : ''}" data-tab="${t.id}">${t.label}</button>`).join('')}
@@ -814,7 +1070,10 @@
                         renderTab(btn.getAttribute('data-tab'));
                     });
                 });
-                card.querySelector('[data-imm]').addEventListener('click', () => openImmersion(mod));
+                card.querySelector('[data-imm]').addEventListener('click', () => openImmersion(mod, -1));
+                card.querySelectorAll('[data-imm-sub]').forEach(sb => {
+                    sb.addEventListener('click', () => openImmersion(mod, Number(sb.getAttribute('data-imm-sub'))));
+                });
                 renderTab('overview');
                 modsHost.appendChild(card);
             });
@@ -825,8 +1084,10 @@
             }
         }
 
-        function openImmersion(mod) {
-            const m = mod.mastery;
+        function openImmersion(mod, initialSubIdx) {
+            const subtopics = resolveModuleSubtopics(mod, data);
+            let activeSubIdx = (typeof initialSubIdx === 'number' && initialSubIdx >= 0 && initialSubIdx < subtopics.length) ? initialSubIdx : -1;
+            let m = activeSubIdx >= 0 ? subtopics[activeSubIdx].mastery : mod.mastery;
             pathLayer.style.display = 'none';
             immLayer.style.display = 'block';
 
@@ -861,6 +1122,19 @@
                 { id: 'recall', num: '09', icon: 'help', label: 'Active Recall' }
             ];
 
+            const subtopicSelectorHtml = subtopics.length >= 2 ? `
+                <div class="ets-subtopic-bar">
+                    <div class="ets-subtopic-label">
+                        <span>🎯 Assunto em Foco na Imersão (todas as 9 Lentes se adaptam ao assunto escolhido)</span>
+                        <span class="ets-subtopic-badge-auto">${subtopics.length} assuntos individuais + Visão Integrada</span>
+                    </div>
+                    <div class="ets-subtopic-pills" id="ets-subtopic-pills">
+                        <button type="button" class="ets-subtopic-pill ${activeSubIdx === -1 ? 'active' : ''}" data-sub-idx="-1">🌐 Visão Integrada (Todos)</button>
+                        ${subtopics.map((st, si) => `<button type="button" class="ets-subtopic-pill ${activeSubIdx === si ? 'active' : ''}" data-sub-idx="${si}">${st.icon || '🔹'} ${si + 1} · ${esc(st.label)}</button>`).join('')}
+                    </div>
+                </div>
+            ` : '';
+
             immLayer.innerHTML = `
                 <button type="button" class="ets-back-btn" id="ets-back-btn">← Retornar à Visão dos Módulos</button>
                 <div class="ets-dark-hero">
@@ -868,8 +1142,9 @@
                         <span style="background:rgba(99,102,241,0.18); color:#c7d2fe; border:1px solid rgba(129,140,248,0.35); padding:4px 12px; border-radius:999px; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em;">Protocolo de Imersão Profunda · 9 Lentes</span>
                         <span style="font-size:0.78rem; color:#7dd3fc; background:rgba(15,23,42,0.7); border:1px solid #1e293b; padding:4px 11px; border-radius:999px;">💡 Termos destacados são clicáveis aqui dentro</span>
                     </div>
-                    <h2 style="margin:2px 0 8px; font-size:1.75rem; font-weight:800; position:relative; z-index:2;">${esc(m.moduleTitle)}</h2>
-                    <p style="margin:0; color:#94a3b8; font-size:1rem; position:relative; z-index:2;">Deep Dive Didático &amp; Aprendizado Profundo em ${esc(data.subject)}</p>
+                    <h2 id="ets-imm-title" style="margin:2px 0 8px; font-size:1.75rem; font-weight:800; position:relative; z-index:2;">${esc(m.moduleTitle)}</h2>
+                    <p id="ets-imm-sub" style="margin:0; color:#94a3b8; font-size:1rem; position:relative; z-index:2;">Deep Dive Didático &amp; Aprendizado Profundo em ${esc(data.subject)}</p>
+                    ${subtopicSelectorHtml}
                 </div>
                 <div class="ets-dark-studio">
                     <div class="ets-lens-tabs">
@@ -887,7 +1162,28 @@
 
             const stage = immLayer.querySelector('#ets-lens-stage');
             const footer = immLayer.querySelector('#ets-lens-footer');
+            const immTitleEl = immLayer.querySelector('#ets-imm-title');
+            const immSubEl = immLayer.querySelector('#ets-imm-sub');
             let currentLensIdx = 0;
+
+            const switchSubtopic = (newIdx, resetToFirstLens) => {
+                activeSubIdx = (newIdx >= 0 && newIdx < subtopics.length) ? newIdx : -1;
+                m = activeSubIdx >= 0 ? subtopics[activeSubIdx].mastery : mod.mastery;
+                if (immTitleEl) immTitleEl.textContent = m.moduleTitle || mod.title;
+                if (immSubEl) {
+                    immSubEl.textContent = activeSubIdx >= 0
+                        ? `Imersão Individual (${activeSubIdx + 1}/${subtopics.length}) · ${subtopics[activeSubIdx].summary}`
+                        : `Visão Integrada em ${data.subject} · Selecione um assunto acima para aprofundamento individual nas 9 lentes`;
+                }
+                immLayer.querySelectorAll('[data-sub-idx]').forEach(btn => {
+                    btn.classList.toggle('active', Number(btn.getAttribute('data-sub-idx')) === activeSubIdx);
+                });
+                selectLens(resetToFirstLens ? 'feynman' : lenses[currentLensIdx].id, false);
+            };
+
+            immLayer.querySelectorAll('[data-sub-idx]').forEach(btn => {
+                btn.addEventListener('click', () => switchSubtopic(Number(btn.getAttribute('data-sub-idx')), false));
+            });
 
             const selectLens = (lensId, shouldScroll) => {
                 const idx = Math.max(0, lenses.findIndex(x => x.id === lensId));
@@ -898,13 +1194,22 @@
                 renderLens(lenses[idx].id);
                 const prev = lenses[idx - 1];
                 const next = lenses[idx + 1];
+                const nextSubIdx = subtopics.length >= 2 ? (activeSubIdx + 1 < subtopics.length ? activeSubIdx + 1 : -1) : null;
+                const nextSubBtnHtml = (subtopics.length >= 2 && nextSubIdx !== null)
+                    ? `<button type="button" class="ets-nav-step-btn" id="ets-next-sub" style="border-color:#6366f1; background:rgba(79,70,229,0.25); color:#e0e7ff;">🎯 ${nextSubIdx === -1 ? 'Voltar à Visão Integrada' : 'Próximo Assunto: ' + esc(subtopics[nextSubIdx].label)} →</button>`
+                    : '';
                 footer.innerHTML = `
                     <button type="button" class="ets-nav-step-btn" id="ets-prev-lens" ${!prev ? 'disabled' : ''}>← ${prev ? prev.num + ' · ' + prev.label : 'Início da Trilha'}</button>
-                    <span style="font-size:0.78rem; color:#94a3b8; font-weight:700;">Lente <strong style="color:#e0e7ff;">${idx + 1} de ${lenses.length}</strong> · ${esc(lenses[idx].label)}</span>
+                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center;">
+                        <span style="font-size:0.78rem; color:#94a3b8; font-weight:700;">Lente <strong style="color:#e0e7ff;">${idx + 1} de ${lenses.length}</strong> · ${esc(lenses[idx].label)}</span>
+                        ${nextSubBtnHtml}
+                    </div>
                     <button type="button" class="ets-nav-step-btn" id="ets-next-lens" ${!next ? 'disabled' : ''}>${next ? next.num + ' · ' + next.label + ' →' : 'Trilha Concluída ✓'}</button>
                 `;
                 if (prev) footer.querySelector('#ets-prev-lens').addEventListener('click', () => selectLens(prev.id, true));
                 if (next) footer.querySelector('#ets-next-lens').addEventListener('click', () => selectLens(next.id, true));
+                const nextSubBtn = footer.querySelector('#ets-next-sub');
+                if (nextSubBtn) nextSubBtn.addEventListener('click', () => { switchSubtopic(nextSubIdx, true); if (window.scrollPortalToTop) window.scrollPortalToTop(true); });
                 if (shouldScroll) {
                     const studioEl = immLayer.querySelector('.ets-dark-studio');
                     if (studioEl) studioEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -914,8 +1219,28 @@
             const renderLens = (lensId) => {
                 if (lensId === 'feynman') {
                     const depthDots = (n, col) => [1, 2, 3, 4].map(d => `<span style="width:7px; height:7px; border-radius:999px; display:inline-block; background:${d <= n ? col : '#334155'};"></span>`).join('');
+                    const integratedMapHtml = (activeSubIdx === -1 && subtopics.length >= 2) ? `
+                        <div style="margin-bottom:22px;">
+                            <div style="font-size:0.74rem; font-weight:900; color:#a5b4fc; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:10px;">
+                                🎯 Este módulo cobre ${subtopics.length} assuntos — clique em qualquer um para imersão exclusiva nas 9 Lentes:
+                            </div>
+                            <div class="ets-subtopic-map">
+                                ${subtopics.map((st, si) => `
+                                    <button type="button" class="ets-subtopic-map-card" data-jump-sub="${si}">
+                                        <div>
+                                            <div style="font-size:0.68rem; font-weight:900; color:#818cf8; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px;">Assunto ${si + 1} de ${subtopics.length}</div>
+                                            <div style="font-size:0.98rem; font-weight:800; color:#ffffff; margin-bottom:6px;">${st.icon || '🔹'} ${esc(st.label)}</div>
+                                            <div style="font-size:0.81rem; color:#94a3b8; line-height:1.45;">${esc(st.summary)}</div>
+                                        </div>
+                                        <div style="font-size:0.76rem; font-weight:800; color:#38bdf8;">🚀 Abrir 9 Lentes só de ${esc(st.label)} →</div>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : '';
                     stage.innerHTML = `
                         <h3 class="ets-lens-title">${svgIcon('book', 24, '#818cf8')}<span>A Essência (Técnica de Feynman)</span></h3>
+                        ${integratedMapHtml}
                         <div class="ets-didactic-bar">
                             <span>🧭 <strong style="color:#e0e7ff;">Como usar:</strong> leia do Nível 1 ao 4 — se você consegue explicar como no Nível 1 sem jargões, você realmente dominou o conceito.</span>
                             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -959,6 +1284,9 @@
                             </div>
                         </div>
                     `;
+                    stage.querySelectorAll('[data-jump-sub]').forEach(btn => {
+                        btn.addEventListener('click', () => switchSubtopic(Number(btn.getAttribute('data-jump-sub')), true));
+                    });
                 } else if (lensId === 'models') {
                     stage.innerHTML = `
                         <h3 class="ets-lens-title">${svgIcon('brain', 24, '#818cf8')}<span>Modelos Mentais &amp; Analogias</span></h3>
