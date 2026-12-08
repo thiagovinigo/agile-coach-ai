@@ -706,14 +706,15 @@
             candidate = /[,&·+]|\bvs\.?\b/i.test(outside) ? raw.replace(/[()]/g, ', ') : parenMatch[1];
         }
         const parts = candidate
+            .replace(/Derby\s*&\s*Larsen/gi, 'Derby e Larsen')
             .replace(/\bvs\.?\b/gi, '|')
-            .replace(/\s+[&+·]\s+/g, '|')
+            .replace(/\s+[&+·→×]\s+/g, '|')
             .replace(/,\s*/g, '|')
             .replace(/\s+\/\s+/g, '|')
             .split('|')
-            .map(p => p.replace(/^[\d\.\)\-\s]+/, '').replace(/[:–—]+$/, '').trim())
-            .filter(p => p.length >= 3 && p.length <= 60)
-            .filter(p => !/^(na pratica|no dia a dia|como usar|visao geral|guia|pratica|outros|etc|e mais)$/i.test(normTxt(p)));
+            .map(p => p.replace(/^\s*\d+[\.\)]\s+/, '').replace(/[:–—]+$/, '').trim())
+            .filter(p => p.length >= 3 && p.length <= 65)
+            .filter(p => !/^(na pratica|no dia a dia|como usar|visao geral|guia|pratica|outros|etc|e mais|fases|sinergia)$/i.test(normTxt(p)));
 
         const seen = new Set();
         const uniq = [];

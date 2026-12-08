@@ -268,7 +268,7 @@
     ];
 
     // 3. ESTIMATIVAS — MOD 3: #NoEstimates & Simulação de Monte Carlo
-    window.ENSINA_TUDO_SUBTOPICS['est-mod-noestimates'] = [
+    window.ENSINA_TUDO_SUBTOPICS['est-mod-montecarlo'] = [
         mkSub('sub-noestimates', '#NoEstimates & Right-Sizing', '✂️', 'Fatiar histórias em tamanhos parecidos (≤ SLE) e contar itens entregues em vez de gastar horas pontuando.', {
             feynmanExplanation: { child: 'Se todas as fatias de bolo têm quase o mesmo tamanho, você só conta quantas fatias consegue comer por dia — não precisa pesar cada migalha na balança!', teen: '#NoEstimates não é "não dar prazo"; é quebrar todas as tarefas em pedaços parecidos e contar quantos cards o time entrega por semana!', college: 'A abordagem #NoEstimates substitui estimativa subjetiva de esforço por decomposição uniforme (Right-Sizing sob SLE) e previsão empírica baseada em Throughput (contagem de itens concluídos).', expert: 'Quando a variabilidade de tamanho é controlada via Right-Sizing (política de entrada ≤ SLE), a contagem simples de Throughput atinge precisão preditiva igual ou superior a Story Points com custo operacional próximo de zero.' },
             mentalModels: [{ title: 'Padronizar o Tamanho do Tijolo', analogy: 'Se os tijolos são parecidos, contar tijolos/dia prevê o muro com altíssima precisão.', mapping: [{ source: 'Pergunta Única no Refino', target: 'Right-Sizing', explanation: '"Cabe dentro do nosso SLE de 5 dias? Se não, fatia!"' }, { source: 'Contador de Entregas', target: 'Throughput Semanal', explanation: 'Substitui Velocity subjetiva em pontos.' }, { source: 'Tempo Poupado', target: 'Mais Entrega Real', explanation: 'Elimina horas debatendo 3 vs. 5 pontos.' }] }],
@@ -297,7 +297,7 @@
     ];
 
     // 4. SCRUM — MOD 3: Scrum vs. Kanban vs. Scrumban
-    window.ENSINA_TUDO_SUBTOPICS['scrum-mod-3'] = [
+    window.ENSINA_TUDO_SUBTOPICS['scrum-mod-artefatos'] = [
         mkSub('sub-scrum-framework', 'Scrum (Sprints & Empirismo)', '🔵', 'Ciclos curtos fixos (Sprints), papéis claros e meta focada para produtos com alta incerteza.', {
             feynmanExplanation: { child: 'É como construir um castelo em rodadas de 2 semanas: no começo combinamos a parte mais legal, fazemos juntos e no final mostramos pronto para ver o que melhorar!', teen: 'Scrum usa Sprints curtas (1–4 semanas) com 3 papéis claros (PO, SM, Devs) para entregar software funcionando e aprender rápido com o cliente.', college: 'Framework leve baseado em empirismo (Transparência, Inspeção, Adaptação) estruturado em 3 papéis, 5 eventos e 3 artefatos com compromissos explícitos.', expert: 'Scrum maximiza alinhamento de foco e cadência de validação de produto em domínios complexos (Cynefin) onde a direção do produto beneficia-se de metas iterativas (Sprint Goals).' },
             mentalModels: [{ title: 'Ciclo Empírico em Sprints', analogy: 'Navegar ajustando a vela a cada 2 semanas em vez de travar o leme por 1 ano.', mapping: [{ source: 'Sprint Goal', target: 'Norte da Quinzena', explanation: 'Dá coerência às entregas.' }, { source: 'Incremento na DoD', target: 'Prova Real', explanation: 'Substitui promessa por entrega pronta.' }, { source: 'Review + Retro', target: 'Inspeção & Adaptação', explanation: 'Ajusta produto e processo.' }] }],
