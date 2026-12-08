@@ -5,7 +5,7 @@
       "src": "api/index.py",
       "use": "@vercel/python",
       "config": {
-        "excludeFiles": "{interfaces-ia/**,aidlc/**,hyperframes/**,tools/**,claude-trading-skills/**,slides-3d/**,contexto/**,images/**,assets/**,strix/**,graphify/**,project-nomad/**,21st-sdk/**,jev/**,context7/**,banana-slides/**,openwiki/**,nj-mmo/**,flow-reels/**,demos-rag/**,demos-cicd/**,demos-scraping/**,agent-skills/**,pm-skills-claude-code/**,flowgrammers-skills-main/**,templates/**,spec-driven/**,ruflo/**,discovery-ia/**,kanban-game/**,downloads/**}"
+        "excludeFiles": "{interfaces-ia/**,aidlc/**,hyperframes/**,tools/**,claude-trading-skills/**,slides-3d/**,contexto/**,images/**,assets/**,strix/**,graphify/**,project-nomad/**,21st-sdk/**,jev/**,context7/**,banana-slides/**,openwiki/**,nj-mmo/**,flow-reels/**,demos-rag/**,demos-cicd/**,demos-scraping/**,agent-skills/**,pm-skills-claude-code/**,flowgrammers-skills-main/**,templates/**,spec-driven/**,ruflo/**,discovery-ia/**,kanban-game/**,downloads/**,open-code-review/**}"
       }
     },
     {
@@ -138,6 +138,10 @@
     },
     {
       "src": "downloads/**/*",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "open-code-review/**/*",
       "use": "@vercel/static"
     }
   ],
