@@ -59,12 +59,12 @@
 
             /* Topologia de Máquinas & Ambientes ao Vivo */
             .fsf-topo-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
-            @media (max-width: 1120px) { .fsf-topo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+            @media (max-width: 1180px) { .fsf-topo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
             @media (max-width: 680px) { .fsf-topo-grid { grid-template-columns: 1fr; } }
             .fsf-env-box {
-                border: 1.5px solid #e2e8f0; background: #f8fafc; border-radius: 13px; padding: 12px;
+                border: 1.5px solid #e2e8f0; background: #f8fafc; border-radius: 13px; padding: 11px 10px;
                 display: flex; flex-direction: column; gap: 6px; position: relative; transition: all 0.2s ease;
-                opacity: 0.72;
+                opacity: 0.78; min-width: 0; overflow: hidden; box-sizing: border-box;
             }
             .fsf-env-box.active {
                 opacity: 1; background: #ffffff; transform: translateY(-2px);
@@ -76,15 +76,20 @@
             .fsf-env-box.active.c-homol { border-color: #d97706; box-shadow: 0 8px 20px rgba(217, 119, 6, 0.18); }
             .fsf-env-box.active.c-main { border-color: #059669; box-shadow: 0 8px 20px rgba(5, 150, 105, 0.18); }
             .fsf-env-box.active.c-alert { border-color: #e11d48; background: #fff1f2; box-shadow: 0 8px 20px rgba(225, 29, 72, 0.18); }
-            .fsf-env-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-            .fsf-env-title { font-size: 0.78rem; font-weight: 900; color: #0f172a; }
+            .fsf-env-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+            .fsf-env-title { font-size: 0.78rem; font-weight: 900; color: #0f172a; line-height: 1.25; }
             .fsf-env-pill {
                 font-size: 0.65rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
-                font-family: ui-monospace, monospace; white-space: nowrap;
+                font-family: ui-monospace, monospace; white-space: nowrap; max-width: 100%;
+                overflow: hidden; text-overflow: ellipsis; box-sizing: border-box;
             }
-            .fsf-env-url { font-size: 0.69rem; font-family: ui-monospace, monospace; color: #475569; background: #f1f5f9; padding: 3px 7px; border-radius: 6px; word-break: break-all; }
-            .fsf-env-status { font-size: 0.74rem; color: #1e293b; line-height: 1.4; font-weight: 600; }
-            .fsf-env-who { font-size: 0.69rem; color: #64748b; margin-top: auto; padding-top: 4px; border-top: 1px dashed #e2e8f0; }
+            .fsf-env-url {
+                font-size: 0.66rem; font-family: ui-monospace, monospace; color: #334155;
+                background: #f1f5f9; padding: 4px 7px; border-radius: 6px;
+                white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; box-sizing: border-box;
+            }
+            .fsf-env-status { font-size: 0.74rem; color: #1e293b; line-height: 1.42; font-weight: 600; overflow-wrap: break-word; }
+            .fsf-env-who { font-size: 0.68rem; color: #64748b; margin-top: auto; padding-top: 5px; border-top: 1px dashed #e2e8f0; line-height: 1.35; }
 
             .fsf-main-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 16px; margin-bottom: 16px; }
             @media (max-width: 960px) { .fsf-main-grid { grid-template-columns: 1fr; } }
@@ -631,70 +636,70 @@ jobs:
           echo "Deploy PROD OK → Smoke 200 OK → State='Done' + Tags='env:prod; kiro:released; v2.4.0'"`;
 
     function buildGitSvg(stage, isBug, isHotfix) {
-        const yMain = 28, yHomol = 68, yTeste = 108, yFeat = 148;
+        const yMain = 30, yHomol = 72, yTeste = 114, yFeat = 156;
         const on = (n) => stage >= n;
         const stroke = (cond, col) => cond ? col : '#cbd5e1';
         const op = (cond) => cond ? '1' : '0.35';
         return `
-        <svg viewBox="0 0 740 176" style="width:100%;height:auto;display:block;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;">
-            <text x="10" y="${yMain+4}" font-size="10.5" font-weight="900" fill="#059669" font-family="ui-monospace,monospace">main (PROD)</text>
-            <text x="10" y="${yHomol+4}" font-size="10.5" font-weight="900" fill="#d97706" font-family="ui-monospace,monospace">homol (PO/PM)</text>
-            <text x="10" y="${yTeste+4}" font-size="10.5" font-weight="900" fill="#0284c7" font-family="ui-monospace,monospace">teste (QA)</text>
-            <text x="10" y="${yFeat+4}" font-size="10.5" font-weight="900" fill="#7c3aed" font-family="ui-monospace,monospace">feat (Local)</text>
+        <svg viewBox="0 0 780 188" style="width:100%;height:auto;display:block;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;">
+            <text x="12" y="${yMain+4}" font-size="11" font-weight="900" fill="#059669" font-family="ui-monospace,monospace">main (PROD)</text>
+            <text x="12" y="${yHomol+4}" font-size="11" font-weight="900" fill="#d97706" font-family="ui-monospace,monospace">homol (PO/PM)</text>
+            <text x="12" y="${yTeste+4}" font-size="11" font-weight="900" fill="#0284c7" font-family="ui-monospace,monospace">teste (QA)</text>
+            <text x="12" y="${yFeat+4}" font-size="11" font-weight="900" fill="#7c3aed" font-family="ui-monospace,monospace">feat (Local)</text>
 
             <!-- Base lines -->
-            <line x1="115" y1="${yMain}" x2="715" y2="${yMain}" stroke="#a7f3d0" stroke-width="3.5" stroke-linecap="round"/>
-            <line x1="115" y1="${yHomol}" x2="715" y2="${yHomol}" stroke="#fde68a" stroke-width="3.5" stroke-linecap="round"/>
-            <line x1="115" y1="${yTeste}" x2="715" y2="${yTeste}" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="122" y1="${yMain}" x2="758" y2="${yMain}" stroke="#a7f3d0" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="122" y1="${yHomol}" x2="758" y2="${yHomol}" stroke="#fde68a" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="122" y1="${yTeste}" x2="758" y2="${yTeste}" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round"/>
 
             <!-- Baseline v2.3.0 -->
-            <circle cx="135" cy="${yMain}" r="6.5" fill="#059669"/>
-            <circle cx="135" cy="${yHomol}" r="6.5" fill="#d97706"/>
-            <circle cx="135" cy="${yTeste}" r="6.5" fill="#0284c7"/>
-            <text x="120" y="14" font-size="9" font-weight="800" fill="#475569">v2.3.0</text>
+            <circle cx="142" cy="${yMain}" r="6.5" fill="#059669"/>
+            <circle cx="142" cy="${yHomol}" r="6.5" fill="#d97706"/>
+            <circle cx="142" cy="${yTeste}" r="6.5" fill="#0284c7"/>
+            <text x="142" y="15" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569">v2.3.0</text>
 
             <!-- Branch out: teste -> feat (Local Dev 1) -->
-            <path d="M 135 ${yTeste} C 165 ${yTeste}, 170 ${yFeat}, 205 ${yFeat}" fill="none" stroke="${stroke(on(1),'#7c3aed')}" stroke-width="3" opacity="${op(on(1))}"/>
-            <line x1="205" y1="${yFeat}" x2="345" y2="${yFeat}" stroke="${stroke(on(2),'#7c3aed')}" stroke-width="3" opacity="${op(on(2))}"/>
-            <circle cx="205" cy="${yFeat}" r="6" fill="${stroke(on(1),'#7c3aed')}"/>
-            <text x="176" y="168" font-size="9" font-weight="800" fill="${on(1)?'#6d28d9':'#94a3b8'}">Local Dev 1</text>
+            <path d="M 142 ${yTeste} C 172 ${yTeste}, 178 ${yFeat}, 212 ${yFeat}" fill="none" stroke="${stroke(on(1),'#7c3aed')}" stroke-width="3" opacity="${op(on(1))}"/>
+            <line x1="212" y1="${yFeat}" x2="368" y2="${yFeat}" stroke="${stroke(on(2),'#7c3aed')}" stroke-width="3" opacity="${op(on(2))}"/>
+            <circle cx="212" cy="${yFeat}" r="6.5" fill="${stroke(on(1),'#7c3aed')}"/>
+            <text x="212" y="177" text-anchor="middle" font-size="9.5" font-weight="800" fill="${on(1)?'#6d28d9':'#94a3b8'}">Local Dev 1</text>
 
-            <circle cx="280" cy="${yFeat}" r="6" fill="${stroke(on(2),'#7c3aed')}"/>
-            <text x="252" y="168" font-size="9" font-weight="800" fill="${on(2)?'#6d28d9':'#94a3b8'}">Test &amp; Push</text>
+            <circle cx="292" cy="${yFeat}" r="6.5" fill="${stroke(on(2),'#7c3aed')}"/>
+            <text x="292" y="177" text-anchor="middle" font-size="9.5" font-weight="800" fill="${on(2)?'#6d28d9':'#94a3b8'}">Test &amp; Push</text>
 
-            <circle cx="345" cy="${yFeat}" r="6" fill="${stroke(on(3),'#6366f1')}"/>
-            <text x="322" y="168" font-size="9" font-weight="800" fill="${on(3)?'#4f46e5':'#94a3b8'}">PR + CI</text>
+            <circle cx="368" cy="${yFeat}" r="6.5" fill="${stroke(on(3),'#6366f1')}"/>
+            <text x="368" y="177" text-anchor="middle" font-size="9.5" font-weight="800" fill="${on(3)?'#4f46e5':'#94a3b8'}">PR + CI</text>
 
             <!-- Merge feat -> teste (Dev 2 Review) -->
-            <path d="M 345 ${yFeat} C 380 ${yFeat}, 385 ${yTeste}, 420 ${yTeste}" fill="none" stroke="${stroke(on(4),'#0284c7')}" stroke-width="3.2" stroke-dasharray="${on(4)?'0':'4 4'}" opacity="${op(on(3))}"/>
-            <circle cx="420" cy="${yTeste}" r="7.5" fill="${stroke(on(4),'#0284c7')}"/>
-            <text x="394" y="128" font-size="9" font-weight="800" fill="${on(4)?'#0369a1':'#94a3b8'}">Merge+QA</text>
+            <path d="M 368 ${yFeat} C 402 ${yFeat}, 408 ${yTeste}, 442 ${yTeste}" fill="none" stroke="${stroke(on(4),'#0284c7')}" stroke-width="3.2" stroke-dasharray="${on(4)?'0':'4 4'}" opacity="${op(on(3))}"/>
+            <circle cx="442" cy="${yTeste}" r="7.5" fill="${stroke(on(4),'#0284c7')}"/>
+            <text x="442" y="136" text-anchor="middle" font-size="9.5" font-weight="800" fill="${on(4)?'#0369a1':'#94a3b8'}">Merge + QA</text>
 
             <!-- Bug loop if active -->
             ${isBug ? `
-                <path d="M 420 ${yTeste} C 445 142, 468 154, 490 ${yTeste}" fill="none" stroke="#e11d48" stroke-width="3" stroke-dasharray="4 3"/>
-                <circle cx="455" cy="148" r="6.5" fill="#e11d48"/>
-                <text x="425" y="168" font-size="9" font-weight="900" fill="#be123c">🐛 fix/AB#1299 → re-deploy</text>
+                <path d="M 442 ${yTeste} C 470 150, 496 160, 522 ${yTeste}" fill="none" stroke="#e11d48" stroke-width="3" stroke-dasharray="4 3"/>
+                <circle cx="482" cy="154" r="6.5" fill="#e11d48"/>
+                <text x="495" y="177" text-anchor="middle" font-size="9.5" font-weight="900" fill="#be123c">🐛 fix/AB#1299 → re-deploy</text>
             ` : ''}
 
             <!-- PR teste -> homol -->
-            <path d="M 420 ${yTeste} C 465 ${yTeste}, 475 ${yHomol}, 525 ${yHomol}" fill="none" stroke="${stroke(on(6) && !isBug,'#d97706')}" stroke-width="3.2" stroke-dasharray="${on(6) && !isBug?'0':'4 4'}" opacity="${op(on(5))}"/>
-            <circle cx="525" cy="${yHomol}" r="7.5" fill="${stroke(on(6) && !isBug,'#d97706')}"/>
-            <text x="492" y="88" font-size="9" font-weight="800" fill="${on(6) && !isBug?'#b45309':'#94a3b8'}">HOMOL (PO/PM)</text>
+            <path d="M 442 ${yTeste} C 488 ${yTeste}, 498 ${yHomol}, 548 ${yHomol}" fill="none" stroke="${stroke(on(6) && !isBug,'#d97706')}" stroke-width="3.2" stroke-dasharray="${on(6) && !isBug?'0':'4 4'}" opacity="${op(on(5))}"/>
+            <circle cx="548" cy="${yHomol}" r="7.5" fill="${stroke(on(6) && !isBug,'#d97706')}"/>
+            <text x="548" y="94" text-anchor="middle" font-size="9.5" font-weight="800" fill="${on(6) && !isBug?'#b45309':'#94a3b8'}">HOMOL (PO/PM)</text>
 
             <!-- PR homol -> main -->
-            <path d="M 525 ${yHomol} C 570 ${yHomol}, 580 ${yMain}, 635 ${yMain}" fill="none" stroke="${stroke(on(7) && !isBug,'#059669')}" stroke-width="3.5" stroke-dasharray="${on(7) && !isBug?'0':'4 4'}" opacity="${op(on(6))}"/>
-            <circle cx="635" cy="${yMain}" r="8.5" fill="${stroke(on(7) && !isBug,'#059669')}"/>
-            <text x="606" y="14" font-size="9.5" font-weight="900" fill="${on(7) && !isBug?'#047857':'#94a3b8'}">🚀 v2.4.0 PROD</text>
+            <path d="M 548 ${yHomol} C 592 ${yHomol}, 602 ${yMain}, 652 ${yMain}" fill="none" stroke="${stroke(on(7) && !isBug,'#059669')}" stroke-width="3.5" stroke-dasharray="${on(7) && !isBug?'0':'4 4'}" opacity="${op(on(6))}"/>
+            <circle cx="652" cy="${yMain}" r="8.5" fill="${stroke(on(7) && !isBug,'#059669')}"/>
+            <text x="652" y="15" text-anchor="middle" font-size="9.5" font-weight="900" fill="${on(7) && !isBug?'#047857':'#94a3b8'}">🚀 v2.4.0 PROD</text>
 
             <!-- Hotfix path if active -->
             ${isHotfix ? `
-                <path d="M 635 ${yMain} Q 668 8, 695 ${yMain}" fill="none" stroke="#ea580c" stroke-width="3"/>
-                <circle cx="695" cy="${yMain}" r="7.5" fill="#ea580c"/>
-                <path d="M 695 ${yMain} L 695 ${yTeste}" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="3 3"/>
-                <circle cx="695" cy="${yHomol}" r="4.5" fill="#ea580c"/>
-                <circle cx="695" cy="${yTeste}" r="4.5" fill="#ea580c"/>
-                <text x="648" y="128" font-size="8.5" font-weight="900" fill="#c2410c">🚒 v2.4.1 + back-merge</text>
+                <path d="M 652 ${yMain} Q 688 10, 720 ${yMain}" fill="none" stroke="#ea580c" stroke-width="3"/>
+                <circle cx="720" cy="${yMain}" r="7.5" fill="#ea580c"/>
+                <path d="M 720 ${yMain} L 720 ${yTeste}" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="3 3"/>
+                <circle cx="720" cy="${yHomol}" r="4.5" fill="#ea580c"/>
+                <circle cx="720" cy="${yTeste}" r="4.5" fill="#ea580c"/>
+                <text x="768" y="136" text-anchor="end" font-size="9.5" font-weight="900" fill="#c2410c">🚒 v2.4.1 + back-merge</text>
             ` : ''}
         </svg>`;
     }
@@ -718,7 +723,7 @@ jobs:
                             <span class="fsf-env-title">💻 Máquina Dev 1</span>
                             <span class="fsf-env-pill" style="background:#f3e8ff;color:#6b21a8;">LOCAL</span>
                         </div>
-                        <div class="fsf-env-url">${t.dev1.branch}</div>
+                        <div class="fsf-env-url" title="${t.dev1.branch}">${t.dev1.branch}</div>
                         <div class="fsf-env-status">${t.dev1.status}</div>
                         <div class="fsf-env-who">📍 VS Code / Kiro · localhost:3000</div>
                     </div>
@@ -728,7 +733,7 @@ jobs:
                             <span class="fsf-env-title">💻 Máquina Dev 2</span>
                             <span class="fsf-env-pill" style="background:#e0e7ff;color:#3730a3;">LOCAL</span>
                         </div>
-                        <div class="fsf-env-url">${t.dev2.branch}</div>
+                        <div class="fsf-env-url" title="${t.dev2.branch}">${t.dev2.branch}</div>
                         <div class="fsf-env-status">${t.dev2.status}</div>
                         <div class="fsf-env-who">📍 Paralelo + Code Review (PR)</div>
                     </div>
@@ -736,9 +741,9 @@ jobs:
                     <div class="fsf-env-box ${isOn('teste') ? 'active c-teste ' + alertClass('teste') : ''}">
                         <div class="fsf-env-head">
                             <span class="fsf-env-title">🧪 Ambiente TESTE</span>
-                            <span class="fsf-env-pill" style="background:#e0f2fe;color:#0369a1;">${t.teste.ver}</span>
+                            <span class="fsf-env-pill" style="background:#e0f2fe;color:#0369a1;" title="${t.teste.ver}">${t.teste.ver}</span>
                         </div>
-                        <div class="fsf-env-url">teste.app.empresa.com</div>
+                        <div class="fsf-env-url" title="https://teste.app.empresa.com">teste.app.empresa.com</div>
                         <div class="fsf-env-status">${t.teste.status}</div>
                         <div class="fsf-env-who">🛡️ Máquina da QA testa AQUI (sem compilar!)</div>
                     </div>
@@ -746,9 +751,9 @@ jobs:
                     <div class="fsf-env-box ${isOn('homol') ? 'active c-homol' : ''}">
                         <div class="fsf-env-head">
                             <span class="fsf-env-title">🟠 Ambiente HOMOL</span>
-                            <span class="fsf-env-pill" style="background:#fef3c7;color:#b45309;">${t.homol.ver}</span>
+                            <span class="fsf-env-pill" style="background:#fef3c7;color:#b45309;" title="${t.homol.ver}">${t.homol.ver}</span>
                         </div>
-                        <div class="fsf-env-url">homol.app.empresa.com</div>
+                        <div class="fsf-env-url" title="https://homol.app.empresa.com">homol.app.empresa.com</div>
                         <div class="fsf-env-status">${t.homol.status}</div>
                         <div class="fsf-env-who">🧑‍💼 PO &amp; 🧭 PM fazem Aceite (UAT) aqui</div>
                     </div>
@@ -756,9 +761,9 @@ jobs:
                     <div class="fsf-env-box ${isOn('main') ? 'active c-main ' + alertClass('main') : ''}">
                         <div class="fsf-env-head">
                             <span class="fsf-env-title">🚀 Ambiente MAIN</span>
-                            <span class="fsf-env-pill" style="background:#d1fae5;color:#065f46;">${t.main.ver}</span>
+                            <span class="fsf-env-pill" style="background:#d1fae5;color:#065f46;" title="${t.main.ver}">${t.main.ver}</span>
                         </div>
-                        <div class="fsf-env-url">app.empresa.com 🔒</div>
+                        <div class="fsf-env-url" title="https://app.empresa.com">app.empresa.com 🔒</div>
                         <div class="fsf-env-status">${t.main.status}</div>
                         <div class="fsf-env-who">👥 Produção real · Branch protegida</div>
                     </div>
@@ -899,9 +904,9 @@ jobs:
                                     <div class="fsf-col-title">${col.name}</div>
                                     ${here ? `
                                         <div class="fsf-wi-card ${step.isBug ? 'bug' : ''}">
-                                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                            <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;">
                                                 <span style="font-size:0.68rem;font-weight:900;font-family:ui-monospace,monospace;color:${step.isBug ? '#be123c' : '#4f46e5'};">${step.isHotfix ? 'AB#1305' : 'AB#1234'}</span>
-                                                <span style="font-size:0.64rem;font-weight:800;color:#64748b;">${step.isHotfix ? 'Hotfix P0' : 'User Story'}</span>
+                                                <span style="font-size:0.62rem;font-weight:800;color:#64748b;white-space:nowrap;">${step.isHotfix ? 'Hotfix P0' : 'User Story'}</span>
                                             </div>
                                             <div style="font-size:0.76rem;font-weight:800;color:#0f172a;line-height:1.3;">${step.isHotfix ? 'Fix Erro 500 Pix (Prod)' : 'Checkout Pix Instantâneo'}</div>
                                             <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:2px;">
