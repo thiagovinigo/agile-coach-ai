@@ -230,4 +230,179 @@
 
         renderCards();
     };
+
+    // Hub Unificado de TODOS os downloads não-.md do portal (para Templates Oficiais)
+    window.renderAllPortalDownloadsHub = function (targetEl, config) {
+        if (!targetEl) return;
+        injectDownloadsStyles();
+
+        const cat = window.PORTAL_DOWNLOADS_CATALOG || {};
+        const topicLabels = {
+            'scrum-view': '🔵 Scrum',
+            'kanban-view': '🩵 Kanban',
+            'scrumban-view': '🔀 Scrumban',
+            'metricas-view': '📊 Métricas C-Level',
+            'po-view': '🧑‍💼 Product Owner',
+            'discovery-view': '🔍 Discovery',
+            'estimativas-view': '📏 Estimativas',
+            'agil-view': '🔄 Transf. Ágil',
+            'elite-view': '🏆 Time de Elite',
+            'facilitador-dinamicas-view': '📖 Facilitação',
+            'okrs-view': '🎯 OKRs',
+            'lean-pdca-view': '⚙️ Lean & PDCA',
+            'growth-analytics-view': '📈 Growth & Analytics',
+            'lideranca-pacc-view': '🧭 Liderança & PACC',
+            'gestao-hibrida-view': '🔄 Gestão Híbrida',
+            'hub-workshops-view': '🎓 Workshops Autorais'
+        };
+
+        const seenPaths = new Set();
+        const allItems = [];
+        Object.entries(cat).forEach(([vid, bundle]) => {
+            if (vid === 'tecnicas-facilitacao-view') return; // evita duplicar itens idênticos de facilitador-dinamicas-view
+            const topicName = topicLabels[vid] || vid;
+            (bundle.items || []).forEach(it => {
+                const key = it.path || it.driveUrl || it.title;
+                if (seenPaths.has(key)) return;
+                seenPaths.add(key);
+                allItems.push(Object.assign({}, it, { topicId: vid, topicName }));
+            });
+        });
+
+        const themeColor = (config && config.themeColor) || '#0078d4';
+        const localItems = allItems.filter(i => i.path);
+        const extCounts = { xlsx: 0, pptx: 0, pdf: 0, png: 0, docx: 0 };
+        localItems.forEach(i => {
+            const e = (i.ext || '').toLowerCase();
+            if (e === 'xlsx' || e === 'xls') extCounts.xlsx++;
+            else if (e === 'pptx' || e === 'ppt') extCounts.pptx++;
+            else if (e === 'pdf') extCounts.pdf++;
+            else if (e === 'png' || e === 'jpg') extCounts.png++;
+            else if (e === 'docx' || e === 'doc') extCounts.docx++;
+        });
+
+        let activeTopic = 'all';
+        let activeExt = 'all';
+        let query = '';
+
+        const topics = Object.keys(topicLabels).filter(id => allItems.some(i => i.topicId === id));
+
+        targetEl.innerHTML = `
+            <div class="pdl-wrap">
+                <div class="pdl-banner" style="border-color:${themeColor}66;">
+                    <div>
+                        <h2 class="pdl-banner-title">📦 Biblioteca Central de Downloads (Além dos .md)</h2>
+                        <p class="pdl-banner-sub">Todos os arquivos práticos reais prontos para baixar em 1 clique — <strong>planilhas Excel (.xlsx)</strong>, <strong>apresentações e dashboards (.pptx)</strong>, <strong>playbooks (.pdf)</strong>, <strong>boards visuais (.png)</strong> e <strong>documentos (.docx)</strong> organizados por tema.</p>
+                    </div>
+                    <div class="pdl-stats">
+                        <div class="pdl-stat"><div class="pdl-stat-num">${localItems.length}</div><div class="pdl-stat-lbl">Arquivos Reais</div></div>
+                        <div class="pdl-stat"><div class="pdl-stat-num">${extCounts.xlsx}</div><div class="pdl-stat-lbl">Excel</div></div>
+                        <div class="pdl-stat"><div class="pdl-stat-num">${extCounts.pptx}</div><div class="pdl-stat-lbl">PowerPoint</div></div>
+                        <div class="pdl-stat"><div class="pdl-stat-num">${extCounts.pdf}</div><div class="pdl-stat-lbl">PDFs</div></div>
+                        <div class="pdl-stat"><div class="pdl-stat-num">${extCounts.png + extCounts.docx}</div><div class="pdl-stat-lbl">Boards/Docs</div></div>
+                    </div>
+                </div>
+
+                <div class="pdl-toolbar" style="flex-direction:column; align-items:stretch;">
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+                        <div class="pdl-filters" data-role="hub-ext-filters">
+                            <button type="button" class="pdl-pill active" data-ext="all">🌟 Todos os Formatos (${allItems.length})</button>
+                            <button type="button" class="pdl-pill" data-ext="sheet">📊 Planilhas Excel (${extCounts.xlsx})</button>
+                            <button type="button" class="pdl-pill" data-ext="slide">📽️ Slides & Dashboards (${extCounts.pptx})</button>
+                            <button type="button" class="pdl-pill" data-ext="pdf">📕 PDFs & Playbooks (${extCounts.pdf})</button>
+                            <button type="button" class="pdl-pill" data-ext="visual">🖼️ Boards & Canvas PNG (${extCounts.png})</button>
+                            <button type="button" class="pdl-pill" data-ext="doc">📝 Word (.docx) (${extCounts.docx})</button>
+                            <button type="button" class="pdl-pill" data-ext="drive">☁️ Links Drive</button>
+                        </div>
+                        <input type="search" class="pdl-search" data-role="hub-search" placeholder="Buscar por nome, formato ou tema..." />
+                    </div>
+                    <div class="pdl-filters" data-role="hub-topic-filters" style="padding-top:6px; border-top:1px solid #f1f5f9;">
+                        <button type="button" class="pdl-pill active" data-topic="all">Todos os Temas</button>
+                        ${topics.map(tid => `<button type="button" class="pdl-pill" data-topic="${tid}">${topicLabels[tid]}</button>`).join('')}
+                    </div>
+                </div>
+
+                <div class="pdl-grid" data-role="hub-grid"></div>
+            </div>
+        `;
+
+        const grid = targetEl.querySelector('[data-role="hub-grid"]');
+        const extFilters = targetEl.querySelector('[data-role="hub-ext-filters"]');
+        const topicFilters = targetEl.querySelector('[data-role="hub-topic-filters"]');
+        const searchEl = targetEl.querySelector('[data-role="hub-search"]');
+
+        function renderHub() {
+            const q = query.trim().toLowerCase();
+            const filtered = allItems.filter(it => {
+                const isDriveOnly = !it.path && !!it.driveUrl;
+                const meta = extMeta(it.ext, isDriveOnly);
+                if (activeExt !== 'all' && meta.group !== activeExt) return false;
+                if (activeTopic !== 'all' && it.topicId !== activeTopic) return false;
+                if (q) {
+                    const hay = `${it.title || ''} ${it.desc || ''} ${it.when || ''} ${it.tag || ''} ${it.topicName || ''} ${it.ext || ''}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="pdl-empty" style="grid-column:1/-1;">Nenhum arquivo encontrado para esse filtro.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(it => {
+                const isDriveOnly = !it.path && !!it.driveUrl;
+                const meta = extMeta(it.ext, isDriveOnly);
+                const filename = it.path ? it.path.split('/').pop() : '';
+                const canPreview = it.path && /\.(pdf|png|jpg|jpeg|svg)$/i.test(it.path);
+                return `
+                    <div class="pdl-card">
+                        <div style="display:flex; flex-direction:column; gap:10px;">
+                            <div class="pdl-card-top">
+                                <div class="pdl-ext-icon" style="background:${meta.bg}; color:${meta.fg}; border:1px solid ${meta.fg}25;">${meta.icon}</div>
+                                <div style="min-width:0; flex:1;">
+                                    <h3 class="pdl-card-title">${esc(it.title)}</h3>
+                                    <div class="pdl-badges">
+                                        <span class="pdl-badge" style="background:${meta.bg}; color:${meta.fg};">${meta.label}</span>
+                                        <span class="pdl-badge" style="background:#e0f2fe; color:#0369a1;">${esc(it.topicName)}</span>
+                                        ${it.size ? `<span class="pdl-badge" style="background:#f1f5f9; color:#475569;">${esc(it.size)}</span>` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="pdl-card-desc">${esc(it.desc)}</p>
+                            ${it.when ? `<div class="pdl-when" style="border-left-color:${themeColor};"><strong>Quando usar:</strong> ${esc(it.when)}</div>` : ''}
+                        </div>
+                        <div class="pdl-actions">
+                            ${it.path ? `
+                                <a class="pdl-btn pdl-btn-primary" style="background:${themeColor};" href="${esc(it.path)}" download="${esc(filename)}">⬇️ Baixar ${meta.label}</a>
+                                ${canPreview ? `<a class="pdl-btn pdl-btn-secondary" href="${esc(it.path)}" target="_blank" rel="noopener">👁️ Abrir</a>` : ''}
+                            ` : ''}
+                            ${it.driveUrl ? `<a class="pdl-btn ${isDriveOnly ? 'pdl-btn-drive' : 'pdl-btn-secondary'}" href="${esc(it.driveUrl)}" target="_blank" rel="noopener">☁️ Drive ↗</a>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        extFilters.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-ext]');
+            if (!btn) return;
+            activeExt = btn.getAttribute('data-ext');
+            extFilters.querySelectorAll('.pdl-pill').forEach(b => b.classList.toggle('active', b === btn));
+            renderHub();
+        });
+        topicFilters.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-topic]');
+            if (!btn) return;
+            activeTopic = btn.getAttribute('data-topic');
+            topicFilters.querySelectorAll('.pdl-pill').forEach(b => b.classList.toggle('active', b === btn));
+            renderHub();
+        });
+        searchEl.addEventListener('input', () => {
+            query = searchEl.value;
+            renderHub();
+        });
+
+        renderHub();
+    };
 })();

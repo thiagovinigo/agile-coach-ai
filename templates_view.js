@@ -6,30 +6,37 @@ document.addEventListener('DOMContentLoaded', () => {
         containerId: 'templates-view',
         kbColorKey: 'templates-view',
         enablePerItemInfographic: true,
-        title: 'Templates Oficiais (.md) — Produto, Engenharia & IA',
-        badge: '10 Templates Prontos · Flowgrammers & ECC',
+        title: 'Templates Oficiais & Biblioteca de Downloads',
+        badge: '10 Markdown (.md) + 85+ Arquivos (.xlsx · .pptx · .pdf · .png · .docx)',
         icon: '📄',
-        tagline: 'Documentação viva pronta para copiar, baixar e versionar diretamente nos repositórios do seu time',
-        description: 'Todos os <strong>10 templates oficiais em Markdown</strong> (CLAUDE.md, PRD, SPEC, User Stories, RFC, ADR, QA, Security, RCA e SKILL.md) agora com <strong>visualização renderizada ao vivo</strong>, download em 1 clique e <strong>Estúdio Memorex</strong>.',
+        tagline: 'Templates em Markdown (.md) prontos para versionar no Git + biblioteca completa de planilhas Excel, dashboards PowerPoint, PDFs e boards visuais',
+        description: 'Além dos <strong>10 templates oficiais em Markdown</strong> (CLAUDE.md, PRD, SPEC, User Stories, RFC, ADR, QA, Security, RCA e SKILL.md), agora você tem a aba <strong>📦 Biblioteca de Downloads</strong> reunindo todas as <strong>planilhas (.xlsx), dashboards (.pptx), playbooks (.pdf), docs (.docx) e boards (.png)</strong> de todos os temas do portal em um só lugar.',
         themeColor: '#0078d4',
         themeGradient: 'linear-gradient(135deg, #0c4a6e 0%, #0f172a 58%, #1e3a8a 100%)',
-        itemType: 'Templates Oficiais',
+        itemType: 'Templates & Downloads',
         commandPrefix: 'cp',
         pills: [
+            { text: '📦 85+ Arquivos (.xlsx · .pptx · .pdf · .png · .docx)' },
             { text: '📄 10 Templates Markdown (.md)' },
-            { text: '👀 Preview Renderizado ao Vivo' },
-            { text: '⬇️ Download Direto' },
+            { text: '⬇️ Download Direto em 1 Clique' },
             { text: '🤖 LLM-Friendly (CLAUDE.md & SKILL.md)' }
         ],
         tabs: [
+            { id: 'biblioteca', label: '📦 Biblioteca de Downloads (.xlsx / .pptx / .pdf / .png)' },
+            { id: 'all', label: '📄 Templates Markdown (.md) (10)' },
             { id: 'memorex', label: '🧠 Infográfico & Memorex' },
-            { id: 'all', label: '🌟 Todos os Templates (10)' },
             { id: '1. IA', label: '🤖 Cultura de IA (2)' },
             { id: '2. Produto', label: '🎯 Produto & Ágil (3)' },
             { id: '3. Engenharia', label: '🏗️ Engenharia (2)' },
             { id: '4. Qualidade', label: '🛡️ Qualidade & RCA (3)' },
             { id: 'cheatsheet', label: '🧭 Quando Usar Cada Template' }
         ],
+        customTabs: {
+            biblioteca: {
+                fullWidth: true,
+                render: (targetEl) => window.renderAllPortalDownloadsHub && window.renderAllPortalDownloadsHub(targetEl, { themeColor: '#0078d4' })
+            }
+        },
         data: {
             '1. IA & Skills (LLM-Friendly)': [
                 {

@@ -522,6 +522,60 @@
                     when: 'Acompanhamento de planos de ação saídos de Retrospectivas e A3.'
                 }
             ]
+        },
+
+        'growth-analytics-view': {
+            title: 'Kit Product Growth, PLG & Analytics — PDFs & Planilha',
+            subtitle: 'Guias práticos completos sobre Growth, PLG, Métricas, Aquisição, Otimização de Conversão (CRO) e Mapeamento de Métricas.',
+            items: [
+                { title: '01 · Introdução a Product Growth', path: 'downloads/growth/01_Introducao_Product_Growth.pdf', ext: 'pdf', size: '4,3 MB', tag: 'Fundamentos', desc: 'Bases do pensamento de Growth, funil AARRR e cultura de experimentação contínua.', when: 'Alinhamento inicial entre Produto, Marketing e Dados.' },
+                { title: '02 · Modelos de Growth', path: 'downloads/growth/02_Modelos_de_Growth.pdf', ext: 'pdf', size: '1,5 MB', tag: 'Modelos', desc: 'Comparativo de motores de crescimento (Loops virais, conteúdo, vendas e produto).', when: 'Escolha do modelo de crescimento adequado ao produto.' },
+                { title: '03 · Product-Led Growth (PLG)', path: 'downloads/growth/03_Product_Led_Growth_PLG.pdf', ext: 'pdf', size: '3,0 MB', tag: 'PLG', desc: 'Como usar o próprio produto como motor de aquisição, ativação e expansão (PQLs).', when: 'Desenho de onboarding self-service, trial e freemium.' },
+                { title: '04 · Métricas de Growth', path: 'downloads/growth/04_Metricas_de_Growth.pdf', ext: 'pdf', size: '6,0 MB', tag: 'Métricas', desc: 'Guia detalhado de North Star, Cohort Retention, LTV/CAC, Payback e ativação.', when: 'Construção do painel executivo de Product Analytics.' },
+                { title: '05 · Melhores Estratégias de Aquisição', path: 'downloads/growth/05_Estrategias_de_Aquisicao.pdf', ext: 'pdf', size: '8,4 MB', tag: 'Aquisição', desc: 'Mapeamento e otimização de canais orgânicos e pagos de aquisição sustentável.', when: 'Escala de aquisição após retenção estabilizada.' },
+                { title: '06 · Introdução à Otimização de Conversão (CRO)', path: 'downloads/growth/06_Otimizacao_de_Conversao_CRO.pdf', ext: 'pdf', size: '5,7 MB', tag: 'CRO & A/B', desc: 'Como diagnosticar quedas no funil, desenhar hipóteses e rodar testes A/B confiáveis.', when: 'Otimização de landing pages, cadastro e checkout.' },
+                { title: 'Planilha: Mapeamento das Métricas Entregáveis', path: 'downloads/growth/Mapeamento_Metricas_Entregaveis.xlsx', ext: 'xlsx', size: '54 KB', tag: 'Planilha', desc: 'Template em Excel para conectar entregáveis do produto às métricas de impacto no funil.', when: 'Planejamento trimestral de Produto & Analytics.' }
+            ]
+        },
+
+        'lideranca-pacc-view': {
+            title: 'Kit Liderança Ágil, PACC (6 Canvas) & Modern Agile',
+            subtitle: 'Os 6 Canvas visuais do PACC prontos para Miro, Assessment Modern Agile, Regras RTE em Escala e Painéis de Autoconhecimento.',
+            items: [
+                { title: '01 · PACC Canvas 5W2H', path: 'downloads/lideranca/01_PACC_Canvas_5W2H.png', ext: 'png', size: '42 KB', tag: 'PACC', desc: 'Canvas visual prático para transformar planos estratégicos em ações claras com dono e prazo.', when: 'Fechamento de workshops e alinhamento de planos de ação.' },
+                { title: '02 · PACC Job Description Vivo', path: 'downloads/lideranca/02_PACC_Job_Description.png', ext: 'png', size: '40 KB', tag: 'PACC', desc: 'Template visual para alinhar expectativas reais de papéis sem engessar colaboração.', when: 'Onboarding e reestruturação de lideranças/squads.' },
+                { title: '03 · PACC Agile Project Canvas', path: 'downloads/lideranca/03_PACC_Agile_Project_Canvas.png', ext: 'png', size: '47 KB', tag: 'PACC', desc: 'Mural de 1 página consolidando visão, premissas, entregas, riscos e restrições.', when: 'Kick-off de iniciativas e projetos estratégicos.' },
+                { title: '04 · PACC Alinhamento de Papéis', path: 'downloads/lideranca/04_PACC_Alinhamento_de_Papeis.png', ext: 'png', size: '41 KB', tag: 'PACC', desc: 'Quadro visual para eliminar zonas cinzentas entre PO, Agile Coach, Tech Lead e Gestor.', when: 'Resolução de sobreposição de papéis em squads.' },
+                { title: '05 · PACC Alinhamento Executivo', path: 'downloads/lideranca/05_PACC_Alinhamento_Executivo.png', ext: 'png', size: '53 KB', tag: 'Executivo', desc: 'Canvas para pactuar patrocínio, métricas e governança com a diretoria.', when: 'Abertura de transformações ágeis com C-Level.' },
+                { title: '06 · PACC Assessment Talent Canvas', path: 'downloads/lideranca/06_PACC_Assessment_Talent_Canvas.png', ext: 'png', size: '46 KB', tag: 'PDI & Coaching', desc: 'Canvas de desenvolvimento individual (fortalezas, gaps e próximos passos de carreira).', when: 'Sessões 1:1 de coaching e ciclos de PDI.' },
+                { title: 'Assessment Modern Agile (Planilha)', path: 'downloads/lideranca/Assessment_Modern_Agile.xlsx', ext: 'xlsx', size: '1,1 MB', tag: 'Modern Agile', desc: 'Planilha completa para medir os 4 princípios do Modern Agile em times e lideranças.', when: 'Diagnóstico cultural trimestral de segurança e valor.' },
+                { title: 'Regras RTE — Agilidade em Escala', path: 'downloads/lideranca/Regras_RTE_Agilidade_Escala.xlsx', ext: 'xlsx', size: '243 KB', tag: 'Escala / RTE', desc: 'Guia estruturado em planilha de práticas, cadências e governança para Release Train Engineers.', when: 'Coordenação de múltiplas squads e PI/QBR Planning.' },
+                { title: 'PACC — Painéis de Autoconhecimento', path: 'downloads/lideranca/PACC_Autoconhecimento_Paineis.pdf', ext: 'pdf', size: '127 KB', tag: 'Coaching', desc: 'Guia prático de consolidação de autoconhecimento para líderes e Agile Coaches.', when: 'Jornadas de desenvolvimento de liderança servidora.' }
+            ]
+        },
+
+        'gestao-hibrida-view': {
+            title: 'Kit Requisitos, ROAM Board & Gestão Híbrida',
+            subtitle: 'Planilhas comparativas de Engenharia de Requisitos × Ágil, Template ROAM Board em 4 Etapas e Playbook para Infra, Telecom e Segurança.',
+            items: [
+                { title: 'Comparativo: Engenharia de Requisitos (RUP/UC) × Ágil', path: 'downloads/hibrido/Comparativo_Engenharia_Requisitos_x_Agil.xlsx', ext: 'xlsx', size: '5 KB', tag: 'Requisitos', desc: 'Tabela comparativa prática usando cenário real de eSocial entre Engenharia de Requisitos e Épicos/Features/Stories.', when: 'Treinamentos de transição para analistas de negócio e PMO.' },
+                { title: 'Template ROAM Board (4 Etapas de Risco)', path: 'downloads/hibrido/Template_ROAM_Board_4_Etapas.xlsx', ext: 'xlsx', size: '12 KB', tag: 'ROAM Board', desc: 'Planilha editável e limpa para classificar riscos em Resolved, Owned, Accepted e Mitigated.', when: 'PI Planning, Inceptions e comitês executivos de risco.' },
+                { title: 'Programa de Capacitação Ágil: Infra, Telecom & Segurança', path: 'downloads/hibrido/Programa_Agilidade_Infra_Telecom_Seguranca.pdf', ext: 'pdf', size: '341 KB', tag: 'Infra & Sec', desc: 'Roteiro completo de adoção de Kanban, Classes de Serviço e ITIL v4 em times operacionais.', when: 'Transformação ágil de equipes de infraestrutura e segurança.' },
+                { title: '4 Passos para Resolver Problemas Complexos em Projetos', path: 'downloads/hibrido/4_Passos_Resolver_Problemas_Complexos.pdf', ext: 'pdf', size: '1,1 MB', tag: 'Resolução', desc: 'Guia prático de abordagem sistêmica para destravar projetos corporativos complexos.', when: 'Diagnóstico e turnaround de projetos críticos.' }
+            ]
+        },
+
+        'hub-workshops-view': {
+            title: 'Kit Completo dos 4 Workshops Autorais & Inception',
+            subtitle: 'Decks completos em PDF/PPTX e Caderno do Facilitador prontos para apresentar ou adaptar para sua empresa.',
+            items: [
+                { title: 'Workshop: O Papel do Agilista (Deck Completo)', path: 'downloads/workshops/Workshop_O_Papel_do_Agilista.pdf', ext: 'pdf', size: '1,2 MB', tag: 'Agilista', desc: 'Apresentação completa v67 desmistificando o papel estratégico do Agile Master / Agile Coach.', when: 'Alinhamento de expectativas com squads, POs e gestores.' },
+                { title: 'Workshop: Cadências Ágeis (Deck Completo)', path: 'downloads/workshops/Workshop_Agilista_Cadencias.pdf', ext: 'pdf', size: '2,0 MB', tag: 'Cadências', desc: 'Apresentação v9 cobrindo propósito, entradas, saídas e faxina de reuniões nas squads.', when: 'Reestruturação de ritos e combate ao excesso de reuniões.' },
+                { title: 'Workshop: Gestão Visual na Prática (Deck)', path: 'downloads/workshops/Workshop_Gestao_Visual.pdf', ext: 'pdf', size: '1,9 MB', tag: 'Gestão Visual', desc: 'Slides completos sobre design de quadros claros, sinalização de bloqueios, aging e WIP.', when: 'Workshops de evolução de quadros Jira, TFS ou Miro.' },
+                { title: 'Caderno do Facilitador — Inception', path: 'downloads/workshops/Caderno_do_Facilitador_Inception.pdf', ext: 'pdf', size: '562 KB', tag: 'Inception', desc: 'Guia passo a passo do facilitador cobrindo preparação, dinâmicas, timing e fechamento de MVP.', when: 'Preparação e condução ao vivo de Inceptions.' },
+                { title: 'Deck: Como Facilitar uma Inception', path: 'downloads/workshops/Deck_Facilitar_Inception.pdf', ext: 'pdf', size: '686 KB', tag: 'Inception', desc: 'Slides visuais de apoio para conduzir participantes pelas etapas da Inception.', when: 'Abertura e facilitação de sessões de Concepção/MVP.' },
+                { title: 'Apresentação Editável: Transformação Ágil (PPTX)', path: 'downloads/workshops/Apresentacao_Transformacao_Agil.pptx', ext: 'pptx', size: '1,7 MB', tag: 'Editável PPTX', desc: 'Deck PowerPoint 100% editável sobre cultura, pilares e jornada de Transformação Ágil.', when: 'Palestras executivas e treinamentos corporativos.' }
+            ]
         }
     };
 })();
