@@ -44,6 +44,8 @@
             .fsf-btn-bug.active, .fsf-btn-bug:hover { background: #e11d48; border-color: #e11d48; color: #fff; }
             .fsf-btn-hotfix { background: #fff7ed; border-color: #fdba74; color: #c2410c; }
             .fsf-btn-hotfix.active, .fsf-btn-hotfix:hover { background: #ea580c; border-color: #ea580c; color: #fff; }
+            .fsf-btn-coop { background: #f5f3ff; border-color: #c4b5fd; color: #6d28d9; }
+            .fsf-btn-coop.active, .fsf-btn-coop:hover { background: #7c3aed; border-color: #7c3aed; color: #fff; }
             .fsf-speed-select {
                 border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; padding: 6px 9px; border-radius: 9px;
                 font-size: 0.74rem; font-weight: 800; font-family: inherit; cursor: pointer;
@@ -148,6 +150,7 @@
             }
             .fsf-transfer-banner.bug { background: linear-gradient(90deg, #881337 0%, #be123c 100%); border-color: #fda4af; }
             .fsf-transfer-banner.hotfix { background: linear-gradient(90deg, #7c2d12 0%, #ea580c 100%); border-color: #fdba74; }
+            .fsf-transfer-banner.coop { background: linear-gradient(90deg, #4c1d95 0%, #7c3aed 100%); border-color: #c4b5fd; }
             .fsf-transfer-flow {
                 display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.82rem; font-weight: 900;
             }
@@ -593,6 +596,31 @@
         boardReason: 'Hotfix AB#1305 publicado direto em MAIN (v2.4.1) e sincronizado de volta em homol e teste.'
     };
 
+    const COOP_PR_STEP = {
+        num: '🤝', short: '4 Cards no PR', env: 'PR CONJUNTO (DRAFT)', envClass: '', isCoop: true,
+        title: '🤝 Cenário Real: Dev 1 abriu Draft PR e aguarda commits do Dev 2 (4 Cards juntos)',
+        desc: 'Por que 4 cards precisam ir juntos? Quando há dependência técnica forte (ex: AB#1234 Banco + AB#1235 API do Dev 1 dependem de AB#1236 Tela + AB#1237 Webhook do Dev 2) e subir só metade quebraria o ambiente TESTE! Dev 1 abre o PR como DRAFT (Rascunho — merge travado) na branch compartilhada; Dev 2 puxa a MESMA branch, commita os cards dele e dá push → o mesmo PR se atualiza com os 4 cards e vai em 1 único merge para TESTE!',
+        transfer: { from: '💻 Dev 1 (AB#1234+35) + 💻 Dev 2 (AB#1236+37)', arrow: 'somam commits no mesmo Draft PR #45 →', to: '🧪 Branch TESTE (4 cards juntos!)', note: 'Draft PR trava o merge até os 4 cards entrarem!' },
+        activeMachines: ['dev1', 'dev2'], activeServers: ['teste'],
+        machines: {
+            dev1: { app: 'VS Code · Draft PR #45', screen: 'branch: feat/pix-completo\n✅ Commitou AB#1234 (Banco)\n✅ Commitou AB#1235 (API)\n📝 Abriu PR #45 como DRAFT\n⏳ Aguardando push do Dev 2!', action: 'Abriu Draft PR (bloqueia merge antes da hora).', card: '📝 Draft PR #45 (AB#1234+1235)' },
+            dev2: { app: 'VS Code · Mesma Branch', screen: '$ git fetch origin\n$ git checkout feat/pix-completo\n✅ Commitou AB#1236 (Tela)\n✅ Commitou AB#1237 (Webhook)\n$ git push → PR #45 atualizado!', action: 'Puxou a MESMA branch e adicionou seus 2 cards!', card: '📤 Somou AB#1236+1237 no PR #45' },
+            qa:   { app: 'Azure Boards · Fila QA', screen: 'Vê PR #45 em modo DRAFT.\nAguarda os 4 cards juntos\nentrarem em TESTE p/ validar\na jornada Pix inteira!', action: 'Só recebe quando os 4 cards funcionarem juntos.', card: 'Aguardando pacote dos 4 cards' },
+            popm: { app: 'Azure DevOps Boards', screen: '🔗 4 cards no mesmo PR #45:\nAB#1234 · AB#1235 · AB#1236 · AB#1237\n🏷️ Tag: #draft-pr #entrega-conjunta', action: 'Vê que os 4 cards sobem juntos sem quebrar nada.', card: '4 cards vinculados ao PR #45' }
+        },
+        servers: {
+            teste: { ver: 'Aguardando Merge', status: '🔒 Protegido enquanto PR #45 está em DRAFT. Receberá os 4 cards juntos ao tirar de Draft + Merge!' },
+            homol: { ver: 'v2.3.0 🛡️', status: 'Intacto na v2.3.0.' },
+            main:  { ver: 'v2.3.0 🛡️', status: 'Produção intacta na v2.3.0.' }
+        },
+        whyMatters: '1) Use DRAFT PR quando o Dev 1 termina a parte dele e precisa esperar o Dev 2 — ninguém mergeia por engano antes da hora! 2) Dica de times maduros: se juntar 4 cards deixar o PR grande demais, prefira subir 1 card por PR protegido por uma Feature Flag (funcionalidade desligada até os 4 cards chegarem).',
+        branch: 'Draft PR #45: feat/pix-completo (4 cards) → teste', gitStage: 3,
+        gitCmd: '# 1) Dev 1 cria branch compartilhada, sobe AB#1234 + AB#1235 e abre PR como DRAFT:\ngit checkout -b feat/pix-completo && git push -u origin feat/pix-completo\ngh pr create --draft --base teste --title "feat(pix): entrega completa AB#1234 AB#1235 AB#1236 AB#1237"\n\n# 2) Dev 2 puxa a MESMA branch, commita AB#1236 + AB#1237 e dá push (atualiza o PR #45 sozinho!):\ngit fetch origin && git checkout feat/pix-completo && git pull\ngit commit -m "feat(pix): tela e webhook AB#1236 AB#1237" && git push\n\n# 3) Os 4 cards estão juntos → Tiram de Draft → CI Verde ✅ → Merge único em TESTE!',
+        kiroDesc: 'Kiro vincula os 4 cards (AB#1234, AB#1235, AB#1236, AB#1237) ao mesmo PR #45 e move todos juntos no Merge.',
+        tags: ['draft-pr', '4-cards-juntos', 'dev1+dev2'], boardCol: 'review', dev2Col: 'review',
+        boardReason: 'PR #45 em DRAFT une os cards do Dev 1 (AB#1234+35) e Dev 2 (AB#1236+37) em 4. Code Review até ambos finalizarem!'
+    };
+
     const ENV_MATRIX = [
         {
             icon: '💻', name: 'Máquina Local (Dev 1 e Dev 2)', branch: 'feat/AB#xxxx ou fix/AB#xxxx', color: '#7c3aed',
@@ -755,7 +783,7 @@
                     ${renderMonitor('popm', '🧑‍💼 PO & PM', 'm-popm', true)}
                 </div>
 
-                <div class="fsf-transfer-banner ${step.isBug ? 'bug' : (step.isHotfix ? 'hotfix' : '')}">
+                <div class="fsf-transfer-banner ${step.isBug ? 'bug' : (step.isHotfix ? 'hotfix' : (step.isCoop ? 'coop' : ''))}">
                     <div class="fsf-transfer-flow">
                         <span style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.06em;color:#cbd5e1;">MOVIMENTO AGORA:</span>
                         <span class="fsf-transfer-node">${step.transfer.from}</span>
@@ -843,7 +871,11 @@
         }
 
         function renderSim() {
-            const step = state.mode === 'bug' ? BUG_QA_STEP : (state.mode === 'hotfix' ? HOTFIX_STEP : STEPS[state.idx]);
+            const step = state.mode === 'bug'
+                ? BUG_QA_STEP
+                : (state.mode === 'hotfix'
+                    ? HOTFIX_STEP
+                    : (state.mode === 'coop' ? COOP_PR_STEP : STEPS[state.idx]));
             const isSpecial = state.mode !== 'normal';
             const pct = isSpecial ? 100 : Math.round(((state.idx + 1) / STEPS.length) * 100);
 
@@ -864,6 +896,7 @@
                             <button class="fsf-btn" id="fsf-prev">← Anterior</button>
                             <button class="fsf-btn" id="fsf-next">Próximo →</button>
                             <button class="fsf-btn" id="fsf-reset" title="Voltar ao Passo 01">↺</button>
+                            <button class="fsf-btn fsf-btn-coop ${state.mode === 'coop' ? 'active' : ''}" id="fsf-coop">${state.mode === 'coop' ? '✓ Fluxo Normal' : '🤝 4 Cards no PR (Dev 1+2)'}</button>
                             <button class="fsf-btn fsf-btn-bug ${state.mode === 'bug' ? 'active' : ''}" id="fsf-bug">${state.mode === 'bug' ? '✓ Fluxo Normal' : '🐛 Bug em QA'}</button>
                             <button class="fsf-btn fsf-btn-hotfix ${state.mode === 'hotfix' ? 'active' : ''}" id="fsf-hotfix">${state.mode === 'hotfix' ? '✓ Fluxo Normal' : '🚒 Hotfix Prod'}</button>
                         </div>
@@ -935,10 +968,10 @@
                                     ${here1 ? `
                                         <div class="fsf-wi-card ${step.isBug ? 'bug' : ''}">
                                             <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;">
-                                                <span style="font-size:0.68rem;font-weight:900;font-family:ui-monospace,monospace;color:${step.isBug ? '#be123c' : '#4f46e5'};">${step.isHotfix ? 'AB#1305' : 'AB#1234'}</span>
+                                                <span style="font-size:0.68rem;font-weight:900;font-family:ui-monospace,monospace;color:${step.isBug ? '#be123c' : '#4f46e5'};">${step.isHotfix ? 'AB#1305' : (step.isCoop ? 'AB#1234 + #1235' : 'AB#1234')}</span>
                                                 <span style="font-size:0.62rem;font-weight:800;color:#64748b;white-space:nowrap;">Dev 1</span>
                                             </div>
-                                            <div style="font-size:0.74rem;font-weight:800;color:#0f172a;line-height:1.3;">${step.isHotfix ? 'Hotfix Erro 500 Pix' : 'Checkout Pix'}</div>
+                                            <div style="font-size:0.74rem;font-weight:800;color:#0f172a;line-height:1.3;">${step.isHotfix ? 'Hotfix Erro 500 Pix' : (step.isCoop ? 'Banco + API Pix (PR #45)' : 'Checkout Pix')}</div>
                                             <div style="display:flex;gap:3px;flex-wrap:wrap;margin-top:2px;">
                                                 ${step.tags.map(tg => `<span class="fsf-tag ${step.isBug ? 'err' : (step.isHotfix ? 'warn' : (col.id === 'done' ? 'ok' : ''))}" style="font-size:0.61rem;padding:1px 5px;">${tg}</span>`).join('')}
                                             </div>
@@ -947,10 +980,10 @@
                                     ${here2 ? `
                                         <div class="fsf-wi-card dev2">
                                             <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
-                                                <span style="font-size:0.66rem;font-weight:900;font-family:ui-monospace,monospace;color:#0f766e;">AB#1235</span>
+                                                <span style="font-size:0.66rem;font-weight:900;font-family:ui-monospace,monospace;color:#0f766e;">${step.isCoop ? 'AB#1236 + #1237' : 'AB#1235'}</span>
                                                 <span style="font-size:0.6rem;font-weight:800;color:#0f766e;">Dev 2</span>
                                             </div>
-                                            <div style="font-size:0.71rem;font-weight:800;color:#134e4a;line-height:1.25;">Webhook Pagto</div>
+                                            <div style="font-size:0.71rem;font-weight:800;color:#134e4a;line-height:1.25;">${step.isCoop ? 'Tela + Webhook (mesmo PR #45)' : 'Webhook Pagto'}</div>
                                         </div>
                                     ` : ''}
                                     ${!here1 && !here2 ? '<div style="font-size:0.7rem;color:#94a3b8;font-style:italic;margin-top:auto;">—</div>' : ''}
@@ -985,6 +1018,11 @@
                 stopPlay();
                 state.mode = 'normal';
                 state.idx = 0;
+                renderSim();
+            });
+            bodyEl.querySelector('#fsf-coop').addEventListener('click', () => {
+                stopPlay();
+                state.mode = state.mode === 'coop' ? 'normal' : 'coop';
                 renderSim();
             });
             bodyEl.querySelector('#fsf-bug').addEventListener('click', () => {
@@ -1074,6 +1112,14 @@
                         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;font-size:0.8rem;line-height:1.55;">
                             <strong>4. E se der erro urgente em Produção (main) hoje?</strong><br/>
                             Fazemos um <strong>Hotfix</strong>: branch <code>hotfix/AB#xxxx</code> saindo direto de <code>main</code> → correção cirúrgica → PR para <code>main</code> → deploy emergencial + <strong>back-merge</strong> obrigatório em <code>homol</code> e <code>teste</code>.
+                        </div>
+                        <div style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:12px;padding:12px 14px;font-size:0.8rem;line-height:1.55;">
+                            <strong>5. Por que às vezes Dev 1 abre PR e espera commit do Dev 2 (4 cards juntos)?</strong><br/>
+                            Quando os 4 cards têm <strong>dependência técnica direta</strong> (ex: Banco + API do Dev 1 e Tela + Webhook do Dev 2) e subir só metade quebraria o ambiente <code>teste</code>. Dev 1 abre um <strong>Draft PR (Rascunho)</strong> para travar o merge; Dev 2 puxa a <strong>mesma branch</strong>, commita os cards dele e dá <code>git push</code> → o PR atualiza sozinho e os 4 cards sobem juntos em 1 merge!
+                        </div>
+                        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px 14px;font-size:0.8rem;line-height:1.55;">
+                            <strong>6. Como evitar PR gigante de 4 cards quando a squad amadurecer?</strong><br/>
+                            Usando <strong>Feature Flag</strong> (uma "chavinha" desligada em código, ex: <code>pix_enabled = false</code>)! Assim cada Dev sobe <strong>1 card por PR pequeno e rápido</strong> sem quebrar nada, e o time só liga a chavinha quando todos os 4 cards estiverem prontos.
                         </div>
                     </div>
                 </div>
