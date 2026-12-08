@@ -257,6 +257,14 @@ window.onerror = function(msg, url, line, col, error) {
                     <a href="#kanban" class="nav-item" data-target="kanban-view">
                         <span class="icon">🩵</span> Guia Kanban
                     </a>
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding-right: 10px;">
+                        <a href="#kanban-game" class="nav-item" data-target="kanban-game-view" style="color: #0ea5e9; font-weight: bold; flex: 1;">
+                            <span class="icon">🎮</span> Kanban Game (Scrumban)
+                        </a>
+                        <a href="kanban-game/index.html" target="_blank" rel="noopener noreferrer" title="Abrir Kanban Game em Nova Aba" style="text-decoration: none; color: #0ea5e9; font-size: 15px;">
+                            ↗️
+                        </a>
+                    </div>
                     <a href="#scrum" class="nav-item" data-target="scrum-view">
                         <span class="icon">🔵</span> Scrum
                     </a>
@@ -378,6 +386,7 @@ window.onerror = function(msg, url, line, col, error) {
                 </div>
                 <div id="apresentacao-view" class="view kb-view"><div class="kb-content-container" id="kb-apresentacao"></div></div>
                 <div id="kanban-view" class="view kb-view"></div>
+                <div id="kanban-game-view" class="view" style="margin: -32px; padding: 0;"></div>
                 <div id="scrum-view" class="view kb-view"></div>
                 <div id="scrumban-view" class="view kb-view"></div>
                 <div id="po-view" class="view kb-view"></div>
@@ -445,7 +454,8 @@ window.onerror = function(msg, url, line, col, error) {
     <script src="portal_downloads_studio.js?v=20261208v3"></script>
     <script src="portal_downloads_catalog.js?v=20261208v3"></script>
     <script src="fluxo_squad_cicd_simulator.js?v=20261208v6"></script>
-    <script src="shared_tool_view.js?v=20261208v6"></script>
+    <script src="kanban_game_view.js?v=20261208v7"></script>
+    <script src="shared_tool_view.js?v=20261208v7"></script>
     <script src="portal_master_index.js?v=20261203v5"></script>
     <script src="kb_modern_views.js?v=20261201v5"></script>
     <script src="okrs_lean_views.js?v=20261208v2"></script>

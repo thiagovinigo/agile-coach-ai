@@ -227,6 +227,18 @@ window.createStandardToolView = function(config) {
         }
     }
 
+    // Auto-inject "🎮 Kanban Game (Jogar Agora)" from thiagovinigo/kanbangame into Kanban & Scrumban views
+    const KANBAN_GAME_VIEWS = ['kanban-view', 'scrumban-view'];
+    if (KANBAN_GAME_VIEWS.includes(config.containerId) && !effectiveCustomTabs.kanbangame && window.renderKanbanGameEmbed) {
+        effectiveCustomTabs.kanbangame = {
+            fullWidth: true,
+            render: (targetEl) => window.renderKanbanGameEmbed(targetEl, { standalone: false })
+        };
+        if (!effectiveTabs.some(t => t.id === 'kanbangame')) {
+            effectiveTabs.push({ id: 'kanbangame', label: '🎮 Kanban Game (Jogar Agora)' });
+        }
+    }
+
     // Hero Header Component
     const hero = document.createElement('div');
     hero.className = 'tool-hero';

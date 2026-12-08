@@ -5,7 +5,7 @@
       "src": "api/index.py",
       "use": "@vercel/python",
       "config": {
-        "excludeFiles": "{interfaces-ia/**,aidlc/**,hyperframes/**,tools/**,claude-trading-skills/**,slides-3d/**,contexto/**,images/**,assets/**,strix/**,graphify/**,project-nomad/**,21st-sdk/**,jev/**,context7/**,banana-slides/**,openwiki/**,nj-mmo/**,flow-reels/**,demos-rag/**,demos-cicd/**,demos-scraping/**,agent-skills/**,pm-skills-claude-code/**,flowgrammers-skills-main/**,templates/**,spec-driven/**,ruflo/**,discovery-ia/**}"
+        "excludeFiles": "{interfaces-ia/**,aidlc/**,hyperframes/**,tools/**,claude-trading-skills/**,slides-3d/**,contexto/**,images/**,assets/**,strix/**,graphify/**,project-nomad/**,21st-sdk/**,jev/**,context7/**,banana-slides/**,openwiki/**,nj-mmo/**,flow-reels/**,demos-rag/**,demos-cicd/**,demos-scraping/**,agent-skills/**,pm-skills-claude-code/**,flowgrammers-skills-main/**,templates/**,spec-driven/**,ruflo/**,discovery-ia/**,kanban-game/**,downloads/**}"
       }
     },
     {
@@ -130,6 +130,14 @@
     },
     {
       "src": "interfaces-ia/**/*",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "kanban-game/**/*",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "downloads/**/*",
       "use": "@vercel/static"
     }
   ],
