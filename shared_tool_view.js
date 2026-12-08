@@ -202,6 +202,19 @@ window.createStandardToolView = function(config) {
         }
     }
 
+    // Auto-inject official "📥 Materiais & Downloads" tab for modules registered in window.PORTAL_DOWNLOADS_CATALOG
+    const resolvedDownloads = (window.PORTAL_DOWNLOADS_CATALOG && window.PORTAL_DOWNLOADS_CATALOG[config.containerId]) || null;
+    if (resolvedDownloads && resolvedDownloads.items && resolvedDownloads.items.length > 0 && !effectiveCustomTabs.downloads && window.renderPortalDownloadsTab) {
+        effectiveCustomTabs.downloads = {
+            fullWidth: true,
+            render: (targetEl) => window.renderPortalDownloadsTab(targetEl, resolvedDownloads, config)
+        };
+        if (!effectiveTabs.some(t => t.id === 'downloads')) {
+            const dlTab = { id: 'downloads', label: `📥 Materiais & Downloads (${resolvedDownloads.items.length})` };
+            effectiveTabs.push(dlTab);
+        }
+    }
+
     // Hero Header Component
     const hero = document.createElement('div');
     hero.className = 'tool-hero';
