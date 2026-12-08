@@ -215,6 +215,18 @@ window.createStandardToolView = function(config) {
         }
     }
 
+    // Auto-inject "🎬 Fluxo Squad (Git + Actions + Azure + Kiro)" simulator in TFS, Kiro & CI/CD views
+    const SQUAD_FLOW_VIEWS = ['tfs-view', 'kiro-doc-view', 'demos-cicd-view'];
+    if (SQUAD_FLOW_VIEWS.includes(config.containerId) && !effectiveCustomTabs.squadflow && window.renderSquadCicdFlowSimulator) {
+        effectiveCustomTabs.squadflow = {
+            fullWidth: true,
+            render: (targetEl) => window.renderSquadCicdFlowSimulator(targetEl)
+        };
+        if (!effectiveTabs.some(t => t.id === 'squadflow')) {
+            effectiveTabs.push({ id: 'squadflow', label: '🎬 Fluxo Squad (Git · Actions · Azure · Kiro)' });
+        }
+    }
+
     // Hero Header Component
     const hero = document.createElement('div');
     hero.className = 'tool-hero';
