@@ -465,6 +465,63 @@
                     when: 'Ensaio e condução ao vivo de workshops estruturados.'
                 }
             ]
+        },
+
+        'okrs-view': {
+            title: 'Kit Prático de OKRs — Planilhas, Templates & OKR Canvas',
+            subtitle: 'Ferramentas editáveis prontas para desenhar, acompanhar semanalmente e pontuar OKRs de empresa, tribos e squads.',
+            items: [
+                {
+                    title: 'Ferramenta Completa de Gestão de OKR',
+                    path: 'downloads/okrs/Ferramenta_Gestao_OKR.xlsx', ext: 'xlsx', size: '332 KB', tag: 'Gestão OKR',
+                    desc: 'Planilha estruturada com acompanhamento semanal de Key Results, progresso automático e visão executiva.',
+                    when: 'Check-ins semanais e consolidação de progresso trimestral.'
+                },
+                {
+                    title: 'Template Estratégico de OKRs (Empresa → Squad)',
+                    path: 'downloads/okrs/Template_OKRs_Estrategico.xlsx', ext: 'xlsx', size: '123 KB', tag: 'Cascateamento',
+                    desc: 'Modelo limpo de cascateamento de Objetivos, Key Results, baselines, metas e responsáveis.',
+                    when: 'Planejamento trimestral e alinhamento horizontal entre squads.'
+                },
+                {
+                    title: 'OKR Canvas (Google Drawing Vivo no Drive)',
+                    driveUrl: 'https://docs.google.com/drawings/d/1WGYa9fRKdNjBArL4efk-J5MEZ1UrQo7Qwh3FYB9OH4o/edit',
+                    ext: 'drive', tag: 'Canvas',
+                    desc: 'Canvas visual em 1 página no Google Drive para cocriar Objetivo, KRs, Guardrails e iniciativas com o time.',
+                    when: 'Workshops de definição de OKRs na semana anterior ao trimestre.'
+                }
+            ]
+        },
+
+        'lean-pdca-view': {
+            title: 'Kit Científico Lean, PDCA, A3 & TASC',
+            subtitle: 'Planilhas e playbooks prontos para rodar análises de causa raiz (TASC), Relatórios A3 e ciclos PDCA que saem do papel.',
+            items: [
+                {
+                    title: 'Planilha Completa de Ciclo PDCA (FM2S)',
+                    path: 'downloads/lean/Planilha_PDCA_FM2S.xlsx', ext: 'xlsx', size: '232 KB', tag: 'PDCA',
+                    desc: 'Planilha estruturada cobrindo Plan, Do, Check e Act com acompanhamento de metas e causas raízes.',
+                    when: 'Condução de experimentos estruturados de melhoria contínua.'
+                },
+                {
+                    title: 'Relatório A3 Lean (Modelo de Referência)',
+                    path: 'downloads/lean/Relatorio_A3_Lean.pdf', ext: 'pdf', size: '49 KB', tag: 'Relatório A3',
+                    desc: 'Guia visual compacto dos 7 blocos do Relatório A3 em uma única página executiva.',
+                    when: 'Diagnóstico e alinhamento de problemas complexos com liderança.'
+                },
+                {
+                    title: 'Técnica de Análise Sistemática de Causas (TASC)',
+                    path: 'downloads/lean/Tecnica_Analise_Sistematica_Causas_TASC.pdf', ext: 'pdf', size: '171 KB', tag: 'Causa Raiz',
+                    desc: 'Roteiro passo a passo de investigação de causa raiz sem caça às bruxas para incidentes e gargalos crônicos.',
+                    when: 'Post-mortems, redução de bugs recorrentes e problemas sistêmicos.'
+                },
+                {
+                    title: 'Planilha de Plano de Ação de Melhoria',
+                    path: 'downloads/lean/Planilha_Plano_de_Acao_Melhoria.xlsx', ext: 'xlsx', size: '14 KB', tag: '5W2H / Kaizen',
+                    desc: 'Planilha leve e objetiva para controlar ações de melhoria, donos, prazos e validação de eficácia.',
+                    when: 'Acompanhamento de planos de ação saídos de Retrospectivas e A3.'
+                }
+            ]
         }
     };
 })();
