@@ -239,6 +239,18 @@ window.createStandardToolView = function(config) {
         }
     }
 
+    // Auto-inject "📊 Atlas 56 Métricas (Gráficos Simulados)" into Métricas C-Level & Growth Analytics views
+    const METRICS_ATLAS_VIEWS = ['metricas-view', 'growth-analytics-view'];
+    if (METRICS_ATLAS_VIEWS.includes(config.containerId) && !effectiveCustomTabs.metricsatlas && window.renderMetricsAtlas50) {
+        effectiveCustomTabs.metricsatlas = {
+            fullWidth: true,
+            render: (targetEl) => window.renderMetricsAtlas50(targetEl)
+        };
+        if (!effectiveTabs.some(t => t.id === 'metricsatlas')) {
+            effectiveTabs.splice(1, 0, { id: 'metricsatlas', label: `📊 Atlas ${window.METRICS_ATLAS_50_COUNT || 56} Métricas (Gráficos Simulados)` });
+        }
+    }
+
     // Hero Header Component
     const hero = document.createElement('div');
     hero.className = 'tool-hero';
