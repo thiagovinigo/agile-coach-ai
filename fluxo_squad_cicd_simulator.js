@@ -598,27 +598,27 @@
 
     const COOP_PR_STEP = {
         num: '🤝', short: '4 Cards no PR', env: 'PR CONJUNTO (DRAFT)', envClass: '', isCoop: true,
-        title: '🤝 Cenário Real: Dev 1 abriu Draft PR e aguarda commits do Dev 2 (4 Cards juntos)',
-        desc: 'Por que 4 cards precisam ir juntos? Quando há dependência técnica forte (ex: AB#1234 Banco + AB#1235 API do Dev 1 dependem de AB#1236 Tela + AB#1237 Webhook do Dev 2) e subir só metade quebraria o ambiente TESTE! Dev 1 abre o PR como DRAFT (Rascunho — merge travado) na branch compartilhada; Dev 2 puxa a MESMA branch, commita os cards dele e dá push → o mesmo PR se atualiza com os 4 cards e vai em 1 único merge para TESTE!',
-        transfer: { from: '💻 Dev 1 (AB#1234+35) + 💻 Dev 2 (AB#1236+37)', arrow: 'somam commits no mesmo Draft PR #45 →', to: '🧪 Branch TESTE (4 cards juntos!)', note: 'Draft PR trava o merge até os 4 cards entrarem!' },
+        title: '🤝 Cenário Real: Dev 1 abre Draft PR → Dev 2 PUXA o código do Dev 1 (git pull), continua e só aí vão p/ Merge',
+        desc: 'SIM! Antes de continuar ou subir o código dele, o Dev 2 PRECISA atualizar a máquina dele com o que o Dev 1 fez (git pull)! Assim o Dev 2 recebe o Banco + API (AB#1234+35) do Dev 1 na máquina local, consegue construir e testar a Tela + Webhook (AB#1236+37) em cima do código já atualizado, resolve qualquer conflito local e dá git push → o PR #45 se atualiza com os 4 cards integrados e só então sai de Draft para o Merge em TESTE!',
+        transfer: { from: '💻 Dev 1 (push Draft PR #45) ➜ 💻 Dev 2 (git pull + continua AB#1236+37)', arrow: 'atualiza PR #45 com 4 cards →', to: '🧪 Merge Único na Branch TESTE', note: 'Dev 2 SEMPRE dá git pull do Dev 1 antes de push e merge!' },
         activeMachines: ['dev1', 'dev2'], activeServers: ['teste'],
         machines: {
-            dev1: { app: 'VS Code · Draft PR #45', screen: 'branch: feat/pix-completo\n✅ Commitou AB#1234 (Banco)\n✅ Commitou AB#1235 (API)\n📝 Abriu PR #45 como DRAFT\n⏳ Aguardando push do Dev 2!', action: 'Abriu Draft PR (bloqueia merge antes da hora).', card: '📝 Draft PR #45 (AB#1234+1235)' },
-            dev2: { app: 'VS Code · Mesma Branch', screen: '$ git fetch origin\n$ git checkout feat/pix-completo\n✅ Commitou AB#1236 (Tela)\n✅ Commitou AB#1237 (Webhook)\n$ git push → PR #45 atualizado!', action: 'Puxou a MESMA branch e adicionou seus 2 cards!', card: '📤 Somou AB#1236+1237 no PR #45' },
-            qa:   { app: 'Azure Boards · Fila QA', screen: 'Vê PR #45 em modo DRAFT.\nAguarda os 4 cards juntos\nentrarem em TESTE p/ validar\na jornada Pix inteira!', action: 'Só recebe quando os 4 cards funcionarem juntos.', card: 'Aguardando pacote dos 4 cards' },
-            popm: { app: 'Azure DevOps Boards', screen: '🔗 4 cards no mesmo PR #45:\nAB#1234 · AB#1235 · AB#1236 · AB#1237\n🏷️ Tag: #draft-pr #entrega-conjunta', action: 'Vê que os 4 cards sobem juntos sem quebrar nada.', card: '4 cards vinculados ao PR #45' }
+            dev1: { app: 'VS Code · Draft PR #45', screen: 'branch: feat/pix-completo\n✅ Commitou AB#1234 (Banco) + AB#1235 (API)\n📤 git push + abriu PR #45 (DRAFT)\n⏳ Avisou Dev 2: "pode puxar e continuar!"', action: 'Subiu a base (Banco+API) em Draft PR e avisou Dev 2.', card: '📝 Draft PR #45 (AB#1234+1235)' },
+            dev2: { app: 'VS Code · Atualiza & Continua', screen: '1) $ git pull origin feat/pix-completo\n   ⬇️ Trouxe Banco+API do Dev 1 p/ o PC!\n2) Testa tudo junto em localhost:3000\n3) Commit AB#1236+37 + git push → PR #45!', action: 'PUXOU o do Dev 1 (git pull), testou junto e deu push!', card: '🔄 Pull do Dev 1 + Push AB#1236+37' },
+            qa:   { app: 'Azure Boards · Fila QA', screen: 'Vê PR #45 em modo DRAFT.\nAguarda Dev 2 atualizar, testar\ne tirarem de Draft → Merge em TESTE!', action: 'Recebe os 4 cards funcionando juntos em TESTE.', card: 'Aguardando pacote dos 4 cards' },
+            popm: { app: 'Azure DevOps Boards', screen: '🔗 4 cards no mesmo PR #45:\nAB#1234 · AB#1235 · AB#1236 · AB#1237\n🏷️ Tag: #draft-pr #entrega-conjunta', action: 'Vê que os 4 cards sobem integrados sem quebrar nada.', card: '4 cards vinculados ao PR #45' }
         },
         servers: {
-            teste: { ver: 'Aguardando Merge', status: '🔒 Protegido enquanto PR #45 está em DRAFT. Receberá os 4 cards juntos ao tirar de Draft + Merge!' },
+            teste: { ver: 'Aguardando Merge', status: '🔒 Protegido enquanto PR #45 está em DRAFT. Só recebe o merge depois que Dev 2 der pull, somar os cards dele e o CI passar!' },
             homol: { ver: 'v2.3.0 🛡️', status: 'Intacto na v2.3.0.' },
             main:  { ver: 'v2.3.0 🛡️', status: 'Produção intacta na v2.3.0.' }
         },
-        whyMatters: '1) Use DRAFT PR quando o Dev 1 termina a parte dele e precisa esperar o Dev 2 — ninguém mergeia por engano antes da hora! 2) Dica de times maduros: se juntar 4 cards deixar o PR grande demais, prefira subir 1 card por PR protegido por uma Feature Flag (funcionalidade desligada até os 4 cards chegarem).',
-        branch: 'Draft PR #45: feat/pix-completo (4 cards) → teste', gitStage: 3,
-        gitCmd: '# 1) Dev 1 cria branch compartilhada, sobe AB#1234 + AB#1235 e abre PR como DRAFT:\ngit checkout -b feat/pix-completo && git push -u origin feat/pix-completo\ngh pr create --draft --base teste --title "feat(pix): entrega completa AB#1234 AB#1235 AB#1236 AB#1237"\n\n# 2) Dev 2 puxa a MESMA branch, commita AB#1236 + AB#1237 e dá push (atualiza o PR #45 sozinho!):\ngit fetch origin && git checkout feat/pix-completo && git pull\ngit commit -m "feat(pix): tela e webhook AB#1236 AB#1237" && git push\n\n# 3) Os 4 cards estão juntos → Tiram de Draft → CI Verde ✅ → Merge único em TESTE!',
-        kiroDesc: 'Kiro vincula os 4 cards (AB#1234, AB#1235, AB#1236, AB#1237) ao mesmo PR #45 e move todos juntos no Merge.',
-        tags: ['draft-pr', '4-cards-juntos', 'dev1+dev2'], boardCol: 'review', dev2Col: 'review',
-        boardReason: 'PR #45 em DRAFT une os cards do Dev 1 (AB#1234+35) e Dev 2 (AB#1236+37) em 4. Code Review até ambos finalizarem!'
+        whyMatters: 'Regra vital do Git: o Dev 2 SEMPRE precisa dar "git pull" para trazer o que o Dev 1 fez antes de continuar/dar push — tanto para a tela dele já rodar em cima da API do Dev 1 quanto porque o próprio Git bloqueia o push se o Dev 2 estiver desatualizado! (E quando o time amadurecer, pode usar Feature Flag para subir 1 card por PR pequeno.)',
+        branch: 'Draft PR #45: Dev 1 → Dev 2 (git pull + push) → teste', gitStage: 3,
+        gitCmd: '# PASSO A (Máquina Dev 1): sobe Banco+API e abre PR como DRAFT (merge bloqueado):\ngit checkout -b feat/pix-completo && git push -u origin feat/pix-completo\ngh pr create --draft --base teste --title "feat(pix): AB#1234 AB#1235 AB#1236 AB#1237"\n\n# PASSO B (Máquina Dev 2): PRIMEIRO atualiza com o código do Dev 1 (obrigatório!):\ngit fetch origin && git checkout feat/pix-completo && git pull origin feat/pix-completo\n# Agora Dev 2 já tem o código do Dev 1 no PC! Finaliza Tela+Webhook, testa tudo junto e sobe:\ngit commit -m "feat(pix): tela e webhook AB#1236 AB#1237" && git push\n\n# PASSO C: PR #45 atualiza sozinho com os 4 cards → Tira de Draft → CI ✅ → Merge em TESTE!',
+        kiroDesc: 'Kiro vincula os 4 cards (AB#1234, AB#1235, AB#1236, AB#1237) ao PR #45 e valida que Dev 2 sincronizou antes do Merge.',
+        tags: ['draft-pr', 'git-pull-sync', '4-cards-juntos'], boardCol: 'review', dev2Col: 'review',
+        boardReason: 'Dev 1 abriu Draft PR #45 → Dev 2 puxou (git pull), adicionou AB#1236+37 e os 4 cards vão juntos ao Merge!'
     };
 
     const ENV_MATRIX = [
@@ -1114,8 +1114,8 @@
                             Fazemos um <strong>Hotfix</strong>: branch <code>hotfix/AB#xxxx</code> saindo direto de <code>main</code> → correção cirúrgica → PR para <code>main</code> → deploy emergencial + <strong>back-merge</strong> obrigatório em <code>homol</code> e <code>teste</code>.
                         </div>
                         <div style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:12px;padding:12px 14px;font-size:0.8rem;line-height:1.55;">
-                            <strong>5. Por que às vezes Dev 1 abre PR e espera commit do Dev 2 (4 cards juntos)?</strong><br/>
-                            Quando os 4 cards têm <strong>dependência técnica direta</strong> (ex: Banco + API do Dev 1 e Tela + Webhook do Dev 2) e subir só metade quebraria o ambiente <code>teste</code>. Dev 1 abre um <strong>Draft PR (Rascunho)</strong> para travar o merge; Dev 2 puxa a <strong>mesma branch</strong>, commita os cards dele e dá <code>git push</code> → o PR atualiza sozinho e os 4 cards sobem juntos em 1 merge!
+                            <strong>5. Dev 1 abriu PR e espera o Dev 2 (4 cards juntos) — o Dev 2 precisa puxar o do Dev 1 antes?</strong><br/>
+                            <strong>Sim, sempre!</strong> Dev 1 sobe a parte dele (ex: Banco + API) e abre um <strong>Draft PR</strong> travando o merge. O Dev 2 dá <code>git pull</code> na mesma branch para <strong>trazer o código do Dev 1 para a máquina dele</strong>, termina a parte dele (Tela + Webhook) testando tudo junto em <code>localhost</code>, resolve qualquer conflito local e só aí dá <code>git push</code> → o PR atualiza com os 4 cards e vai para o Merge!
                         </div>
                         <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px 14px;font-size:0.8rem;line-height:1.55;">
                             <strong>6. Como evitar PR gigante de 4 cards quando a squad amadurecer?</strong><br/>
