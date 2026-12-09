@@ -576,6 +576,17 @@
                 { title: 'Deck: Como Facilitar uma Inception', path: 'downloads/workshops/Deck_Facilitar_Inception.pdf', ext: 'pdf', size: '686 KB', tag: 'Inception', desc: 'Slides visuais de apoio para conduzir participantes pelas etapas da Inception.', when: 'Abertura e facilitação de sessões de Concepção/MVP.' },
                 { title: 'Apresentação Editável: Transformação Ágil (PPTX)', path: 'downloads/workshops/Apresentacao_Transformacao_Agil.pptx', ext: 'pptx', size: '1,7 MB', tag: 'Editável PPTX', desc: 'Deck PowerPoint 100% editável sobre cultura, pilares e jornada de Transformação Ágil.', when: 'Palestras executivas e treinamentos corporativos.' }
             ]
+        },
+
+        'discovery-ia-view': {
+            title: 'Kit Completo Flow Mastermind — Discovery de IA & Automação',
+            subtitle: 'Os 4 materiais oficiais da pasta Mastermind/discovery (Planilha Template 11 abas, Exemplo Preenchido 20 abas, Guia do Consultor 48 págs e Deck Interativo HTML).',
+            items: [
+                { title: 'Planilha Template — Discovery de IA (11 abas)', path: 'contexto/discovery/discovery-ia-template.xlsx', ext: 'xlsx', size: '150 KB', tag: 'Template XLSX', desc: 'Planilha em branco com Capa, Checklist, Ficha da Área, Roteiro 2h, Processos, Inventário, Sistemas e Dados, Oportunidades, Priorização e Resumo.', when: 'Início de cada entrevista/workshop de Discovery de IA em uma nova área.' },
+                { title: 'Planilha Exemplo Preenchido — 10 Áreas Reais (20 abas)', path: 'contexto/discovery/discovery-ia-exemplo-preenchido.xlsx', ext: 'xlsx', size: '237 KB', tag: 'Exemplo Real', desc: 'Modelo 100% preenchido com roteiros completos para Fiscal, Financeiro, Compras, Logística, RH, Loja, Prevenção, Marketing, SAC e Pricing.', when: 'Referência prática para calibrar perguntas, pontuação de impacto e priorização.' },
+                { title: 'Guia do Consultor — Discovery de IA (48 páginas)', path: 'contexto/discovery/guia-do-consultor-discovery-ia.pdf', ext: 'pdf', size: '857 KB', tag: 'Guia Oficial PDF', desc: 'Playbook completo de campo para consultores conduzirem o Discovery de IA do diagnóstico ao roadmap executivo.', when: 'Preparação antes de facilitar workshops de Discovery com diretoria e operação.' },
+                { title: 'Apresentação Interativa — Discovery que Vira Projeto', path: 'contexto/discovery_que_vira_projeto.html', ext: 'html', size: '4,1 MB', tag: 'Deck HTML', desc: 'Deck interativo oficial Flow Mastermind para apresentar a metodologia completa de Discovery de IA & Automação.', when: 'Abertura de workshops, reuniões comerciais e alinhamento executivo.' }
+            ]
         }
     };
 })();

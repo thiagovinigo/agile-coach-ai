@@ -88,6 +88,7 @@
         const e = String(ext || '').toLowerCase();
         if (e === 'xlsx' || e === 'xls' || e === 'csv') return { icon: '📊', label: e.toUpperCase(), bg: '#ecfdf5', fg: '#047857', group: 'sheet' };
         if (e === 'pptx' || e === 'ppt') return { icon: '📽️', label: e.toUpperCase(), bg: '#fff7ed', fg: '#c2410c', group: 'slide' };
+        if (e === 'html' || e === 'htm') return { icon: '🌐', label: 'HTML', bg: '#f0fdfa', fg: '#0f766e', group: 'slide' };
         if (e === 'pdf') return { icon: '📕', label: 'PDF', bg: '#fef2f2', fg: '#b91c1c', group: 'pdf' };
         if (e === 'png' || e === 'jpg' || e === 'jpeg' || e === 'svg') return { icon: '🖼️', label: e.toUpperCase(), bg: '#f5f3ff', fg: '#6d28d9', group: 'visual' };
         if (e === 'docx' || e === 'doc' || e === 'md') return { icon: '📝', label: e.toUpperCase(), bg: '#eff6ff', fg: '#1d4ed8', group: 'doc' };
