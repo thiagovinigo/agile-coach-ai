@@ -264,7 +264,14 @@
             onde: 'No ambiente local/TESTE/HOMOL contra URLs de staging e no pipeline de segurança (CI/CD).',
             como: 'Aponte o agente Strix para o repositório/endpoint de homologação para mapear vulnerabilidades OWASP com PoCs.',
             porque: 'Automatiza pentesting contínuo (Shift-Left Security) descobrindo falhas críticas antes de atacantes reais.',
-            comOQue: ['Open Code Review', 'Demos GitHub & CI/CD', 'QA Quality Champion', 'Fluxo Git (TESTE/HOMOL)']
+            comOQue: ['Security Audit Skill (Cloudflare)', 'Open Code Review', 'Demos GitHub & CI/CD', 'QA Quality Champion']
+        },
+        'security-audit-skill-view': {
+            quando: 'Antes de lançar features críticas (Auth, Pagamentos, Multi-Tenant, Agentes IA, CI/CD) ou em auditorias trimestrais de código-fonte.',
+            onde: 'No repositório local da squad usando Antigravity, Claude Code, Cursor ou Codex com suporte a sub-agentes paralelos + Node.js.',
+            como: 'Instale com "npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit" e peça "security audit this codebase".',
+            porque: 'Substitui checklists superficiais por auditoria adversarial em 6 fases (um agente caça, outro tenta refutar) com cobertura determinística e zero alucinação.',
+            comOQue: ['Strix (AI Pentesting)', 'Open Code Review (Alibaba)', 'Fluxo Git (HOMOL/MAIN)', 'Tech Lead Advisor']
         },
         'context7-view': {
             quando: 'Sempre que for programar com bibliotecas que mudam rápido (Next.js, React, Supabase, Tailwind, FastAPI) para evitar APIs inventadas.',
