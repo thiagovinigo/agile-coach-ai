@@ -1,10 +1,18 @@
 import http.server
 import os
 import re
+import socket
 import socketserver
+import threading
 
 
 class RangeRequestHandler(http.server.SimpleHTTPRequestHandler):
+    def address_string(self):
+        return self.client_address[0]
+
+    def log_message(self, format, *args):
+        return
+
     def end_headers(self):
         self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
         self.send_header("Pragma", "no-cache")
@@ -61,11 +69,36 @@ class RangeRequestHandler(http.server.SimpleHTTPRequestHandler):
 class ReusableThreadingTCPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
     allow_reuse_address = True
     daemon_threads = True
-    request_queue_size = 128
+    request_queue_size = 256
+
+    def server_bind(self):
+        super().server_bind()
+        try:
+            self.socket.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+        except OSError:
+            pass
+
+
+class ReusableThreadingTCPServerV6(ReusableThreadingTCPServer):
+    address_family = socket.AF_INET6
 
 
 if __name__ == "__main__":
     PORT = 8080
-    with ReusableThreadingTCPServer(("127.0.0.1", PORT), RangeRequestHandler) as httpd:
-        print(f"Agile Coach AI local portal running at http://localhost:{PORT}", flush=True)
-        httpd.serve_forever()
+    httpd_v4 = ReusableThreadingTCPServer(("127.0.0.1", PORT), RangeRequestHandler)
+    threads = [threading.Thread(target=httpd_v4.serve_forever, daemon=True)]
+    try:
+        httpd_v6 = ReusableThreadingTCPServerV6(("::1", PORT), RangeRequestHandler)
+        threads.append(threading.Thread(target=httpd_v6.serve_forever, daemon=True))
+    except OSError:
+        httpd_v6 = None
+    for t in threads:
+        t.start()
+    print(f"Agile Coach AI local portal running at http://localhost:{PORT} (IPv4 + IPv6 dual-stack)", flush=True)
+    try:
+        for t in threads:
+            t.join()
+    except KeyboardInterrupt:
+        httpd_v4.shutdown()
+        if httpd_v6:
+            httpd_v6.shutdown()

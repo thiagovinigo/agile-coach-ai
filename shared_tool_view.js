@@ -27,6 +27,10 @@ function resolveToolRelativePath(url, docPath) {
     url = url.replace(/^\.\//, '');
     const lastSlash = docPath.lastIndexOf('/');
     const dir = lastSlash !== -1 ? docPath.substring(0, lastSlash) : '';
+    const rootFolder = dir.split('/')[0];
+    if (dir && (url.startsWith(dir + '/') || (rootFolder && url.startsWith(rootFolder + '/')))) {
+        return url;
+    }
     return dir ? `${dir}/${url}` : url;
 }
 
@@ -295,6 +299,7 @@ window.createStandardToolView = function(config) {
         <p class="tool-hero-desc">
             ${config.description || ''}
         </p>
+        ${window.renderToolHeroPlaybook ? window.renderToolHeroPlaybook(config.containerId) : ''}
         ${pillsHtml ? `<div class="tool-pill-bar">${pillsHtml}</div>` : ''}
         ${tabsHtml ? `<div class="tool-tabs-nav" id="${config.containerId}-tabs">${tabsHtml}</div>` : ''}
     `;
@@ -553,6 +558,8 @@ window.createStandardToolView = function(config) {
                     <p style="margin:0 0 12px 0; color:#475569; font-size:0.95rem; line-height:1.5;">
                         ${skill.description || 'Documentação oficial e metodologia recomendada.'}
                     </p>
+
+                    ${window.renderToolItemPlaybook ? window.renderToolItemPlaybook(skill, category, config) : ''}
 
                     <h4 style="margin:14px 0 6px 0; color:#0f172a; font-size:0.95rem; display:flex; align-items:center; gap:6px;">
                         <span>🛠️</span> Como Executar / Invocação

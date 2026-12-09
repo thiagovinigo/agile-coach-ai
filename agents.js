@@ -570,15 +570,17 @@ function initAgentsView() {
                         ${agent.description}
                     </p>
 
-                    <div style="border-top:1px solid #e2e8f0; padding-top:16px;">
+                    <div style="border-top:1px solid #e2e8f0; padding-top:14px;">
+                        ${window.renderAgentUsagePlaybook ? window.renderAgentUsagePlaybook(agent) : `
                         <h4 style="margin:0 0 8px 0; color:#0f172a; font-size:0.95rem; display:flex; align-items:center; gap:6px;">
                             <span>⏱️</span> Quando Chamar este Agente
                         </h4>
                         <p style="margin:0 0 16px 0; color:#475569; font-size:0.95rem; line-height:1.5;">
                             ${agent.whenToUse}
                         </p>
+                        `}
 
-                        <h4 style="margin:0 0 10px 0; color:#0f172a; font-size:0.95rem; display:flex; align-items:center; gap:6px;">
+                        <h4 style="margin:12px 0 10px 0; color:#0f172a; font-size:0.95rem; display:flex; align-items:center; gap:6px;">
                             <span>💡</span> Perguntas Sugeridas (Clique para Enviar)
                         </h4>
                         <div id="agent-suggested-chips-container"></div>
