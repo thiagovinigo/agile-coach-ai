@@ -1,0 +1,164 @@
+REUNIÃO DE BRIEFING · SITE DO ATELIÊ BARRO VIVO
+Transcrição automática do gravador do celular, sem revisão
+
+Data: quarta-feira, 4 de novembro de 2026, às 14h
+Local: no ateliê (Rua dos Oleiros, 214 · São Francisco · Curitiba · endereço de exemplo)
+Participantes: Freelancer (você); Lúcia Tavares, fundadora; Bia Rocha, atendimento (entra no meio)
+Duração: cerca de 15 minutos. Gravada com a autorização de todos.
+
+Empresa fictícia do curso "Construindo sites com Claude Code" (Flowgrammers).
+Nomes, preços, endereço e telefone são de exemplo.
+
+------------------------------------------------------------------------------------------
+
+[00:00] Freelancer: Pronto, tá gravando. Lúcia, eu li o documento que você mandou ontem, mas queria ouvir de você.
+
+[00:10] Lúcia: Tá. Então... o ateliê é meu, eu abri em 2019. A gente faz cerâmica autoral e dá aula de torno e de modelagem. E o problema é que a gente só existe no Instagram, né. Minha sobrinha procurou "aula de cerâmica em Curitiba" no Google e não achou a gente. Aí quem acha manda mensagem no WhatsApp, e a Bia responde tudo, coitada. Ela já vem, tá na loja.
+
+[00:43] Freelancer: Me conta das turmas.
+
+[00:47] Lúcia: Tem o torno para iniciantes, que é o carro-chefe: terça à noite, quinta à noite e sábado de manhã. O sábado lota, tem até fila. E terça sobra vaga, quinta às vezes também. Eu queria encher terça e quinta. Pra mim, é o principal.
+
+[01:09] Freelancer: Quantas pessoas por turma?
+
+[01:13] Lúcia: No torno são seis, porque são seis tornos. Quem dá o torno é o Caio, o Caio Menezes. E tem a modelagem, à mão, sem torno, que sou eu que dou. Oito pessoas, quarta à noite e sábado às onze.
+
+[01:33] Freelancer: E o preço?
+
+[01:37] Lúcia: O torno é trezentos e cinquenta por mês... são quatro encontros de duas horas, e já inclui a argila, a queima e o esmalte. A modelagem é trezentos e vinte, também com tudo.
+
+[01:54] Freelancer: E pra quem nunca fez, tem alguma coisa pra experimentar?
+
+[02:00] Lúcia: Tem o workshop, o Primeira Caneca. Um sábado à tarde, quatro horas. A pessoa faz a caneca e busca pronta três semanas depois. Muita gente começa por ele. E vende muito como vale-presente, dezembro é uma loucura. É duzentos e sessenta, oito pessoas.
+
+[02:22] Freelancer: E as peças, vocês vendem?
+
+[02:26] Lúcia: Vendo, aqui na lojinha e pelo WhatsApp. Mas olha, eu não quero cara de loja. Nada de carrinho, promoção piscando, "compre agora". Quem quiser a peça fala com a gente. Por enquanto, pelo menos.
+
+[02:44] Freelancer: Então mostrar as peças com o preço e o jeito de comprar, sem loja virtual.
+
+[02:52] Lúcia: Isso. E tem as encomendas: restaurante e café pedem louça sob medida, e é o que mais dá dinheiro, na verdade. Só que chega tudo pelo WhatsApp, misturado com aluno perguntando horário. Em setembro, um restaurante do Batel pediu sessenta pratos fundos. A mensagem se perdeu, a Bia viu dez dias depois, e eles já tinham fechado com outra pessoa.
+
+[03:22] Freelancer: Sessenta pratos.
+
+[03:25] Lúcia: Sessenta. Eu fiquei doente. Então eu queria um formulário, sei lá, onde chegue tudo organizado.
+
+[03:33] Freelancer: Tem mínimo de peças? E o que você precisa saber pra fazer o orçamento?
+
+[03:42] Lúcia: O mínimo é trinta peças, o prazo é uns quarenta e cinco dias, e começa em setenta e cinco reais a peça. Preciso saber quantas peças, que tipo, pra quando, o nome do lugar, a cor que imagina. E se já viu alguma peça nossa que quer igual.
+
+[04:06] (A Bia entra na sala.)
+
+[04:12] Bia: Oi, desculpa, tava fechando uma venda.
+
+[04:16] Freelancer: Oi, Bia. A gente tava nas turmas. A Lúcia falou que o torno é trezentos e cinquenta.
+
+[04:26] Bia: Trezentos e oitenta, Lúcia. Mudou em agosto.
+
+[04:31] Lúcia: É verdade, trezentos e oitenta. Viu por que eu preciso de um site? [risos]
+
+[04:39] Bia: Trezentos e oitenta o torno, trezentos e vinte a modelagem, duzentos e sessenta o workshop. E tem o ateliê aberto, que a Lúcia sempre esquece: quem já fez três meses de aula usa o torno e o forno livre, por duzentos e vinte por mês.
+
+[05:02] Freelancer: Bia, o que as pessoas mais perguntam no WhatsApp?
+
+[05:08] Bia: Preço, primeiro. Depois horário. Depois "preciso saber desenhar?", ou se precisa já ter feito cerâmica. Não precisa, começa do zero. Se a peça vai pro forno: vai, a queima tá incluída, fica pronta em umas três semanas. Que roupa usar: uma que possa sujar, avental e ferramenta a gente empresta. Estacionamento: não tem, tem vaga na rua e um pago a uma quadra. E se tem aula experimental, aí eu falo do workshop.
+
+[05:43] Freelancer: Isso vira a página de perguntas frequentes. A pessoa lê antes de te chamar.
+
+[05:52] Bia: Por favor. Eu respondo isso vinte vezes por dia e me perco. Às vezes respondo a mesma pessoa duas vezes e esqueço outra.
+
+[06:04] Freelancer: Você me manda as conversas dessa semana? Só as perguntas e as suas respostas.
+
+[06:13] Bia: Mando hoje. E a inscrição também é pelo WhatsApp: a pessoa fala a turma, eu vejo se tem vaga e confirmo. O problema é quando ela não fala a turma. "Oi, quero fazer aula." Aí começa o vai e volta.
+
+[06:33] Freelancer: Dá pra pôr um botão por turma que abre o WhatsApp com a mensagem pronta: "Oi, quero me inscrever no torno de terça, às 19h".
+
+[06:46] Bia: Isso seria um sonho.
+
+[06:50] Lúcia: E a de quinta é às sete também, né, Bia? Ou sete e meia?
+
+[06:58] Bia: Sete. Terça e quinta às dezenove, sábado às nove. A modelagem, quarta às dezenove e sábado às onze. O workshop, sábado das duas às seis.
+
+[07:12] Freelancer: E o horário do ateliê?
+
+[07:16] Bia: Terça a sábado, das nove às nove da noite. Sábado só até a uma.
+
+[07:24] Freelancer: Mas o workshop é sábado à tarde.
+
+[07:29] Bia: É, a loja fecha à uma, mas o workshop é à parte, só pra quem tá inscrito. Isso confunde gente também.
+
+[07:41] Freelancer: Anotado. Lúcia, quem é o aluno típico?
+
+[07:46] Lúcia: Gente de vinte e cinco a cinquenta e poucos anos, daqui de Curitiba, que passa o dia no computador e quer fazer alguma coisa com a mão. Desacelerar. A maioria nunca pôs a mão no barro e chega com medo de não levar jeito.
+
+[08:08] Bia: E quem compra presente. E os restaurantes, os cafés, os empórios, que querem ver portfólio e prazo.
+
+[08:18] Freelancer: E como você quer que o site pareça?
+
+[08:23] Lúcia: Eu pus no documento, mas não lembro o nome de nenhum. Um de uma padaria, todo clarinho, creme, com uma foto enorme do pão e a letra grande, com serifa. E um de uma marcenaria pequena, com a mão trabalhando a madeira e pouco texto. Eu gosto disso. De calma.
+
+[08:48] Freelancer: E o que você não quer?
+
+[08:53] Lúcia: Cara de loja, já falei. [risos] E cara de franquia. Eu quero o ateliê cheio, mas não quero virar fábrica. E... nada de foto de gente.
+
+[09:06] Freelancer: Nenhuma pessoa?
+
+[09:09] Lúcia: De rosto, não. Nem a minha. Mão pode, mão no barro é lindo. Peça, o torno, as prateleiras com as peças secando. Muito aluno não quer aparecer. E foto de banco com gente sorrindo pra câmera, Deus me livre.
+
+[09:29] Bia: E na parte da equipe? Dá pra pôr só o nome?
+
+[09:36] Freelancer: Dá. As iniciais num círculo, nas cores da marca. Fica bonito e ninguém aparece. E a marca, vocês têm?
+
+[09:47] Lúcia: Tem. Uma designer amiga fez: o nome, Barro Vivo, com o "o" do final virando um anel de torno com uma espiral. Terracota, creme e um cinza quase preto. Ela fez um guia, eu te mando. Foto, a Bia tem umas de celular.
+
+[10:08] Freelancer: Se faltar, a gente usa foto de licença livre, só de peça e de mão. E as páginas?
+
+[10:18] Lúcia: A inicial, as aulas, as peças, as encomendas, um "sobre", com a história, e o contato. Ah, e eu queria escrever de vez em quando, tipo um diário do ateliê. Por que a primeira caneca sai torta, como cuidar da louça... O Caio também pode escrever.
+
+[10:42] Freelancer: Isso ajuda muito no Google, aliás.
+
+[10:46] Lúcia: Então eu quero. Eu quero aparecer quando alguém procurar "aula de cerâmica em Curitiba". E "curso de torno". A minha sobrinha procurou, eu já falei isso? [risos]
+
+[11:01] Freelancer: Falou. [risos] Vai pro topo da lista. E o domínio, vocês já registraram?
+
+[11:08] Lúcia: Não. A Bia viu que ateliebarrovivo ponto com ponto br tá livre, mas a gente não fez nada ainda.
+
+[11:19] Freelancer: Então a primeira coisa é registrar o ateliebarrovivo.com.br, no CNPJ do ateliê, não no meu. O domínio é de vocês. E como o formulário pede nome, telefone e e-mail, o site precisa de uma política de privacidade, por causa da LGPD. Eu faço junto.
+
+[11:41] Bia: E depoimento? Tem aluna que manda mensagem linda. E um café do Centro que sempre elogia os pratos.
+
+[11:51] Freelancer: Dá, pedindo autorização e sem foto. "Aluna da turma de terça", por exemplo. Agora, prazo. Você escreveu janeiro.
+
+[12:01] Lúcia: As turmas novas abrem em fevereiro, março. Eu queria o site no ar até o fim de janeiro. Mas, se desse pra ter alguma coisa antes do Natal, por causa do vale-presente...
+
+[12:17] Freelancer: Dá pra fazer em duas etapas: antes do Natal, a inicial, as aulas e o vale-presente; o resto até o fim de janeiro. E o orçamento?
+
+[12:31] Lúcia: Eu pensei em até três mil reais pelo site. E a manutenção por mês, que eu não sei quanto é. Eu preciso de alguém que mude o preço quando mudar, que ponha turma nova.
+
+[12:49] Freelancer: Mando a proposta com o site e a manutenção separados.
+
+[12:55] Bia: E eu consigo mudar as vagas da turma?
+
+[13:01] Freelancer: Na primeira versão, você me manda e eu atualizo no mesmo dia. Depois a gente pensa nisso. Bom, deixa eu ver se entendi o principal: encher terça e quinta, as perguntas no site, as encomendas num formulário e aparecer no Google.
+
+[13:21] Lúcia: E não virar loja.
+
+[13:25] Bia: E sem foto de gente. E sem emoji nos títulos, que o Instagram já tem demais.
+
+[13:34] Lúcia: E nada daquele roxo com degradê que todo site tem agora.
+
+[13:41] Freelancer: [risos] Nada de roxo.
+
+[13:45] Lúcia: E mostrar as peças. A Caneca Serra, a verde, é a que mais sai.
+
+[13:53] Bia: Oitenta e nove reais. Eu te mando a lista das peças com o preço de cada uma.
+
+[14:03] Freelancer: Então fica assim: a Bia me manda as conversas e as peças, você me manda o guia de marca e as fotos, e eu organizo tudo num documento pra você aprovar.
+
+[14:19] Lúcia: Combinado. Só uma coisa: a gente é pequena, tá? Não quero prometer o que não dá. Se o site lotar terça e quinta, já tá ótimo.
+
+[14:33] Freelancer: Entendido. Mando o resumo até amanhã. Valeu, Lúcia. Valeu, Bia.
+
+[14:39] Lúcia: Pode desligar.
+
+[14:42] [fim da gravação]

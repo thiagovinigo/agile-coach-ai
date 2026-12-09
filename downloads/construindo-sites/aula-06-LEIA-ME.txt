@@ -1,0 +1,17 @@
+AULA 6 · A pasta do seu site
+============================
+
+O site não mora no kit. Na aula 2 você criou a pasta de trabalho em Documentos › sites, e
+é ali que fica a pasta barro-vivo:
+
+    Documentos/sites/barro-vivo
+
+Antes da aula 6, copie para dentro dela o textos-do-site.md que você baixou na aula 3. Depois,
+na aba Code do Claude, escolha Local › Open folder… e abra essa pasta. Tudo o que o Claude
+fizer no site fica lá dentro.
+
+Dica: use o nome barro-vivo, tudo minúsculo e sem acento, como no vídeo. Nome de pasta
+sem espaço e sem acento evita erro nos comandos. E nunca abra a pasta Documentos inteira
+no Claude Code: só a pasta do site.
+
+Empresa fictícia do curso "Construindo sites com Claude Code" (Flowgrammers).

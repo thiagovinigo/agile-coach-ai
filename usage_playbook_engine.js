@@ -432,7 +432,14 @@
             onde: 'Na prototipação rápida, criação de portais internos, MVPs e produtos SaaS.',
             como: 'Use os sistemas de design, prompts visuais e padrões de componentes para sair do "visual genérico de IA".',
             porque: 'Eleva a percepção de valor do produto e acelera a validação com usuários e stakeholders.',
-            comOQue: ['21st Agents SDK', 'Context7', 'Preparação de Slides 3D', 'Product Discovery']
+            comOQue: ['Construindo Sites com Claude Code', '21st Agents SDK', 'Context7', 'Product Discovery']
+        },
+        'construindo-sites-view': {
+            quando: 'Ao construir ou entregar um site profissional do zero para cliente real, PME ou portfólio usando Claude Code (do briefing ao Go-Live).',
+            onde: 'Na reunião de descoberta com o cliente (roteiro de 29 perguntas), no Claude Code local (CLAUDE.md + Astro/Tailwind) e no checklist pré-publicação.',
+            como: 'Comece aplicando briefing-modelo.md → preencha CLAUDE-modelo.md → valide o site contra os 56 itens do checklist-de-lancamento.pdf → entregue com contrato-e-entrega.md.',
+            porque: 'Substitui improviso por processo profissional replicável: zero lorem ipsum, mobile-first 390px, acessibilidade AA, LGPD e acessos sempre no nome do cliente.',
+            comOQue: ['Claude Code', 'Interfaces Absurdas com IA', 'Context7', 'Open Code Review']
         },
         'hyperframes-view': {
             quando: 'Para gerar vídeo-aulas cinematográficas narradas em 30fps a partir de HTML/slides animados com voz neural.',

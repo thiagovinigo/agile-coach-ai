@@ -1,0 +1,79 @@
+CONSTRUINDO SITES COM CLAUDE CODE · Kit do aluno (Flowgrammers)
+==============================================================
+
+Boas-vindas!
+
+Neste curso, você é a pessoa contratada (freelancer) para fazer o site do Ateliê Barro Vivo,
+um ateliê de cerâmica e aulas de torno em Curitiba. Você vai do briefing com a cliente ao
+site no ar, com o Claude Code fazendo o trabalho pesado junto com você.
+
+A cliente é a Lúcia Tavares, fundadora do ateliê. A Bia Rocha cuida do atendimento e o
+Caio Menezes dá as aulas de torno. Você vai conhecer os três na aula 3.
+
+
+COMO O KIT ESTÁ ORGANIZADO
+--------------------------
+
+Uma pasta por aula. Só as aulas que usam algum arquivo têm pasta:
+
+  aula-01/   este LEIA-ME
+  aula-03/   o briefing que a Lúcia mandou (PDF), a transcrição da reunião com ela
+             e as mensagens que a Bia respondeu no WhatsApp
+  aula-05/   o guia de marca do ateliê (PDF), o logo e as fotos
+  aula-06/   um LEIA-ME: a pasta do site fica em Documentos › sites › barro-vivo
+  modelos/   para usar com os seus clientes de verdade: o CLAUDE.md modelo, o roteiro
+             de briefing, o checklist de lançamento e o modelo de entrega ao cliente
+
+As outras aulas não têm pasta: usam só o Claude Code ou o site que você começa na aula 6.
+O arquivo INDICE.md, na raiz do kit, lista cada arquivo e para que ele serve.
+
+Junto do kit vêm o guia-do-aluno.pdf (todos os passos das 23 aulas, com os pedidos prontos
+para copiar) e a pasta gabarito/, com o barro-vivo-gabarito.zip: o site pronto, com uma
+etiqueta (tag) do Git para cada etapa do curso.
+
+
+COMO USAR
+---------
+
+1. Abra a pasta da aula antes de dar o play.
+2. Assista com o Claude Code aberto ao lado.
+3. Pause a cada passo e faça junto. A barra no alto do vídeo mostra "PASSO N DE ..." e o
+   comando ou o pedido exato daquele passo.
+4. Quando a aula pedir um arquivo, ele está na pasta da aula.
+5. Travou? Confira o passo no guia em PDF e compare com o gabarito.
+
+
+O GUIA EM PDF
+-------------
+
+O guia do aluno traz todos os passos de todas as aulas, com os pedidos prontos para copiar
+e o resultado esperado de cada um. A numeração dos passos é a mesma dos vídeos. Ele fica
+na página do curso, junto com este kit.
+
+
+O GABARITO
+----------
+
+O gabarito é o site do Ateliê pronto, construído de verdade com os mesmos pedidos das
+aulas. Use para comparar, não para copiar: o seu site não precisa sair igual, porque o
+Claude escreve um pouco diferente a cada vez. Confira se as páginas, os preços, as turmas
+e os botões estão lá.
+
+
+O QUE VOCÊ PRECISA
+------------------
+
+- Um computador (Mac ou Windows) com internet.
+- Um plano pago do Claude (Pro ou acima). O plano grátis não tem o Claude Code.
+- As aulas de publicação dizem o que é grátis e o que é pago (hospedagem e domínio).
+
+
+A EMPRESA É FICTÍCIA
+--------------------
+
+O Ateliê Barro Vivo, a Lúcia, a Bia, o Caio, os clientes, os preços, o endereço, o
+telefone e os depoimentos foram inventados para o curso. O WhatsApp +55 41 90000-0000 e a
+Rua dos Oleiros, 214, são de exemplo. As fotos têm licença livre (CC0), e os créditos
+estão em aula-05/fotos/CREDITOS.md.
+
+Bom curso!

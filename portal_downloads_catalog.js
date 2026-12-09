@@ -587,6 +587,22 @@
                 { title: 'Guia do Consultor — Discovery de IA (48 páginas)', path: 'contexto/discovery/guia-do-consultor-discovery-ia.pdf', ext: 'pdf', size: '857 KB', tag: 'Guia Oficial PDF', desc: 'Playbook completo de campo para consultores conduzirem o Discovery de IA do diagnóstico ao roadmap executivo.', when: 'Preparação antes de facilitar workshops de Discovery com diretoria e operação.' },
                 { title: 'Apresentação Interativa — Discovery que Vira Projeto', path: 'contexto/discovery_que_vira_projeto.html', ext: 'html', size: '4,1 MB', tag: 'Deck HTML', desc: 'Deck interativo oficial Flow Mastermind para apresentar a metodologia completa de Discovery de IA & Automação.', when: 'Abertura de workshops, reuniões comerciais e alinhamento executivo.' }
             ]
+        },
+
+        'construindo-sites-view': {
+            title: 'Kit Completo — Construindo Sites com Claude Code (Barro Vivo)',
+            subtitle: 'PDFs oficiais, modelos prontos para clientes reais (.md/.pdf) e links diretos do Drive para o Guia das 23 Aulas (27 MB), Gabarito (.zip) e banco de 17 fotos CC0 + 10 logos.',
+            items: [
+                { title: 'Checklist de Lançamento (56 Itens em 11 Blocos)', path: 'downloads/construindo-sites/checklist-de-lancamento.pdf', ext: 'pdf', size: '344 KB', tag: 'Go-Live PDF', desc: 'Checklist com caixinhas cobrindo conteúdo, 390px, acessibilidade AA, SEO, LGPD, HTTPS, Search Console e entrega.', when: 'Antes de publicar qualquer site em produção.' },
+                { title: 'Guia de Marca — Ateliê Barro Vivo (4 págs)', path: 'downloads/construindo-sites/guia-de-marca-barro-vivo.pdf', ext: 'pdf', size: '1,5 MB', tag: 'Brandbook PDF', desc: 'Exemplo completo de identidade visual: 7 cores HEX com contraste, fontes, tom de voz e regras de fotografia.', when: 'Referência prática para travar marca no CLAUDE.md.' },
+                { title: 'Briefing Original — Ateliê Barro Vivo (3 págs)', path: 'downloads/construindo-sites/briefing-barro-vivo.pdf', ext: 'pdf', size: '304 KB', tag: 'Briefing PDF', desc: 'Briefing enviado pela cliente fictícia Lúcia Tavares para exercício de organização e checagem de contradições.', when: 'Prática da Aula 03 cruzando PDF + transcrição + WhatsApp.' },
+                { title: 'CLAUDE-modelo.md — Template Pronto p/ Sites', path: 'downloads/construindo-sites/CLAUDE-modelo.md', ext: 'md', size: '3 KB', tag: 'Template MD', desc: 'Template enxuto de CLAUDE.md com stack, dados centralizados, paleta travada, regras AA/390px e DoD.', when: 'Início de qualquer novo projeto de site no Claude Code.' },
+                { title: 'briefing-modelo.md — Roteiro de 29 Perguntas', path: 'downloads/construindo-sites/briefing-modelo.md', ext: 'md', size: '4 KB', tag: 'Roteiro MD', desc: 'Roteiro de reunião de 30–45 min em 9 blocos + prompt pós-reunião para o Claude achar lacunas e contradições.', when: 'Primeira reunião de alinhamento com cliente real.' },
+                { title: 'contrato-e-entrega.md — Termo, Acessos & Manutenção', path: 'downloads/construindo-sites/contrato-e-entrega.md', ext: 'md', size: '4 KB', tag: 'Entrega MD', desc: 'Modelo de termo de entrega, tabela de acessos no nome do cliente, regras de mudança e manutenção mensal.', when: 'Fechamento e entrega oficial do site ao cliente.' },
+                { title: 'Guia do Aluno Completo — 23 Aulas (PDF 27,4 MB)', driveUrl: 'https://drive.google.com/file/d/1HMZkHQwq7YvzJ-sm2unLJH7sEQOJUez-/view', ext: 'pdf', size: '27,4 MB', tag: 'Drive · 23 Aulas', desc: 'Todos os passos numerados das 23 aulas com prompts prontos para copiar e resultado esperado de cada etapa.', when: 'Acompanhamento completo passo a passo do curso.' },
+                { title: 'Gabarito Pronto com Git Tags (barro-vivo-gabarito.zip)', driveUrl: 'https://drive.google.com/file/d/1K5V-7_3y6VQVCuhdhPVz0blmsMZE9m6e/view', ext: 'zip', size: '5,8 MB', tag: 'Drive · Gabarito', desc: 'Site completo do Ateliê Barro Vivo com uma Git Tag para cada etapa do curso para comparar seu avanço.', when: 'Conferência e comparação quando travar em alguma aula.' },
+                { title: 'Pasta Completa no Drive (17 Fotos CC0 + 10 Logos SVG/PNG)', driveUrl: 'https://drive.google.com/drive/folders/1X_-i8KG5Ul3y7txUK8-kLS8JHYhzcS7H', ext: 'folder', size: '37 MB', tag: 'Drive · Kit Full', desc: 'Acesso direto à pasta oficial com todas as 17 fotos CC0 da Aula 05, 10 versões do logo e arquivos originais.', when: 'Download dos assets visuais de fotografia e logotipos.' }
+            ]
         }
     };
 })();
