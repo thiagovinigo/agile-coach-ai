@@ -5,7 +5,7 @@
       "src": "api/index.py",
       "use": "@vercel/python",
       "config": {
-        "excludeFiles": "{interfaces-ia/**,aidlc/**,hyperframes/**,tools/**,claude-trading-skills/**,slides-3d/**,contexto/**,images/**,assets/**,strix/**,graphify/**,project-nomad/**,21st-sdk/**,jev/**,context7/**,banana-slides/**,openwiki/**,nj-mmo/**,flow-reels/**,demos-rag/**,demos-cicd/**,demos-scraping/**,agent-skills/**,pm-skills-claude-code/**,flowgrammers-skills-main/**,templates/**,spec-driven/**,ruflo/**,discovery-ia/**,kanban-game/**,downloads/**,open-code-review/**,security-audit-skill/**}"
+        "excludeFiles": "{interfaces-ia/**,aidlc/**,hyperframes/**,tools/**,claude-trading-skills/**,slides-3d/**,contexto/**,images/**,assets/**,strix/**,graphify/**,project-nomad/**,21st-sdk/**,jev/**,context7/**,banana-slides/**,openwiki/**,nj-mmo/**,flow-reels/**,demos-rag/**,demos-cicd/**,demos-scraping/**,agent-skills/**,pm-skills-claude-code/**,flowgrammers-skills-main/**,templates/**,spec-driven/**,ruflo/**,discovery-ia/**,kanban-game/**,downloads/**,open-code-review/**,security-audit-skill/**,oraculo-practitioner/**,oraculo-specialist/**,node_modules/**,docs/**,scratch/**}"
       }
     },
     {
@@ -146,6 +146,14 @@
     },
     {
       "src": "security-audit-skill/**/*",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "oraculo-practitioner/**/*",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "oraculo-specialist/**/*",
       "use": "@vercel/static"
     }
   ],
