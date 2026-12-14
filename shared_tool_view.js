@@ -460,8 +460,8 @@ window.createStandardToolView = function(config) {
             return;
         }
 
-        if (!skill.path) {
-            // Render card without external file
+        if (!skill.path && typeof skill.content !== 'string') {
+            // Render card without external file or inline markdown content
             renderInlineCard(skill, category, '');
             return;
         }
@@ -475,7 +475,7 @@ window.createStandardToolView = function(config) {
 
         loadPromise
             .then(rawText => {
-                const htmlContent = parseToolMarkdown(rawText, skill.path, themeColor);
+                const htmlContent = parseToolMarkdown(rawText, skill.path || '', themeColor);
                 renderInlineCard(skill, category, htmlContent);
             })
             .catch(err => {

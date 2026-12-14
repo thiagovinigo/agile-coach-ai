@@ -376,7 +376,14 @@
             onde: 'Na configuração de MCPs e Hooks do Antigravity, Claude Code, Cursor ou Kiro.',
             como: 'Registre o servidor MCP ou Hook desejado e teste o acesso com permissões mínimas necessárias.',
             porque: 'Tira a IA da "caixinha de chat isolada" e conecta o agente diretamente ao ecossistema real da empresa.',
-            comOQue: ['Context7', 'Kiro', 'Claude Code', 'Templates n8n']
+            comOQue: ['Central de MCPs (12 Essenciais)', 'Context7', 'Kiro', 'Claude Code']
+        },
+        'mcps-hub-view': {
+            quando: 'Quando quiser conectar seu agente (Claude Code, Antigravity, Cursor, Kiro) diretamente a docs, browser, GitHub, banco, design, billing, gestão ou logs reais.',
+            onde: 'No terminal (claude mcp add) ou no arquivo mcpServers JSON da sua IDE — escolhendo apenas os 3–5 MCPs da sua etapa atual.',
+            como: 'Abra o MCP desejado na lista à esquerda, copie o comando oficial de instalação, faça OAuth via /mcp se remoto e dispare um dos 3 prompts prontos.',
+            porque: 'Substitui copiar-e-colar manual por ação direta e contextual com ferramentas oficiais (sem alucinar docs, schemas ou logs).',
+            comOQue: ['Claude Code', 'Kiro', 'Fluxo Git (4 Máquinas)', 'Open Code Review']
         },
         'openwiki-view': {
             quando: 'Para gerar e manter documentação técnica viva e navegável automaticamente a partir do código do repositório.',
