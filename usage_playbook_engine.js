@@ -385,6 +385,20 @@
             porque: 'Substitui copiar-e-colar manual por ação direta e contextual com 31 ferramentas oficiais (sem alucinar docs, layouts, schemas, mídia ou logs).',
             comOQue: ['Claude Code', 'Kiro', 'Fluxo Git (4 Máquinas)', 'Open Code Review']
         },
+        'hf-ecosystem-view': {
+            quando: 'Quando precisar escolher onde hospedar, descobrir, rotear ou rodar modelos de IA (Hugging Face vs ModelScope, OpenRouter, Together, Fireworks, Groq, Replicate, fal.ai, AWS/Azure/GCP ou Ollama local).',
+            onde: 'Em decisões de arquitetura de IA, definição de custos de inferência, escolha de provedor open-weight e privacidade/LGPD.',
+            como: 'Use o Mapa Comparativo na aba inicial, filtre pela camada desejada (Hub, API, Mídia ou Local) e siga a Árvore de Decisão Rápida.',
+            porque: 'Evita pagar caro em endpoints errados ou ficar preso a um único fornecedor (vendor lock-in).',
+            comOQue: ['Atlas Modelos IA (Pagos & Free)', 'Central de MCPs (31)', 'Arquitetura de Agentes']
+        },
+        'ai-models-atlas-view': {
+            quando: 'Ao comparar modelos pagos (GPT-5, Claude 4.5/4.6, Gemini 2.5, Grok 4, Nova) vs gratuitos/open-weight (Llama 4, Qwen 3, DeepSeek, Gemma 3, Phi-4, OLMo 2) por data, bilhões/trilhões de tokens e preço.',
+            onde: 'Em escolha de stack de IA, apresentações executivas, aulas sobre escala de LLMs e definição de modelo local vs API.',
+            como: 'Explore o gráfico SVG de bilhões/trilhões de tokens, filtre por Pago/Free/Região, ordene por data ou tokens e clique em "📖 Guia" em qualquer linha.',
+            porque: 'Separa números oficiais comprovados de marketing/boatos e facilita escolher o melhor modelo pelo menor custo real.',
+            comOQue: ['Hugging Face & Concorrentes', 'OpenRouter', 'Ollama', 'Claude Code']
+        },
         'openwiki-view': {
             quando: 'Para gerar e manter documentação técnica viva e navegável automaticamente a partir do código do repositório.',
             onde: 'No repositório da engenharia para onboarding de novos Devs e alinhamento arquitetural.',
